@@ -24,7 +24,7 @@ permalink: /
         </h1>
 
         <p>
-          Six Rust, Tauri 2, and React 19 apps for Linux alongside a rootless Android TV launcher. They connect locally over Unix sockets with zero accounts and zero telemetry.
+          Six Rust, Tauri 2, and React 19 apps for Linux alongside a plain-Java Android TV launcher. All built to stay offline by default with zero accounts and zero telemetry.
         </p>
 
         <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
@@ -266,8 +266,8 @@ permalink: /
         <article class="zv-card zv-project-card">
           <div class="zv-project-visual zv-visual-ytf" aria-hidden="true">
             <div class="zv-visual-toolbar">
-              <span class="zv-visual-badge"><span class="zv-dot zv-dot-emerald"></span> ADB TV LAUNCHER</span>
-              <span class="zv-visual-code">297 PROFILES</span>
+              <span class="zv-visual-badge"><span class="zv-dot zv-dot-emerald"></span> YOUR UI LAUNCHER</span>
+              <span class="zv-visual-code">5 LOOKS · 26 LOCALES</span>
             </div>
             <div class="zv-tv-viewport">
               <div class="zv-tv-screen">
@@ -276,7 +276,7 @@ permalink: /
                 <div class="zv-tv-tile"></div>
               </div>
               <div class="zv-adb-status">
-                <span class="zv-adb-tag">ROOTLESS SAFE</span>
+                <span class="zv-adb-tag">PLAIN JAVA · WATCHDOG SAFE</span>
               </div>
             </div>
           </div>
@@ -389,9 +389,9 @@ permalink: /
         <span class="zv-number-sub">Audio Labs Pro local automation</span>
       </div>
       <div class="zv-number-card">
-        <span class="zv-number-val">297</span>
-        <span class="zv-number-label">TV Profiles</span>
-        <span class="zv-number-sub">Catalogued in Your TV Friend</span>
+        <span class="zv-number-val">26</span>
+        <span class="zv-number-label">TV Languages</span>
+        <span class="zv-number-sub">5 visual looks in Your TV Friend</span>
       </div>
     </div>
   </section>

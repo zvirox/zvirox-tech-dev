@@ -19,7 +19,7 @@ image: "/assets/images/zvirox-logo.png"
         Software built to stay <span>on your hardware.</span>
       </h1>
       <p class="zv-about-hero-lead">
-        Six native Linux desktop utilities wired into Starship Control over local Unix sockets, plus an Android TV launcher and rootless ADB cleanup toolkit. Zero cloud accounts, zero telemetry.
+        Six native Linux desktop utilities wired into Starship Control over local Unix sockets, plus a plain-Java Android TV launcher (Your UI). Zero cloud accounts, zero telemetry.
       </p>
       <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:24px;">
         <a href="{{ '/downloads/' | relative_url }}" class="zv-button zv-button-primary">Browse Downloads →</a>

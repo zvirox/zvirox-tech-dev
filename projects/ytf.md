@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Your TV Friend
-description: A non-destructive Android TV cleanup tool and Your UI, a native television launcher with reversible ADB package controls.
+description: Your UI — a native Android TV and Google TV launcher in five selectable looks, built in plain Java with zero WebViews and zero telemetry.
 permalink: /projects/ytf/
 redirect_from:
   - /projects/your-tv-friend/
@@ -15,7 +15,7 @@ image: "/assets/images/zvirox-logo.png"
   "name": "Your TV Friend",
   "operatingSystem": "Android TV",
   "applicationCategory": "UtilitiesApplication",
-  "description": "A non-destructive Android TV cleanup tool and native television launcher (Your UI) with reversible ADB-based package controls, 5 visual themes, and 26 supported languages.",
+  "description": "Your UI — a native Android TV and Google TV launcher written in plain Java, with five selectable looks, real TV inputs, weather, photo screensaver, crash-watchdog rollback, and 26 languages.",
   "url": "https://zvirox.in/projects/ytf/",
   "downloadUrl": "https://zvirox.in/downloads/ytf/",
   "license": "https://opensource.org/licenses/MIT",
@@ -37,157 +37,135 @@ image: "/assets/images/zvirox-logo.png"
   <article class="zv-post zv-project-page">
     <a class="zv-project-back" href="{{ '/projects/' | relative_url }}">&larr; All projects</a>
 
-    {% assign ytf_tags = "Java,Android TV,ADB,Python,26 Languages" | split: "," %}
+    {% assign ytf_tags = "Java,Android TV,Google TV,26 Languages,5 Visual Looks" | split: "," %}
     {% include projects/project-hero.html app_id="ytf" tags=ytf_tags %}
 
     <div class="zv-post-content zv-project-content">
       <h2>Overview</h2>
       <p>
-        <strong>Your TV Friend</strong> is an open-source Android TV project with two parts: non-destructive,
-        reversible cleanup tools and <strong>Your UI</strong>, a native television launcher for Android 8.0 and newer.
+        <strong>Your TV Friend</strong> develops <strong>Your UI</strong> (<code>io.yourtv.home</code>), a native launcher for Android TV and Google TV written in plain Java with zero WebViews, zero accounts, and zero telemetry. It replaces ad-heavy stock home screens on Android 8.0 through Android 14 and 4K televisions while keeping navigation predictable across five live-switchable looks.
       </p>
 
-      <h2>Two Core Components & System Architecture</h2>
+      <h2>System &amp; Process Architecture</h2>
       <p>
-        Your TV Friend decouples system-level package optimization from the visual television interface, ensuring rootless safety and zero brick risk:
+        Your UI splits drawing surfaces, accessibility key capture, overlay scheduling, and Home-role handover across isolated Android processes so a UI hiccup never strands the television:
       </p>
 
       <!-- Architecture Teardown Diagram -->
-      <div class="zv-teardown-schematic" aria-label="Your TV Friend Architecture Teardown">
+      <div class="zv-teardown-schematic" aria-label="Your UI Launcher Architecture">
         <div class="zv-teardown-header">
           <div class="zv-teardown-title-wrap">
-            <span class="zv-teardown-category">DEBLOATER &amp; LAUNCHER TEARDOWN</span>
-            <span class="zv-teardown-subtitle">Pure-Python ADB Client · Non-Destructive pm disable · Your UI Native Launcher</span>
+            <span class="zv-teardown-category">LAUNCHER ARCHITECTURE</span>
+            <span class="zv-teardown-subtitle">Plain Java Canvas · 4 Isolated Processes · Watchdog Home Handover</span>
           </div>
-          <span class="zv-teardown-shield">🔒 ROOTLESS REVERSIBLE</span>
+          <span class="zv-teardown-shield">PLAIN JAVA · ZERO WEBVIEWS</span>
         </div>
         <div class="zv-teardown-body">
-          <svg class="zv-teardown-svg" viewBox="0 0 840 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Column 1: Control Station (Host) -->
-            <rect x="20" y="20" width="220" height="290" rx="8" fill="#0d1410" stroke="#34d399" stroke-opacity="0.4" stroke-width="1.5"/>
-            <rect x="20" y="20" width="220" height="34" rx="8" fill="#14211a"/>
-            <text x="130" y="42" font-family="'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#6ee7b7" text-anchor="middle">1. CONTROL STATION</text>
-            
-            <rect x="35" y="70" width="190" height="52" rx="5" fill="#15261d" stroke="#334155" stroke-width="1"/>
-            <text x="45" y="90" font-family="'Liberation Sans', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Pure-Python ADB Client</text>
-            <text x="45" y="106" font-family="'Liberation Mono', monospace" font-size="10" fill="#34d399">Standalone command hub</text>
-            <text x="45" y="117" font-family="'Liberation Mono', monospace" font-size="9" fill="#94a3b8">Zero android-tools dependency</text>
+          <svg class="zv-teardown-svg" viewBox="0 0 840 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Column 1: Host Build & Media Helpers -->
+            <rect x="20" y="20" width="220" height="270" rx="8" fill="#0B0C0E" stroke="#2C2E33" stroke-width="1.5"/>
+            <rect x="20" y="20" width="220" height="34" rx="8" fill="#14161D"/>
+            <text x="130" y="42" font-family="monospace" font-size="11" font-weight="600" fill="#F5F5F6" text-anchor="middle">1. HOST TOOLS (tools/)</text>
 
-            <rect x="35" y="132" width="190" height="56" rx="5" fill="#15261d" stroke="#334155" stroke-width="1"/>
-            <text x="45" y="152" font-family="'Liberation Sans', sans-serif" font-size="12" font-weight="700" fill="#ffffff">297 Device Profiles</text>
-            <text x="45" y="168" font-family="'Liberation Mono', monospace" font-size="10" fill="#38bdf8">Xiaomi · TCL · Sony · Chromecast</text>
-            <text x="45" y="181" font-family="'Liberation Mono', monospace" font-size="9" fill="#94a3b8">Tested OEM bloatware signatures</text>
+            <rect x="35" y="70" width="190" height="58" rx="5" fill="#111213" stroke="#2C2E33"/>
+            <text x="48" y="92" font-family="sans-serif" font-size="12" font-weight="600" fill="#F5F5F6">tv.py &amp; b64push.py</text>
+            <text x="48" y="109" font-family="monospace" font-size="9.5" fill="#38B6F0">48 KB chunked push + md5sum</text>
+            <text x="48" y="121" font-family="monospace" font-size="9" fill="#8A8B91">No android-tools required</text>
 
-            <rect x="35" y="198" width="190" height="54" rx="5" fill="#15261d" stroke="#334155" stroke-width="1"/>
-            <text x="45" y="218" font-family="'Liberation Sans', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Transport Options</text>
-            <text x="45" y="234" font-family="'Liberation Mono', monospace" font-size="10" fill="#ffa5d0">Wireless ADB (TCP 5555)</text>
-            <text x="45" y="246" font-family="'Liberation Mono', monospace" font-size="9" fill="#94a3b8">USB OTG Cable fallback</text>
+            <rect x="35" y="140" width="190" height="58" rx="5" fill="#111213" stroke="#2C2E33"/>
+            <text x="48" y="162" font-family="sans-serif" font-size="12" font-weight="600" fill="#F5F5F6">photos.py (My Photos)</text>
+            <text x="48" y="179" font-family="monospace" font-size="9.5" fill="#22C55E">16:9 crop 2112x1188 JPEG</text>
+            <text x="48" y="191" font-family="monospace" font-size="9" fill="#8A8B91">Strips EXIF &amp; GPS metadata</text>
 
-            <rect x="35" y="262" width="190" height="34" rx="5" fill="#0f1c15" stroke="rgba(52,211,153,0.3)" stroke-width="1"/>
-            <text x="130" y="284" font-family="'Liberation Mono', monospace" font-size="10" fill="#6ee7b7" text-anchor="middle">Airgapped Local Subnet</text>
+            <rect x="35" y="210" width="190" height="62" rx="5" fill="#111213" stroke="#2C2E33"/>
+            <text x="48" y="232" font-family="sans-serif" font-size="12" font-weight="600" fill="#F5F5F6">build-and-install.sh</text>
+            <text x="48" y="249" font-family="monospace" font-size="9.5" fill="#3355FF">Probes SDK &amp; proves launch</text>
+            <text x="48" y="261" font-family="monospace" font-size="9" fill="#8A8B91">Optional Home role or App-Only</text>
 
-            <!-- Arrow 1 -> 2: ADB Shell Protocol -->
-            <path d="M 240,150 L 290,150" stroke="#34d399" stroke-width="2"/>
-            <polygon points="295,150 285,145 285,155" fill="#34d399"/>
-            <text x="267" y="140" font-family="'Liberation Mono', monospace" font-size="9" fill="#34d399" text-anchor="middle">ADB Shell</text>
-            <text x="267" y="170" font-family="'Liberation Mono', monospace" font-size="8.5" fill="#94a3b8" text-anchor="middle">Rootless</text>
+            <!-- Arrow 1 -> 2 -->
+            <path d="M 240,150 L 290,150" stroke="#3355FF" stroke-width="2"/>
+            <polygon points="295,150 285,145 285,155" fill="#3355FF"/>
+            <text x="267" y="140" font-family="monospace" font-size="9" fill="#8A8B91" text-anchor="middle">ADB</text>
 
-            <!-- Column 2: Android TV System & Package Manager -->
-            <rect x="295" y="20" width="250" height="290" rx="8" fill="#0c1813" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.8"/>
-            <rect x="295" y="20" width="250" height="34" rx="8" fill="#14261e"/>
-            <text x="420" y="42" font-family="'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2. ANDROID OS FRAMEWORK</text>
+            <!-- Column 2: Process Isolation & Watchdog -->
+            <rect x="295" y="20" width="250" height="270" rx="8" fill="#0B0C0E" stroke="#3355FF" stroke-opacity="0.5" stroke-width="1.5"/>
+            <rect x="295" y="20" width="250" height="34" rx="8" fill="#14161D"/>
+            <text x="420" y="42" font-family="monospace" font-size="11" font-weight="600" fill="#F5F5F6" text-anchor="middle">2. PROCESS ISOLATION</text>
 
-            <rect x="310" y="70" width="220" height="66" rx="5" fill="#132a1f" stroke="#34d399" stroke-opacity="0.4" stroke-width="1"/>
-            <text x="320" y="90" font-family="'Liberation Sans', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Reversible Memory Filter</text>
-            <text x="320" y="106" font-family="'Liberation Mono', monospace" font-size="10" fill="#34d399">pm disable-user --user 0</text>
-            <text x="320" y="120" font-family="'Liberation Mono', monospace" font-size="9.5" fill="#94a3b8">Bypasses system partition write</text>
-            <text x="320" y="132" font-family="'Liberation Mono', monospace" font-size="9" fill="#a7f3d0">Zero brick risk · 100% reversible</text>
+            <rect x="310" y="70" width="220" height="62" rx="5" fill="#111213" stroke="#2C2E33"/>
+            <text x="323" y="92" font-family="sans-serif" font-size="12" font-weight="600" fill="#F5F5F6">:main (App + Watchdog)</text>
+            <text x="323" y="109" font-family="monospace" font-size="9.5" fill="#22C55E">3 crashes in 5m -&gt; revert Home</text>
+            <text x="323" y="122" font-family="monospace" font-size="9" fill="#8A8B91">Survives :home process death</text>
 
-            <rect x="310" y="146" width="220" height="68" rx="5" fill="#132a1f" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1"/>
-            <text x="320" y="166" font-family="'Liberation Sans', sans-serif" font-size="12" font-weight="700" fill="#ffffff">OEM Telemetry Neutralized</text>
-            <text x="320" y="182" font-family="'Liberation Mono', monospace" font-size="10" fill="#ef4444">[DISABLED] Ad Sinks &amp; Daemons</text>
-            <text x="320" y="196" font-family="'Liberation Mono', monospace" font-size="9.5" fill="#94a3b8">Stops telemetry packet beaconing</text>
-            <text x="320" y="208" font-family="'Liberation Mono', monospace" font-size="9" fill="#e2e8f0">Frees 350MB–800MB active RAM</text>
+            <rect x="310" y="144" width="220" height="60" rx="5" fill="#111213" stroke="#2C2E33"/>
+            <text x="323" y="166" font-family="sans-serif" font-size="12" font-weight="600" fill="#F5F5F6">:keys (RemoteKeyService)</text>
+            <text x="323" y="182" font-family="monospace" font-size="9.5" fill="#38B6F0">Accessibility remapping</text>
+            <text x="323" y="194" font-family="monospace" font-size="9" fill="#8A8B91">Works across streaming apps</text>
 
-            <rect x="310" y="224" width="220" height="72" rx="5" fill="#132a1f" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1"/>
-            <text x="320" y="244" font-family="'Liberation Sans', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Package Verification State</text>
-            <text x="320" y="260" font-family="'Liberation Mono', monospace" font-size="10" fill="#ffa5d0">Original APKs safely dormant</text>
-            <text x="320" y="276" font-family="'Liberation Mono', monospace" font-size="9.5" fill="#94a3b8">Instant 1-click restore command</text>
+            <rect x="310" y="216" width="220" height="56" rx="5" fill="#111213" stroke="#2C2E33"/>
+            <text x="323" y="238" font-family="sans-serif" font-size="12" font-weight="600" fill="#F5F5F6">:sleep (SleepOverlay)</text>
+            <text x="323" y="255" font-family="monospace" font-size="9.5" fill="#7C5CE6">Live countdown timer pill</text>
 
-            <!-- Arrow 2 -> 3: Intent Handshake -->
-            <path d="M 545,150 L 595,150" stroke="#38bdf8" stroke-width="2"/>
-            <polygon points="600,150 590,145 590,155" fill="#38bdf8"/>
-            <text x="572" y="140" font-family="'Liberation Mono', monospace" font-size="9" fill="#38bdf8" text-anchor="middle">CATEGORY_HOME</text>
-            <text x="572" y="170" font-family="'Liberation Mono', monospace" font-size="8.5" fill="#94a3b8" text-anchor="middle">Direct Hook</text>
+            <!-- Arrow 2 -> 3 -->
+            <path d="M 545,150 L 595,150" stroke="#22C55E" stroke-width="2"/>
+            <polygon points="600,150 590,145 590,155" fill="#22C55E"/>
+            <text x="572" y="140" font-family="monospace" font-size="9" fill="#22C55E" text-anchor="middle">:home</text>
 
-            <!-- Column 3: Your UI Launcher -->
-            <rect x="600" y="20" width="220" height="290" rx="8" fill="#0d141d" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
-            <rect x="600" y="20" width="220" height="34" rx="8" fill="#152132"/>
-            <text x="710" y="42" font-family="'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle">3. YOUR UI (NATIVE)</text>
+            <!-- Column 3: Your UI Canvas Surface -->
+            <rect x="600" y="20" width="220" height="270" rx="8" fill="#0B0C0E" stroke="#2C2E33" stroke-width="1.5"/>
+            <rect x="600" y="20" width="220" height="34" rx="8" fill="#14161D"/>
+            <text x="710" y="42" font-family="monospace" font-size="11" font-weight="600" fill="#38B6F0" text-anchor="middle">3. YOUR UI (:home)</text>
 
-            <rect x="615" y="70" width="190" height="66" rx="5" fill="#16253c" stroke="#34d399" stroke-opacity="0.4" stroke-width="1"/>
-            <text x="625" y="90" font-family="'Liberation Sans', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Clean Native Java</text>
-            <text x="625" y="106" font-family="'Liberation Mono', monospace" font-size="10" fill="#34d399">Lean APK under 12MB</text>
-            <text x="625" y="122" font-family="'Liberation Mono', monospace" font-size="9.5" fill="#94a3b8">Runs 60fps on 1GB RAM TVs</text>
+            <rect x="615" y="70" width="190" height="62" rx="5" fill="#111213" stroke="#2C2E33"/>
+            <text x="628" y="92" font-family="sans-serif" font-size="12" font-weight="600" fill="#F5F5F6">Five Selectable Looks</text>
+            <text x="628" y="109" font-family="monospace" font-size="9.5" fill="#38B6F0">Glass · M3 · Win · Neon · Retro</text>
+            <text x="628" y="122" font-family="monospace" font-size="9" fill="#8A8B91">Same geometry + 2s fade</text>
 
-            <rect x="615" y="148" width="190" height="66" rx="5" fill="#16253c" stroke="#34d399" stroke-opacity="0.4" stroke-width="1"/>
-            <text x="625" y="168" font-family="'Liberation Sans', sans-serif" font-size="12" font-weight="700" fill="#ffffff">5 Custom Visual Styles</text>
-            <text x="625" y="184" font-family="'Liberation Mono', monospace" font-size="10" fill="#38bdf8">Glass UI · Material 3</text>
-            <text x="625" y="200" font-family="'Liberation Mono', monospace" font-size="9.5" fill="#94a3b8">Win UI · Classic · Minimal</text>
+            <rect x="615" y="144" width="190" height="60" rx="5" fill="#111213" stroke="#2C2E33"/>
+            <text x="628" y="166" font-family="sans-serif" font-size="12" font-weight="600" fill="#F5F5F6">Inputs, Shelf &amp; Picks</text>
+            <text x="628" y="182" font-family="monospace" font-size="9.5" fill="#22C55E">HDMI 1-3 · AV · USB · TMDB</text>
+            <text x="628" y="194" font-family="monospace" font-size="9" fill="#8A8B91">5-column All Apps drawer</text>
 
-            <rect x="615" y="226" width="190" height="70" rx="5" fill="#16253c" stroke="#34d399" stroke-opacity="0.4" stroke-width="1"/>
-            <text x="625" y="246" font-family="'Liberation Sans', sans-serif" font-size="12" font-weight="700" fill="#ffffff">26 Global Languages</text>
-            <text x="625" y="264" font-family="'Liberation Mono', monospace" font-size="10" fill="#facc15">Zero tracking analytics</text>
-            <text x="625" y="282" font-family="'Liberation Mono', monospace" font-size="9" fill="#94a3b8">Total privacy for living rooms</text>
+            <rect x="615" y="216" width="190" height="56" rx="5" fill="#111213" stroke="#2C2E33"/>
+            <text x="628" y="238" font-family="sans-serif" font-size="12" font-weight="600" fill="#F5F5F6">Ambient &amp; 26 Locales</text>
+            <text x="628" y="255" font-family="monospace" font-size="9.5" fill="#8A8B91">Ken Burns photos + clock</text>
 
-            <!-- Bottom Airgap Shield -->
-            <rect x="20" y="325" width="800" height="38" rx="6" fill="#082015" stroke="#22c55e" stroke-opacity="0.6" stroke-width="1"/>
-            <text x="420" y="348" font-family="'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#4ade80" text-anchor="middle">✔ ROOTLESS SAFETY: ZERO SYSTEM PARTITION REWRITING · RESTORABLE AT ANY TIME VIA ADB</text>
+            <!-- Bottom Verification Strip -->
+            <rect x="20" y="305" width="800" height="36" rx="6" fill="#0B0C0E" stroke="#22C55E" stroke-opacity="0.5" stroke-width="1"/>
+            <text x="420" y="328" font-family="monospace" font-size="10.5" font-weight="600" fill="#4ADE80" text-anchor="middle">NORMAL ANDROID APK · APP-ONLY SAFE OR WATCHDOG-GUARDED HOME HANDOVER · 0 ACCOUNTS</text>
           </svg>
         </div>
       </div>
-      
-      <h3>1. Non-Destructive Debloater</h3>
+
+      <h2>Five Visual Looks, One Launcher Engine</h2>
       <p>
-        The debloating tools avoid deleting system files. They operate
-        via a pure-Python ADB client using Android's native package manager:
+        Under <strong>Settings &rsaquo; Theme</strong>, the home screen switches live between five visual styles using a 2-second day/night crossfade. Switching looks updates color tokens, surface treatments, and tile shapes without altering D-pad focus rules, icon geometry, or spring motion:
       </p>
       <ul>
-        <li>Uses <code>pm disable-user --user 0</code> to safely disable telemetry, bloatware, and unwanted vendor applications.</li>
-        <li><strong>Fully Reversible:</strong> Disabled packages can be restored at any time without factory resetting the television.</li>
-        <li>No root access required; communicates directly over local network ADB or USB.</li>
+        <li><strong>Glass UI (Default):</strong> Translucent platters with subtle lens treatment over artwork or personal photos.</li>
+        <li><strong>Material 3 Expressive:</strong> Dynamic color surfaces inspired by contemporary Android television design.</li>
+        <li><strong>Win UI:</strong> Structured desktop-style tile grid with crisp edges and flat high-contrast focus states.</li>
+        <li><strong>Cyberpunk:</strong> High-contrast neon accents tuned for dark living rooms.</li>
+        <li><strong>Retro UI:</strong> Classic flat beige chrome and pixel-inspired typography.</li>
       </ul>
 
-      <h3>2. Your UI Launcher</h3>
-      <p>
-        A fast, native TV launcher written in clean Java, providing five selectable visual styles:
-      </p>
+      <h2>Home, Media &amp; Utility Features</h2>
       <ul>
-        <li><strong>Glass UI:</strong> Sleek translucent tiles and modern blur effects.</li>
-        <li><strong>Material 3 Expressive:</strong> Contemporary Android design language with dynamic color accents.</li>
-        <li><strong>Win UI:</strong> Clean grid layout inspired by modern desktop interfaces.</li>
-        <li><strong>Cyberpunk:</strong> High-contrast neon accents and futuristic styling.</li>
-        <li><strong>Retro UI:</strong> Classic 80s/90s aesthetic with pixelated typography and nostalgic styling.</li>
+        <li><strong>For You Picks &amp; Cards:</strong> Three hourly-refreshed cards sourced from streaming apps installed on the TV via TMDB (using your own free API key). Without an API key or network, the row shows the live clock, weather card, and Binance ticker cleanly.</li>
+        <li><strong>Shelf &amp; All Apps Grid:</strong> Hold OK on the home shelf to move tiles with Left/Right D-pad keys, or hold OK in the 5-column All Apps grid to pin and unpin apps.</li>
+        <li><strong>Real TV Inputs &amp; Weather Drawer:</strong> Direct TV Input Framework switching (HDMI 1–3, AV, USB), Open-Meteo weather with 6 hourly slots or 5-day forecast and city search, plus configurable coin tickers.</li>
+        <li><strong>Photo Screensaver &amp; My Photos:</strong> Send up to 100 JPEG, PNG, WebP, or HEIC images with <code>tools/photos.py</code>. Images are cropped to <code>2112&times;1188</code> with EXIF and GPS metadata removed before local storage and cycle on a slow Ken Burns pan with a 3-second crossfade.</li>
+        <li><strong>Self-Drawn Settings &amp; 26 Languages:</strong> Nine dedicated settings panes (Home Settings, Greetings, Theme, Screensaver, Shelf, Top Buttons, Remote Buttons, Sleep Timer, About) translated across 26 locales.</li>
       </ul>
 
-      <h2>Integrated TV Features</h2>
-      <ul>
-        <li><strong>Media Recommendations:</strong> TMDB-powered trending movies and shows right on the home screen.</li>
-        <li><strong>Weather & Utility:</strong> Open-Meteo live weather forecasts and customizable widgets.</li>
-        <li><strong>Screensaver & Sleep Timer:</strong> Photo screensaver with automatic sleep scheduling.</li>
-        <li><strong>Localization:</strong> Multilingual support covering 26 languages out of the box.</li>
-      </ul>
-
-      <h2>Safety & Device Compatibility</h2>
+      <h2>Safe Installation &amp; Watchdog Rollback</h2>
       <p>
-        Your UI supports televisions and streaming boxes running Android 8.0 and newer. Because television
-        hardware and manufacturer firmware modifications vary significantly between brands, users should exercise care 
-        and consult the project's documentation before disabling system packages.
+        Your UI builds and installs cleanly via Android Studio / Gradle (<code>./gradlew assembleRelease</code>) or the included helper script <code>launcher/build-and-install.sh</code>. You can run it purely as an app alongside the factory launcher, or let the installer hand over the Home role once the app has proven startup stability—protected by a cross-process crash watchdog that restores your original Home launcher after three crashes in five minutes. Uninstall cleanly anytime like any standard Android app.
       </p>
 
       <h2>Resources &amp; Downloads</h2>
       <ul>
-        <li><a href="{{ '/downloads/ytf/' | relative_url }}">Download Android APK Installer</a></li>
+        <li><a href="{{ '/downloads/ytf/' | relative_url }}">Download Android APK Installer &rarr;</a></li>
         <li><a href="https://github.com/zvirox/your-tv-friend" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></li>
       </ul>
     </div>
@@ -202,6 +180,5 @@ image: "/assets/images/zvirox-logo.png"
     </nav>
 
   </article>
-
 
 </div>

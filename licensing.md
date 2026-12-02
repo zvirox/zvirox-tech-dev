@@ -107,7 +107,7 @@ permalink: /licensing/
           <tr>
             <td>
               <strong>Your TV Friend</strong><br>
-              <span style="font-size:12px; color:var(--zv-text-muted);">Cleanup Tool & Launcher</span>
+              <span style="font-size:12px; color:var(--zv-text-muted);">Android TV Launcher (Your UI)</span>
             </td>
             <td>Android TV</td>
             <td>

@@ -7,7 +7,7 @@ sitemap: false
 
 > Local-first open-source Linux desktop software and Android TV tools.
 
-Zvirox is maintained solo by Prakashpuri Gauswami (@zvirox) in Patan, Gujarat, India. The project publishes six native Linux desktop apps written in Rust, Tauri 2, and React 19, plus an Android TV launcher and rootless ADB cleanup toolkit. Every binary ships from public GitHub Actions builds with SHA-256 checksums and sends zero telemetry.
+Zvirox is maintained solo by Prakashpuri Gauswami (@zvirox) in Patan, Gujarat, India. The project publishes six native Linux desktop apps written in Rust, Tauri 2, and React 19, plus a plain-Java Android TV and Google TV launcher (Your UI). Every binary ships from public GitHub Actions builds with SHA-256 checksums and sends zero telemetry.
 
 Website: https://zvirox.in
 Contact: info@zvirox.in | zvirox@proton.me

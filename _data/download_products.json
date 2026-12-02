@@ -256,14 +256,14 @@
     "name": "Your TV Friend",
     "category": "android",
     "logo": null,
-    "tagline": "Non-destructive Android TV debloater and native television launcher",
-    "description": "Pairs a rootless pure-Python ADB cleanup tool with Your UI, a plain-Java Android TV launcher shipping 5 visual themes, 26 languages, weather, photo screensaver, and 297 tested TV device profiles.",
+    "tagline": "Native Android TV and Google TV launcher in five selectable looks",
+    "description": "Plain-Java Android TV launcher (Your UI) for Android 8.0+ with zero WebViews and zero telemetry. Ships 5 live-switchable looks, 26 languages, real TV inputs, weather, photo screensaver, and crash-watchdog rollback.",
     "repo": "zvirox/your-tv-friend",
     "project_url": "/projects/ytf/",
     "download_url": "/downloads/ytf/",
     "license": "MIT",
     "allow_prerelease": false,
-    "platform_requirements": "Android TV / Google TV 8.0+ (Oreo or newer, ARM64 / ARMv7 / x86)",
+    "platform_requirements": "Android TV / Google TV 8.0–14 (plain Java APK, ARM64 / ARMv7 / x86; Python 3.8+ optional for host tools)",
     "asset_rules": [
       {
         "id": "apk",

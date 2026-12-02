@@ -66,14 +66,14 @@ permalink: /privacy/
       </div>
 
       <div class="zv-feature-card" style="margin-bottom:24px;">
-        <h2 class="zv-feature-title">4. Your TV Friend (Android TV Launcher & Debloater)</h2>
+        <h2 class="zv-feature-title">4. Your TV Friend (Android TV Launcher)</h2>
         <p class="zv-feature-desc">
-          Your TV Friend runs locally on Android TV devices.
+          Your TV Friend (Your UI) runs locally on Android TV and Google TV devices with zero accounts and no network listeners.
         </p>
         <ul style="color:var(--zv-text-muted); font-size:14px; line-height:1.7; margin-top:12px; padding-left:20px;">
           <li><strong>Zero telemetry:</strong> No tracking, no user profiles, and no advertisement identifiers.</li>
-          <li><strong>Reversible debloating:</strong> ADB commands disable OEM packages without uninstalling them. No device data is transmitted externally.</li>
-          <li><strong>Third-party API widgets:</strong> If you explicitly enable optional launcher widgets, your TV connects directly to public APIs:
+          <li><strong>Local photos &amp; settings:</strong> Personal photos sent with <code>tools/photos.py</code> have EXIF and GPS metadata stripped before local storage, and all launcher settings remain strictly on your TV.</li>
+          <li><strong>Optional third-party API widgets:</strong> If you configure optional widgets, your TV connects directly to public APIs:
             <ul style="margin-top:6px;">
               <li>Weather: <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (non-commercial, IP-based location)</li>
               <li>Price tickers: <a href="https://binance.com" target="_blank" rel="noopener noreferrer">Binance public ticker</a></li>
