@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T08:12:25Z",
+  "generated_at": "2026-12-06T07:57:32Z",
   "projects": [
     {
       "id": "sc",
@@ -106,47 +106,55 @@
       "releases_url": "https://github.com/zvirox/screen-studio-pro/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.1.0-beta.5",
-        "name": "v0.1.0-beta.5",
-        "published_at": "2026-11-27T17:45:58Z",
-        "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.5",
+        "tag_name": "v0.1.0-beta.6",
+        "name": "v0.1.0-beta.6",
+        "published_at": "2026-12-06T05:59:45Z",
+        "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.6",
         "prerelease": true,
         "release_channel": "beta",
-        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./screen-studio-pro_0.1.0-beta.5_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf ins...",
+        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./screen-studio-pro_0.1.0-beta.6_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf ins...",
         "assets": [
           {
             "rule_id": "deb",
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "screen-studio-pro_0.1.0-beta.5_amd64.deb",
-            "size": 9046856,
-            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.5/screen-studio-pro_0.1.0-beta.5_amd64.deb",
-            "sha256": "bd60ee07539d3c77a458827e762d077a1a15c350567f93a51c1775337b9566cc"
+            "name": "screen-studio-pro_0.1.0-beta.6_amd64.deb",
+            "size": 9344840,
+            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.6/screen-studio-pro_0.1.0-beta.6_amd64.deb",
+            "sha256": "457d3ddc2d9b9f970126a58208d9f309c8229d2b0e189eb0930531f5e46a1fc9"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "screen-studio-pro-0.1.0-beta.5-1.x86_64.rpm",
-            "size": 9433428,
-            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.5/screen-studio-pro-0.1.0-beta.5-1.x86_64.rpm",
-            "sha256": "b846f43363d9c11ec6b82b77ff097cc129490101d53a0dfad369003d8e305158"
+            "name": "screen-studio-pro-0.1.0-beta.6-1.x86_64.rpm",
+            "size": 9733931,
+            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.6/screen-studio-pro-0.1.0-beta.6-1.x86_64.rpm",
+            "sha256": "721aa4691653788d7b4471765d7a0fbe11615022bb6497d38fdc0a0c08b03bb2"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "screen-studio-pro-0.1.0-beta.5-1-x86_64.pkg.tar.zst",
-            "size": 8548993,
-            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.5/screen-studio-pro-0.1.0-beta.5-1-x86_64.pkg.tar.zst",
-            "sha256": "ef9954be37c121dddecd1721c68a98c48065cfebce4db3d5d796e4cec4b6b1f2"
+            "name": "screen-studio-pro-0.1.0-beta.6-1-x86_64.pkg.tar.zst",
+            "size": 8839376,
+            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.6/screen-studio-pro-0.1.0-beta.6-1-x86_64.pkg.tar.zst",
+            "sha256": "5b5e07f93a1288d7c99d892f7d7224da486a103d5acf1997761fde1995155f53"
           }
         ]
       },
       "history": [
+        {
+          "tag_name": "v0.1.0-beta.6",
+          "name": "v0.1.0-beta.6",
+          "published_at": "2026-12-06T05:59:45Z",
+          "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.6",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
         {
           "tag_name": "v0.1.0-beta.5",
           "name": "v0.1.0-beta.5",
@@ -176,14 +184,6 @@
           "name": "v0.1.0-beta.2",
           "published_at": "2026-11-25T15:38:33Z",
           "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.2",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.1",
-          "name": "v0.1.0-beta.1",
-          "published_at": "2026-11-24T13:47:50Z",
-          "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.1",
           "prerelease": true,
           "release_channel": "beta"
         }
@@ -294,47 +294,55 @@
       "releases_url": "https://github.com/zvirox/audio-labs-pro/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.1.0-beta.6",
-        "name": "v0.1.0-beta.6",
-        "published_at": "2026-11-27T06:39:03Z",
-        "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.6",
+        "tag_name": "v0.1.0-beta.7",
+        "name": "v0.1.0-beta.7",
+        "published_at": "2026-12-06T06:06:15Z",
+        "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.7",
         "prerelease": true,
         "release_channel": "beta",
-        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./audio-labs-pro_0.1.0-beta.6_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf instal...",
+        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./audio-labs-pro_0.1.0-beta.7_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf instal...",
         "assets": [
           {
             "rule_id": "deb",
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "audio-labs-pro_0.1.0-beta.6_amd64.deb",
-            "size": 33938444,
-            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.6/audio-labs-pro_0.1.0-beta.6_amd64.deb",
-            "sha256": "30776cfcba74ae88207bd64692bb989a7fbaa89220dd4e31816bb86788585757"
+            "name": "audio-labs-pro_0.1.0-beta.7_amd64.deb",
+            "size": 33994206,
+            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.7/audio-labs-pro_0.1.0-beta.7_amd64.deb",
+            "sha256": "8a3b35aa210962e431ef1cab24f43e7026ef486d45ae26a6dc7c355e942cc8d0"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "audio-labs-pro-0.1.0-beta.6-1.x86_64.rpm",
-            "size": 35082177,
-            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.6/audio-labs-pro-0.1.0-beta.6-1.x86_64.rpm",
-            "sha256": "886ea0705ea061ab202ffa385111d0543d322c4d2a8f9c6cd4b817c0654f7a6c"
+            "name": "audio-labs-pro-0.1.0-beta.7-1.x86_64.rpm",
+            "size": 35110498,
+            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.7/audio-labs-pro-0.1.0-beta.7-1.x86_64.rpm",
+            "sha256": "4d87108a0713423c7006954c24e2a6b987cca8ce45bb5636e69b683a1ddd5130"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "audio-labs-pro-0.1.0-beta.6-1-x86_64.pkg.tar.zst",
-            "size": 29902800,
-            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.6/audio-labs-pro-0.1.0-beta.6-1-x86_64.pkg.tar.zst",
-            "sha256": "8babf1589163da822601800e3503c08b7a58c48f9a87dcf69ccec7868b801a4e"
+            "name": "audio-labs-pro-0.1.0-beta.7-1-x86_64.pkg.tar.zst",
+            "size": 29909286,
+            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.7/audio-labs-pro-0.1.0-beta.7-1-x86_64.pkg.tar.zst",
+            "sha256": "544a42ce6381fb7b5adb0f9fcdfb9dce229fdfc8b6016e7f7d084d722a9c4961"
           }
         ]
       },
       "history": [
+        {
+          "tag_name": "v0.1.0-beta.7",
+          "name": "v0.1.0-beta.7",
+          "published_at": "2026-12-06T06:06:15Z",
+          "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.7",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
         {
           "tag_name": "v0.1.0-beta.6",
           "name": "v0.1.0-beta.6",
@@ -364,14 +372,6 @@
           "name": "v0.1.0-beta.3",
           "published_at": "2026-11-26T11:05:50Z",
           "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.3",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.2",
-          "name": "v0.1.0-beta.2",
-          "published_at": "2026-11-25T15:42:17Z",
-          "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.2",
           "prerelease": true,
           "release_channel": "beta"
         }
