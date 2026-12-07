@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:57:32Z",
+  "generated_at": "2026-12-07T08:44:52Z",
   "projects": [
     {
       "id": "sc",
@@ -294,47 +294,55 @@
       "releases_url": "https://github.com/zvirox/audio-labs-pro/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.1.0-beta.7",
-        "name": "v0.1.0-beta.7",
-        "published_at": "2026-12-06T06:06:15Z",
-        "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.7",
+        "tag_name": "v0.1.0-beta.8",
+        "name": "v0.1.0-beta.8",
+        "published_at": "2026-12-06T11:14:19Z",
+        "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.8",
         "prerelease": true,
         "release_channel": "beta",
-        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./audio-labs-pro_0.1.0-beta.7_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf instal...",
+        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./audio-labs-pro_0.1.0-beta.8_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf instal...",
         "assets": [
           {
             "rule_id": "deb",
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "audio-labs-pro_0.1.0-beta.7_amd64.deb",
-            "size": 33994206,
-            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.7/audio-labs-pro_0.1.0-beta.7_amd64.deb",
-            "sha256": "8a3b35aa210962e431ef1cab24f43e7026ef486d45ae26a6dc7c355e942cc8d0"
+            "name": "audio-labs-pro_0.1.0-beta.8_amd64.deb",
+            "size": 34223176,
+            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.8/audio-labs-pro_0.1.0-beta.8_amd64.deb",
+            "sha256": "97f861b651685c3836e5aad3daa87a087649939bcb08e3006c52a1c52e8135e1"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "audio-labs-pro-0.1.0-beta.7-1.x86_64.rpm",
-            "size": 35110498,
-            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.7/audio-labs-pro-0.1.0-beta.7-1.x86_64.rpm",
-            "sha256": "4d87108a0713423c7006954c24e2a6b987cca8ce45bb5636e69b683a1ddd5130"
+            "name": "audio-labs-pro-0.1.0-beta.8-1.x86_64.rpm",
+            "size": 35319383,
+            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.8/audio-labs-pro-0.1.0-beta.8-1.x86_64.rpm",
+            "sha256": "3f51cf4281dc22c23edb504a7b6af1f3d152e1d2c0c5ea565678ec592c857fc3"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "audio-labs-pro-0.1.0-beta.7-1-x86_64.pkg.tar.zst",
-            "size": 29909286,
-            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.7/audio-labs-pro-0.1.0-beta.7-1-x86_64.pkg.tar.zst",
-            "sha256": "544a42ce6381fb7b5adb0f9fcdfb9dce229fdfc8b6016e7f7d084d722a9c4961"
+            "name": "audio-labs-pro-0.1.0-beta.8-1-x86_64.pkg.tar.zst",
+            "size": 30147177,
+            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.8/audio-labs-pro-0.1.0-beta.8-1-x86_64.pkg.tar.zst",
+            "sha256": "375a53eb061cf07350a5c645ebecd855354586ee59e5dc5988fc5470bd3a3133"
           }
         ]
       },
       "history": [
+        {
+          "tag_name": "v0.1.0-beta.8",
+          "name": "v0.1.0-beta.8",
+          "published_at": "2026-12-06T11:14:19Z",
+          "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.8",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
         {
           "tag_name": "v0.1.0-beta.7",
           "name": "v0.1.0-beta.7",
@@ -364,14 +372,6 @@
           "name": "v0.1.0-beta.4",
           "published_at": "2026-11-26T16:22:38Z",
           "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.4",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.3",
-          "name": "v0.1.0-beta.3",
-          "published_at": "2026-11-26T11:05:50Z",
-          "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.3",
           "prerelease": true,
           "release_channel": "beta"
         }
