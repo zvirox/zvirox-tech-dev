@@ -33,7 +33,8 @@
       "https://github.com/zvirox/easy-edits-pro",
       "https://github.com/zvirox/audio-labs-pro",
       "https://github.com/zvirox/screen-studio-pro",
-      "https://github.com/zvirox/your-tv-friend"
+      "https://github.com/zvirox/your-tv-friend",
+      "https://github.com/zvirox/hey-hi-hello"
     ],
     "contactPoint": [
       {
@@ -111,6 +112,10 @@
 
         <a href="{{ '/downloads/' | relative_url }}" class="{% if page.url contains '/downloads/' %}active{% endif %}" {% if page.url contains '/downloads/' %}aria-current="page"{% endif %}>
           Downloads
+        </a>
+
+        <a href="{{ '/skills/' | relative_url }}" class="{% if page.url contains '/skills/' %}active{% endif %}" {% if page.url contains '/skills/' %}aria-current="page"{% endif %}>
+          Skills
         </a>
 
         <a href="{{ '/guides/' | relative_url }}" class="{% if page.url contains '/guides/' or page.url contains '/articles/' or page.layout == 'post' %}active{% endif %}" {% if page.url contains '/guides/' or page.url contains '/articles/' or page.layout == 'post' %}aria-current="page"{% endif %}>
@@ -206,6 +211,10 @@
         </a>
         <a href="{{ '/downloads/' | relative_url }}" class="{% if page.url contains '/downloads/' %}active{% endif %}">
           <span>Downloads</span>
+          <span class="zv-mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="{{ '/skills/' | relative_url }}" class="{% if page.url contains '/skills/' %}active{% endif %}">
+          <span>Skills</span>
           <span class="zv-mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
         <a href="{{ '/guides/' | relative_url }}" class="{% if page.url contains '/guides/' or page.url contains '/articles/' or page.layout == 'post' %}active{% endif %}">
@@ -327,6 +336,14 @@
 
             <a href="{{ '/downloads/' | relative_url }}">
               Downloads Portal
+            </a>
+
+            <a href="{{ '/skills/' | relative_url }}">
+              Agent Skills
+            </a>
+
+            <a href="{{ '/skills/hey-hi-hello/' | relative_url }}">
+              Hey-Hi-Hello Skill
             </a>
 
             <a href="{{ '/guides/' | relative_url }}">

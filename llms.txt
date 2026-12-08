@@ -26,6 +26,13 @@ GitHub Organization: https://github.com/zvirox
   - Repository: https://github.com/{{ prod.repo }}
 {% endfor %}
 
+## Agent Skills
+
+- [Agent Skills Hub](https://zvirox.in/skills/): Local-first SKILL.md tools and cross-agent prompt routers built by Zvirox.
+- [Hey-Hi-Hello](https://zvirox.in/skills/hey-hi-hello/): v0.3.0 (MIT | Node.js >= 20.12). Cross-agent skill discovery, local lexical ranking, reversible Skill Vault storage, and automatic hooks for Claude Code, Codex, OpenCode, Antigravity, and Cursor.
+  - Repository: https://github.com/zvirox/hey-hi-hello
+  - npm: https://www.npmjs.com/package/hey-hi-hello
+
 ## Core Technical Guides
 
 - [All Guides](https://zvirox.in/guides/)

@@ -308,7 +308,7 @@ html[data-theme="light"] .zv-header {
   white-space: nowrap;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 960px) {
   .zv-brand-tagline {
     display: none;
   }
@@ -4910,6 +4910,82 @@ html[data-theme="light"] .zv-badge-stable-sm {
 
 html[data-theme="light"] .zv-install-cmd-item code {
   color: #1D4ED8;
+}
+
+/* --- Agent Skills / Hey-Hi-Hello Visual Stage --- */
+.zv-visual-hhh {
+  background: #0B0C0E;
+}
+
+.zv-visual-hhh-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zv-hhh-score-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zv-hhh-score-item,
+.zv-hhh-stage-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--zv-font-mono);
+  font-size: 11px;
+}
+
+.zv-hhh-score-name,
+.zv-hhh-stage-id {
+  color: #E2E4E9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zv-hhh-score-track,
+.zv-hhh-stage-bar {
+  height: 6px;
+  background: #1A1C21;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.zv-hhh-score-fill {
+  display: block;
+  height: 100%;
+  background: #3355FF;
+  border-radius: 3px;
+  transform-origin: left center;
+  animation: zv-skill-pulse 4s var(--zv-ease) infinite alternate;
+}
+
+.zv-hhh-fill-alt {
+  background: #22C55E;
+  animation-delay: 0.6s;
+}
+
+.zv-hhh-score-num,
+.zv-hhh-stage-band {
+  text-align: right;
+  color: #4ADE80;
+  font-variant-numeric: tabular-nums;
+}
+
+.zv-hhh-stage-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@keyframes zv-skill-pulse {
+  0%, 100% { opacity: 0.85; transform: scaleX(0.96); }
+  50% { opacity: 1; transform: scaleX(1); }
 }
 
 /* =========================================================

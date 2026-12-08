@@ -398,10 +398,28 @@ permalink: /
 
 
   <!-- =====================================================
-       5. LICENSING PANEL
+       5. AGENT SKILLS + LICENSING PANEL
        ===================================================== -->
 
   <section class="zv-section">
+    <div class="zv-teaser-panel" style="margin-bottom:20px;">
+      <div class="zv-teaser-content">
+        <div class="zv-card-category">Agent Skills · MIT · Node.js &gt;= 20.12</div>
+        <h2 class="zv-teaser-title">Hey-Hi-Hello: Local skill router for coding agents</h2>
+        <p class="zv-teaser-text">
+          Stop paying per-turn prompt tokens for hundreds of idle <code>SKILL.md</code> files. Rank matching local skills, offload dormant ones to a reversible SHA-256 Vault, and wire automatic hooks across Claude Code, Codex, OpenCode, and Antigravity.
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <a href="{{ '/skills/hey-hi-hello/' | relative_url }}" class="zv-button zv-button-primary" style="white-space:nowrap;">
+          Hey-Hi-Hello →
+        </a>
+        <a href="{{ '/skills/' | relative_url }}" class="zv-button zv-button-secondary" style="white-space:nowrap;">
+          All Skills
+        </a>
+      </div>
+    </div>
+
     <div class="zv-teaser-panel">
       <div class="zv-teaser-content">
         <div class="zv-card-category">Per-project licensing</div>
