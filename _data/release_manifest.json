@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:32:58Z",
+  "generated_at": "2026-12-12T14:58:51Z",
   "projects": [
     {
       "id": "sc",
@@ -106,47 +106,55 @@
       "releases_url": "https://github.com/zvirox/screen-studio-pro/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.1.0-beta.9",
-        "name": "v0.1.0-beta.9",
-        "published_at": "2026-12-09T15:07:27Z",
-        "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.9",
+        "tag_name": "v0.1.0-beta.11",
+        "name": "v0.1.0-beta.11",
+        "published_at": "2026-12-11T15:56:42Z",
+        "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.11",
         "prerelease": true,
         "release_channel": "beta",
-        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./screen-studio-pro_0.1.0-beta.9_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf ins...",
+        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./screen-studio-pro_0.1.0-beta.11_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf in...",
         "assets": [
           {
             "rule_id": "deb",
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "screen-studio-pro_0.1.0-beta.9_amd64.deb",
-            "size": 9658946,
-            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.9/screen-studio-pro_0.1.0-beta.9_amd64.deb",
-            "sha256": "1c7ca72c56b1547cc2472538b66ba0e4e3ad4f399e1604198c06ec07b8189273"
+            "name": "screen-studio-pro_0.1.0-beta.11_amd64.deb",
+            "size": 9679116,
+            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.11/screen-studio-pro_0.1.0-beta.11_amd64.deb",
+            "sha256": "f150a68d8803564c23413942aa2699743b01fa165557072b63715a343cebdcda"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "screen-studio-pro-0.1.0-beta.9-1.x86_64.rpm",
-            "size": 10087827,
-            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.9/screen-studio-pro-0.1.0-beta.9-1.x86_64.rpm",
-            "sha256": "7529d186f173cd141772bb1b752953506ead68f333fd18cd0f14e6ea1327f875"
+            "name": "screen-studio-pro-0.1.0-beta.11-1.x86_64.rpm",
+            "size": 10089247,
+            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.11/screen-studio-pro-0.1.0-beta.11-1.x86_64.rpm",
+            "sha256": "8844aa770890e1a710aec293713e31e467a4d21facfae19db89c46b6a899d554"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "screen-studio-pro-0.1.0-beta.9-1-x86_64.pkg.tar.zst",
-            "size": 9126919,
-            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.9/screen-studio-pro-0.1.0-beta.9-1-x86_64.pkg.tar.zst",
-            "sha256": "b2a97da05d9ad4c5212dd6b43d34cab7818566ab17da81065456150be35047ea"
+            "name": "screen-studio-pro-0.1.0-beta.11-1-x86_64.pkg.tar.zst",
+            "size": 9136514,
+            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.11/screen-studio-pro-0.1.0-beta.11-1-x86_64.pkg.tar.zst",
+            "sha256": "23cb652d2c39a30ab47a47addb3e8f94e030526278ae77db7196d50f01e2d908"
           }
         ]
       },
       "history": [
+        {
+          "tag_name": "v0.1.0-beta.11",
+          "name": "v0.1.0-beta.11",
+          "published_at": "2026-12-11T15:56:42Z",
+          "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.11",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
         {
           "tag_name": "v0.1.0-beta.9",
           "name": "v0.1.0-beta.9",
@@ -176,14 +184,6 @@
           "name": "v0.1.0-beta.7",
           "published_at": "2026-12-08T11:06:36Z",
           "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.7",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.6",
-          "name": "v0.1.0-beta.6",
-          "published_at": "2026-12-06T05:59:45Z",
-          "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.6",
           "prerelease": true,
           "release_channel": "beta"
         }
