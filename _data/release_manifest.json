@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:58:51Z",
+  "generated_at": "2026-12-13T13:42:44Z",
   "projects": [
     {
       "id": "sc",
@@ -12,84 +12,84 @@
       "releases_url": "https://github.com/zvirox/starship-control/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.1.0-beta.6",
-        "name": "v0.1.0-beta.6",
-        "published_at": "2026-11-27T14:22:08Z",
-        "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.6",
+        "tag_name": "v0.1.0-beta.9",
+        "name": "v0.1.0-beta.9",
+        "published_at": "2026-12-13T04:52:47Z",
+        "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.9",
         "prerelease": true,
         "release_channel": "beta",
-        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./starship-control_0.1.0-beta.6_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf inst...",
+        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./starship-control_0.1.0-beta.9_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf inst...",
         "assets": [
           {
             "rule_id": "deb",
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "starship-control_0.1.0-beta.6_amd64.deb",
-            "size": 13157400,
-            "browser_download_url": "https://github.com/zvirox/starship-control/releases/download/v0.1.0-beta.6/starship-control_0.1.0-beta.6_amd64.deb",
-            "sha256": "3561d5453db702ff027ea47b0ebc6c6f48a9b1e0243b93141d750b0e3c8e25c7"
+            "name": "starship-control_0.1.0-beta.9_amd64.deb",
+            "size": 13801050,
+            "browser_download_url": "https://github.com/zvirox/starship-control/releases/download/v0.1.0-beta.9/starship-control_0.1.0-beta.9_amd64.deb",
+            "sha256": "65bf0b0e70b1eef2da16537c77e341506fefb0ad2f3f65c995bf504da3e8eebf"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "starship-control-0.1.0-beta.6-1.x86_64.rpm",
-            "size": 13514660,
-            "browser_download_url": "https://github.com/zvirox/starship-control/releases/download/v0.1.0-beta.6/starship-control-0.1.0-beta.6-1.x86_64.rpm",
-            "sha256": "92a651aa94cc3004004b2d1e6020b0c13001b20d228482dd88e1224da37f43dc"
+            "name": "starship-control-0.1.0-beta.9-1.x86_64.rpm",
+            "size": 14199459,
+            "browser_download_url": "https://github.com/zvirox/starship-control/releases/download/v0.1.0-beta.9/starship-control-0.1.0-beta.9-1.x86_64.rpm",
+            "sha256": "e475e191cb322370ee6440812e2833ffb44bcc3bc160780d976779619a5e800b"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "starship-control-0.1.0-beta.6-1-x86_64.pkg.tar.zst",
-            "size": 12433950,
-            "browser_download_url": "https://github.com/zvirox/starship-control/releases/download/v0.1.0-beta.6/starship-control-0.1.0-beta.6-1-x86_64.pkg.tar.zst",
-            "sha256": "35b6b6d3c74d5cda6db0392687dd990847db4e623cc10579d5c5c46375d3d648"
+            "name": "starship-control-0.1.0-beta.9-1-x86_64.pkg.tar.zst",
+            "size": 12995985,
+            "browser_download_url": "https://github.com/zvirox/starship-control/releases/download/v0.1.0-beta.9/starship-control-0.1.0-beta.9-1-x86_64.pkg.tar.zst",
+            "sha256": "7862cadd501297c7fcb67be6aa49a20a3a0331750f1521a19f5f36d00bdfe59b"
           }
         ]
       },
       "history": [
         {
+          "tag_name": "v0.1.0-beta.9",
+          "name": "v0.1.0-beta.9",
+          "published_at": "2026-12-13T04:52:47Z",
+          "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.9",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
+        {
+          "tag_name": "v0.1.0-beta.8",
+          "name": "v0.1.0-beta.8",
+          "published_at": "2026-12-13T03:33:20Z",
+          "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.8",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
+        {
+          "tag_name": "v0.1.0-beta.10",
+          "name": "v0.1.0-beta.10",
+          "published_at": "2026-12-13T06:43:55Z",
+          "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.10",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
+        {
+          "tag_name": "v0.1.0-beta.7",
+          "name": "v0.1.0-beta.7",
+          "published_at": "2026-12-12T16:31:42Z",
+          "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.7",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
+        {
           "tag_name": "v0.1.0-beta.6",
           "name": "v0.1.0-beta.6",
           "published_at": "2026-11-27T14:22:08Z",
           "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.6",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.4",
-          "name": "v0.1.0-beta.4",
-          "published_at": "2026-11-26T09:37:36Z",
-          "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.4",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.3",
-          "name": "v0.1.0-beta.3",
-          "published_at": "2026-11-26T05:39:13Z",
-          "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.3",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.2",
-          "name": "v0.1.0-beta.2",
-          "published_at": "2026-11-25T15:38:20Z",
-          "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.2",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.1",
-          "name": "v0.1.0-beta.1",
-          "published_at": "2026-11-24T13:36:37Z",
-          "html_url": "https://github.com/zvirox/starship-control/releases/tag/v0.1.0-beta.1",
           "prerelease": true,
           "release_channel": "beta"
         }
@@ -106,47 +106,55 @@
       "releases_url": "https://github.com/zvirox/screen-studio-pro/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.1.0-beta.11",
-        "name": "v0.1.0-beta.11",
-        "published_at": "2026-12-11T15:56:42Z",
-        "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.11",
+        "tag_name": "v0.1.0-beta.12",
+        "name": "v0.1.0-beta.12",
+        "published_at": "2026-12-13T07:12:30Z",
+        "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.12",
         "prerelease": true,
         "release_channel": "beta",
-        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./screen-studio-pro_0.1.0-beta.11_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf in...",
+        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./screen-studio-pro_0.1.0-beta.12_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf in...",
         "assets": [
           {
             "rule_id": "deb",
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "screen-studio-pro_0.1.0-beta.11_amd64.deb",
-            "size": 9679116,
-            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.11/screen-studio-pro_0.1.0-beta.11_amd64.deb",
-            "sha256": "f150a68d8803564c23413942aa2699743b01fa165557072b63715a343cebdcda"
+            "name": "screen-studio-pro_0.1.0-beta.12_amd64.deb",
+            "size": 9672176,
+            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.12/screen-studio-pro_0.1.0-beta.12_amd64.deb",
+            "sha256": "80ead045df0d16f518d8483ebaecd9c637bdb2b26b11599e27b228c954991c4b"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "screen-studio-pro-0.1.0-beta.11-1.x86_64.rpm",
-            "size": 10089247,
-            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.11/screen-studio-pro-0.1.0-beta.11-1.x86_64.rpm",
-            "sha256": "8844aa770890e1a710aec293713e31e467a4d21facfae19db89c46b6a899d554"
+            "name": "screen-studio-pro-0.1.0-beta.12-1.x86_64.rpm",
+            "size": 10095383,
+            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.12/screen-studio-pro-0.1.0-beta.12-1.x86_64.rpm",
+            "sha256": "278a9dc73792ab402c48473033a26f60c53256dfa30bedd3cb6bcbd238c33646"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "screen-studio-pro-0.1.0-beta.11-1-x86_64.pkg.tar.zst",
-            "size": 9136514,
-            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.11/screen-studio-pro-0.1.0-beta.11-1-x86_64.pkg.tar.zst",
-            "sha256": "23cb652d2c39a30ab47a47addb3e8f94e030526278ae77db7196d50f01e2d908"
+            "name": "screen-studio-pro-0.1.0-beta.12-1-x86_64.pkg.tar.zst",
+            "size": 9185010,
+            "browser_download_url": "https://github.com/zvirox/screen-studio-pro/releases/download/v0.1.0-beta.12/screen-studio-pro-0.1.0-beta.12-1-x86_64.pkg.tar.zst",
+            "sha256": "69672a3d3085cef07dd9f6d6c99aeaf12f4d46ebe7884eb4024dc48efdef59c3"
           }
         ]
       },
       "history": [
+        {
+          "tag_name": "v0.1.0-beta.12",
+          "name": "v0.1.0-beta.12",
+          "published_at": "2026-12-13T07:12:30Z",
+          "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.12",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
         {
           "tag_name": "v0.1.0-beta.11",
           "name": "v0.1.0-beta.11",
@@ -178,14 +186,6 @@
           "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.10",
           "prerelease": true,
           "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.7",
-          "name": "v0.1.0-beta.7",
-          "published_at": "2026-12-08T11:06:36Z",
-          "html_url": "https://github.com/zvirox/screen-studio-pro/releases/tag/v0.1.0-beta.7",
-          "prerelease": true,
-          "release_channel": "beta"
         }
       ]
     },
@@ -200,47 +200,55 @@
       "releases_url": "https://github.com/zvirox/easy-edits-pro/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.1.3-beta.6",
-        "name": "v0.1.3-beta.6",
-        "published_at": "2026-11-26T15:55:52Z",
-        "html_url": "https://github.com/zvirox/easy-edits-pro/releases/tag/v0.1.3-beta.6",
+        "tag_name": "v0.1.3-beta.7",
+        "name": "v0.1.3-beta.7",
+        "published_at": "2026-12-13T07:12:48Z",
+        "html_url": "https://github.com/zvirox/easy-edits-pro/releases/tag/v0.1.3-beta.7",
         "prerelease": true,
         "release_channel": "beta",
-        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./easy-edits-pro_0.1.3-beta.6_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf instal...",
+        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./easy-edits-pro_0.1.3-beta.7_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf instal...",
         "assets": [
           {
             "rule_id": "deb",
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "easy-edits-pro_0.1.3-beta.6_amd64.deb",
-            "size": 25630560,
-            "browser_download_url": "https://github.com/zvirox/easy-edits-pro/releases/download/v0.1.3-beta.6/easy-edits-pro_0.1.3-beta.6_amd64.deb",
-            "sha256": "d177579f28c6307b414d8daa081fe34cb80c47072ac49b5e1589c7c5307b506d"
+            "name": "easy-edits-pro_0.1.3-beta.7_amd64.deb",
+            "size": 26292102,
+            "browser_download_url": "https://github.com/zvirox/easy-edits-pro/releases/download/v0.1.3-beta.7/easy-edits-pro_0.1.3-beta.7_amd64.deb",
+            "sha256": "327b41f043d4661a174579e559363b7910fc42af9aeef0ca08133d01ad2d4971"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "easy-edits-pro-0.1.3-beta.6-1.x86_64.rpm",
-            "size": 26424544,
-            "browser_download_url": "https://github.com/zvirox/easy-edits-pro/releases/download/v0.1.3-beta.6/easy-edits-pro-0.1.3-beta.6-1.x86_64.rpm",
-            "sha256": "6324b1282fee84982faec70446c5a3110a92f241bbd769852678dd231daf924f"
+            "name": "easy-edits-pro-0.1.3-beta.7-1.x86_64.rpm",
+            "size": 27123504,
+            "browser_download_url": "https://github.com/zvirox/easy-edits-pro/releases/download/v0.1.3-beta.7/easy-edits-pro-0.1.3-beta.7-1.x86_64.rpm",
+            "sha256": "aceb4572a3ae3a9bed86f6fc614094e27127cc8164663f775b79c3215cf4611f"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "easy-edits-pro-0.1.3-beta.6-1-x86_64.pkg.tar.zst",
-            "size": 24304872,
-            "browser_download_url": "https://github.com/zvirox/easy-edits-pro/releases/download/v0.1.3-beta.6/easy-edits-pro-0.1.3-beta.6-1-x86_64.pkg.tar.zst",
-            "sha256": "f2a489bb235694c638ea9c85bb976ffed5cd4276dc2074603266804da984356b"
+            "name": "easy-edits-pro-0.1.3-beta.7-1-x86_64.pkg.tar.zst",
+            "size": 24869101,
+            "browser_download_url": "https://github.com/zvirox/easy-edits-pro/releases/download/v0.1.3-beta.7/easy-edits-pro-0.1.3-beta.7-1-x86_64.pkg.tar.zst",
+            "sha256": "658a7a5ce34eb01100392d937c84f32b72ac1f11cf4b3a74aba87e2dea72bc37"
           }
         ]
       },
       "history": [
+        {
+          "tag_name": "v0.1.3-beta.7",
+          "name": "v0.1.3-beta.7",
+          "published_at": "2026-12-13T07:12:48Z",
+          "html_url": "https://github.com/zvirox/easy-edits-pro/releases/tag/v0.1.3-beta.7",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
         {
           "tag_name": "v0.1.3-beta.6",
           "name": "v0.1.3-beta.6",
@@ -272,14 +280,6 @@
           "html_url": "https://github.com/zvirox/easy-edits-pro/releases/tag/v0.1.3-beta.3",
           "prerelease": true,
           "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.3-beta.2",
-          "name": "Easy Edits Pro v0.1.3-beta.2",
-          "published_at": "2026-11-23T16:13:58Z",
-          "html_url": "https://github.com/zvirox/easy-edits-pro/releases/tag/v0.1.3-beta.2",
-          "prerelease": true,
-          "release_channel": "beta"
         }
       ]
     },
@@ -294,47 +294,55 @@
       "releases_url": "https://github.com/zvirox/audio-labs-pro/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.1.0-beta.11",
-        "name": "v0.1.0-beta.11",
-        "published_at": "2026-12-09T11:31:16Z",
-        "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.11",
+        "tag_name": "v0.1.0-beta.12",
+        "name": "v0.1.0-beta.12",
+        "published_at": "2026-12-13T06:58:37Z",
+        "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.12",
         "prerelease": true,
         "release_channel": "beta",
-        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./audio-labs-pro_0.1.0-beta.11_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf insta...",
+        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./audio-labs-pro_0.1.0-beta.12_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf insta...",
         "assets": [
           {
             "rule_id": "deb",
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "audio-labs-pro_0.1.0-beta.11_amd64.deb",
-            "size": 36756406,
-            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.11/audio-labs-pro_0.1.0-beta.11_amd64.deb",
-            "sha256": "6aa9dedd50ccc7bedad4ec25420a1b6a6672d7552e160ea1b3eac61b4290e856"
+            "name": "audio-labs-pro_0.1.0-beta.12_amd64.deb",
+            "size": 36873428,
+            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.12/audio-labs-pro_0.1.0-beta.12_amd64.deb",
+            "sha256": "fe6f6593ddde32e419745855d1fe8e9e5978ab37f551b377626c0f736026f8a2"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "audio-labs-pro-0.1.0-beta.11-1.x86_64.rpm",
-            "size": 37944598,
-            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.11/audio-labs-pro-0.1.0-beta.11-1.x86_64.rpm",
-            "sha256": "0f25a2f26abd612eeee3181030d62a7c305aac38aab2b62fed6682065591943e"
+            "name": "audio-labs-pro-0.1.0-beta.12-1.x86_64.rpm",
+            "size": 38129749,
+            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.12/audio-labs-pro-0.1.0-beta.12-1.x86_64.rpm",
+            "sha256": "12b6154358bfcec2022bdc02e87f3b230c13bde1f2ee1d28c79bdb82437d3d7a"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "audio-labs-pro-0.1.0-beta.11-1-x86_64.pkg.tar.zst",
-            "size": 32522690,
-            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.11/audio-labs-pro-0.1.0-beta.11-1-x86_64.pkg.tar.zst",
-            "sha256": "4ecca023d08fb859183138282dadffcfa0829967c83ff1dfa05d67e2113040ec"
+            "name": "audio-labs-pro-0.1.0-beta.12-1-x86_64.pkg.tar.zst",
+            "size": 32614927,
+            "browser_download_url": "https://github.com/zvirox/audio-labs-pro/releases/download/v0.1.0-beta.12/audio-labs-pro-0.1.0-beta.12-1-x86_64.pkg.tar.zst",
+            "sha256": "feea9226517d2a07ce178855bad888df6e77e58568063cca7b88c69f4f95ae4d"
           }
         ]
       },
       "history": [
+        {
+          "tag_name": "v0.1.0-beta.12",
+          "name": "v0.1.0-beta.12",
+          "published_at": "2026-12-13T06:58:37Z",
+          "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.12",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
         {
           "tag_name": "v0.1.0-beta.11",
           "name": "v0.1.0-beta.11",
@@ -364,14 +372,6 @@
           "name": "v0.1.0-beta.8",
           "published_at": "2026-12-06T11:14:19Z",
           "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.8",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.7",
-          "name": "v0.1.0-beta.7",
-          "published_at": "2026-12-06T06:06:15Z",
-          "html_url": "https://github.com/zvirox/audio-labs-pro/releases/tag/v0.1.0-beta.7",
           "prerelease": true,
           "release_channel": "beta"
         }
@@ -482,47 +482,55 @@
       "releases_url": "https://github.com/zvirox/net-watch-pro/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.9.2-beta.7",
-        "name": "v0.9.2-beta.7",
-        "published_at": "2026-11-26T10:00:55Z",
-        "html_url": "https://github.com/zvirox/net-watch-pro/releases/tag/v0.9.2-beta.7",
+        "tag_name": "v0.9.2-beta.8",
+        "name": "v0.9.2-beta.8",
+        "published_at": "2026-12-13T06:49:40Z",
+        "html_url": "https://github.com/zvirox/net-watch-pro/releases/tag/v0.9.2-beta.8",
         "prerelease": true,
         "release_channel": "beta",
-        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./net-watch-pro_0.9.2-beta.7_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf install...",
+        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./net-watch-pro_0.9.2-beta.8_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf install...",
         "assets": [
           {
             "rule_id": "deb",
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "net-watch-pro_0.9.2-beta.7_amd64.deb",
-            "size": 9875980,
-            "browser_download_url": "https://github.com/zvirox/net-watch-pro/releases/download/v0.9.2-beta.7/net-watch-pro_0.9.2-beta.7_amd64.deb",
-            "sha256": "0943fd94761aac08c99b21d12eec44385ddab9bfcf8ccfec423cc201ff3fdb37"
+            "name": "net-watch-pro_0.9.2-beta.8_amd64.deb",
+            "size": 11002578,
+            "browser_download_url": "https://github.com/zvirox/net-watch-pro/releases/download/v0.9.2-beta.8/net-watch-pro_0.9.2-beta.8_amd64.deb",
+            "sha256": "dfd9520b23cf4e839a18929da90b13bcc5432bb6eaaebe0c39367c6e073ca790"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "net-watch-pro-0.9.2-beta.7-1.x86_64.rpm",
-            "size": 10142440,
-            "browser_download_url": "https://github.com/zvirox/net-watch-pro/releases/download/v0.9.2-beta.7/net-watch-pro-0.9.2-beta.7-1.x86_64.rpm",
-            "sha256": "ff4512f538e100ef935ed5787db7eef5884a54d625b32057ea90c5ac47457736"
+            "name": "net-watch-pro-0.9.2-beta.8-1.x86_64.rpm",
+            "size": 11302132,
+            "browser_download_url": "https://github.com/zvirox/net-watch-pro/releases/download/v0.9.2-beta.8/net-watch-pro-0.9.2-beta.8-1.x86_64.rpm",
+            "sha256": "3fd11511271da4c3522082ce3b5429f85480785b3e44a3b4d4fb8b6ba73c0fca"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "net-watch-pro-0.9.2-beta.7-1-x86_64.pkg.tar.zst",
-            "size": 9181106,
-            "browser_download_url": "https://github.com/zvirox/net-watch-pro/releases/download/v0.9.2-beta.7/net-watch-pro-0.9.2-beta.7-1-x86_64.pkg.tar.zst",
-            "sha256": "ac91097a22e8abc90c4a98b083f1a6367c15e33659c81d1ce413583625811915"
+            "name": "net-watch-pro-0.9.2-beta.8-1-x86_64.pkg.tar.zst",
+            "size": 10316589,
+            "browser_download_url": "https://github.com/zvirox/net-watch-pro/releases/download/v0.9.2-beta.8/net-watch-pro-0.9.2-beta.8-1-x86_64.pkg.tar.zst",
+            "sha256": "d7bd21ee73e6dccac7005148430f25a6fb121acb3c6b7d84b56a4fa33af10064"
           }
         ]
       },
       "history": [
+        {
+          "tag_name": "v0.9.2-beta.8",
+          "name": "v0.9.2-beta.8",
+          "published_at": "2026-12-13T06:49:40Z",
+          "html_url": "https://github.com/zvirox/net-watch-pro/releases/tag/v0.9.2-beta.8",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
         {
           "tag_name": "v0.9.2-beta.7",
           "name": "v0.9.2-beta.7",
@@ -552,14 +560,6 @@
           "name": "v0.9.2-beta.4",
           "published_at": "2026-11-21T06:03:54Z",
           "html_url": "https://github.com/zvirox/net-watch-pro/releases/tag/v0.9.2-beta.4",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.9.1-beta.3",
-          "name": "v0.9.1-beta.3 — Public beta (signed packages)",
-          "published_at": "2026-11-21T04:16:05Z",
-          "html_url": "https://github.com/zvirox/net-watch-pro/releases/tag/v0.9.1-beta.3",
           "prerelease": true,
           "release_channel": "beta"
         }
