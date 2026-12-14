@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T13:42:44Z",
+  "generated_at": "2026-12-14T14:41:08Z",
   "projects": [
     {
       "id": "sc",
@@ -388,47 +388,55 @@
       "releases_url": "https://github.com/zvirox/agentic-tuneup-pro/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.1.0-beta.4",
-        "name": "v0.1.0-beta.4",
-        "published_at": "2026-11-26T10:45:38Z",
-        "html_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/tag/v0.1.0-beta.4",
+        "tag_name": "v0.1.0-beta.5",
+        "name": "v0.1.0-beta.5",
+        "published_at": "2026-12-14T06:42:09Z",
+        "html_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/tag/v0.1.0-beta.5",
         "prerelease": true,
         "release_channel": "beta",
-        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./agentic-tuneup-pro_0.1.0-beta.4_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf in...",
+        "summary": "Critical cleanup safety fix Earlier versions could move source files through pnpm workspace links. If files disappeared after cleanup, preserve your quarantine and review it before purging anything. Updating does not automatically restore m...",
         "assets": [
           {
             "rule_id": "deb",
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "agentic-tuneup-pro_0.1.0-beta.4_amd64.deb",
-            "size": 7206060,
-            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.4/agentic-tuneup-pro_0.1.0-beta.4_amd64.deb",
-            "sha256": "cc5ace314f052c4f563c51afd2d62af38c541de377df45094541cb8bd5dfef96"
+            "name": "agentic-tuneup-pro_0.1.0-beta.5_amd64.deb",
+            "size": 8190280,
+            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.5/agentic-tuneup-pro_0.1.0-beta.5_amd64.deb",
+            "sha256": "a1a5a89e2b2be6756a8d7850159be8274f88a846df37e7b2001fa086890f7f52"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "agentic-tuneup-pro-0.1.0-beta.4-1.x86_64.rpm",
-            "size": 7362337,
-            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.4/agentic-tuneup-pro-0.1.0-beta.4-1.x86_64.rpm",
-            "sha256": "3bedf4b0cedae72480967db7e2c023c7a0c8d2a398f358d1594003668ce5e752"
+            "name": "agentic-tuneup-pro-0.1.0-beta.5-1.x86_64.rpm",
+            "size": 8384815,
+            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.5/agentic-tuneup-pro-0.1.0-beta.5-1.x86_64.rpm",
+            "sha256": "c73856ae7a153d275e7490bef82d46a36ce08d509f918e09484d0eff39ab5fdd"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "agentic-tuneup-pro-0.1.0-beta.4-1-x86_64.pkg.tar.zst",
-            "size": 7071950,
-            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.4/agentic-tuneup-pro-0.1.0-beta.4-1-x86_64.pkg.tar.zst",
-            "sha256": "a0ef1cd33120468521461081b0e76420c689131289015783eda75ce2b526192e"
+            "name": "agentic-tuneup-pro-0.1.0-beta.5-1-x86_64.pkg.tar.zst",
+            "size": 8004151,
+            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.5/agentic-tuneup-pro-0.1.0-beta.5-1-x86_64.pkg.tar.zst",
+            "sha256": "9d47f203692ebbadc9c3165f500deaa31d10ab898162419c255c4c492fecc268"
           }
         ]
       },
       "history": [
+        {
+          "tag_name": "v0.1.0-beta.5",
+          "name": "v0.1.0-beta.5",
+          "published_at": "2026-12-14T06:42:09Z",
+          "html_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/tag/v0.1.0-beta.5",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
         {
           "tag_name": "v0.1.0-beta.4",
           "name": "v0.1.0-beta.4",
@@ -460,14 +468,6 @@
           "html_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/tag/v0.1.0-beta.1",
           "prerelease": true,
           "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.0.4-alpha",
-          "name": "v0.0.4-alpha — Mother Ship Interface Refinement",
-          "published_at": "2026-11-23T15:25:28Z",
-          "html_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/tag/v0.0.4-alpha",
-          "prerelease": true,
-          "release_channel": "alpha"
         }
       ]
     },
