@@ -44,14 +44,7 @@
       "repo_url": "https://github.com/climin-ai/mother-ship-code",
       "summary": "Self-hosted, single-admin browser-based AI coding agent for your own Linux VPS. Clone repos, review snapshot-bound diffs, and open GitHub PRs behind Caddy HTTPS.",
       "delivery": "Docker Compose · Self-Hosted VPS",
-      "stack": "TypeScript · Node 22 · React 19 · Docker Compose · Caddy",
-      "screenshots": [
-        { "src": "/assets/images/climin-ai/mothership-code-agent-workspace.webp", "alt": "Mothership Code agent workspace with project sidebar and Server Files drawer", "caption": "Workspace & Server Files — Code Mode, Chat Mode, and repo browser" },
-        { "src": "/assets/images/climin-ai/mothership-code-login-dark.webp", "alt": "Mothership Code dark mode single-admin login screen", "caption": "Single-Admin Sign-In — Dark matte theme with secure session cookie" },
-        { "src": "/assets/images/climin-ai/mothership-code-login-light.webp", "alt": "Mothership Code light mode single-admin login screen", "caption": "Single-Admin Sign-In — Matching light theme" },
-        { "src": "/assets/images/climin-ai/mothership-code-settings.webp", "alt": "Mothership Code settings screen with providers, models, and server details", "caption": "Settings — Provider keys, model picker, project, and server status" },
-        { "src": "/assets/images/climin-ai/mothership-code-welcome-tour.webp", "alt": "Mothership Code first-login welcome tour card", "caption": "Welcome Tour — Guided onboarding cards on first sign-in" }
-      ]
+      "stack": "TypeScript · Node 22 · React 19 · Docker Compose · Caddy"
     },
     {
       "id": "mothership-vibe",

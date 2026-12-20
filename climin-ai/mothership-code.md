@@ -5,10 +5,9 @@ description: "Mothership Code v1.0.0 (MIT): single-admin browser-based AI coding
 permalink: /climin-ai/mothership-code/
 rail:
   - { id: "top", label: "Top" }
-  - { id: "gallery", label: "01 Gallery" }
-  - { id: "highlights", label: "02 Features" }
-  - { id: "quickstart", label: "03 Deploy" }
-  - { id: "security", label: "04 Security" }
+  - { id: "highlights", label: "01 Features" }
+  - { id: "quickstart", label: "02 Deploy" }
+  - { id: "security", label: "03 Security" }
 ---
 
 {% assign mc = site.data.climin_ai.products | where: "id", "mothership-code" | first %}
@@ -29,23 +28,20 @@ rail:
         <a class="btn" href="{{ '/climin-ai/mothership-vibe/' | relative_url }}">Compare w/ Vibe →</a>
       </div>
     </div>
-    <div style="border:1px solid var(--line-strong);background:var(--bg-sunken);overflow:hidden;">
-      <img src="{{ '/assets/images/climin-ai/mothership-code-agent-workspace.webp' | relative_url }}" alt="Mothership Code agent workspace with Server Files drawer" style="width:100%;height:auto;">
+    <div class="bp-cell bp-cell-raised" style="border:1px solid var(--line-strong);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;">
+      <img src="{{ mc.logo | relative_url }}" alt="Mothership Code logo" width="84" height="84" style="object-fit:contain;">
+      <div class="hud-label text-accent">Single-Admin VPS · Caddy Auto-HTTPS</div>
+      <div class="pill-row" style="justify-content:center;">
+        <span class="pill">TypeScript</span>
+        <span class="pill">Node 22</span>
+        <span class="pill">React 19</span>
+        <span class="pill">Docker Compose</span>
+      </div>
     </div>
   </div>
 </section>
 
-{% include v2/section-head.html id="gallery" index="01" title="Screenshot Library" tag="REAL APP CAPTURES" %}
-<div id="gallery" class="bp-grid bp-cols-2" data-reveal-group>
-  {% for shot in mc.screenshots %}
-  <figure class="bp-cell" style="margin:0;">
-    <img src="{{ shot.src | relative_url }}" alt="{{ shot.alt }}" style="width:100%;height:auto;border:1px solid var(--line);" loading="lazy">
-    <figcaption class="hud-label text-muted" style="margin-top:0.75rem;">{{ shot.caption }}</figcaption>
-  </figure>
-  {% endfor %}
-</div>
-
-{% include v2/section-head.html id="highlights" index="02" title="Core Features" tag="6 CAPABILITIES" %}
+{% include v2/section-head.html id="highlights" index="01" title="Core Features" tag="6 CAPABILITIES" %}
 <div id="highlights" class="bp-grid bp-cols-3" data-reveal-group>
   <div class="bp-cell">
     <span class="hud-label text-accent">01</span>
@@ -79,7 +75,7 @@ rail:
   </div>
 </div>
 
-{% include v2/section-head.html id="quickstart" index="03" title="VPS Quickstart" tag="UBUNTU 24.04 / DEBIAN 12" %}
+{% include v2/section-head.html id="quickstart" index="02" title="VPS Quickstart" tag="UBUNTU 24.04 / DEBIAN 12" %}
 <div id="quickstart" class="bp-cell-lg" style="display:grid;gap:1.25rem;">
   <p class="text-muted" style="margin:0;max-width:65ch;">
     Recommended minimum: 2 vCPU, 4 GB RAM, 20+ GB SSD, Docker Compose plugin, and a DNS A record pointing at your VPS for automatic Caddy HTTPS.
@@ -95,7 +91,7 @@ curl -fsS https://your-domain.example/healthz
 curl -fsS https://your-domain.example/api/v1/health" %}
 </div>
 
-{% include v2/section-head.html id="security" index="04" title="Three-Service Security Model" tag="ISOLATED SIDECAR" %}
+{% include v2/section-head.html id="security" index="03" title="Three-Service Security Model" tag="ISOLATED SIDECAR" %}
 <div id="security" class="bp-grid bp-cols-3">
   <div class="bp-cell">
     <span class="hud-label text-accent">app</span>

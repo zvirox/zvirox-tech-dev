@@ -217,7 +217,10 @@ rail:
         </div>
         <div class="zv-card-media">
           {% if cp.id == 'mothership-code' %}
-            <img class="shot" src="{{ '/assets/images/climin-ai/mothership-code-agent-workspace.webp' | relative_url }}" alt="Mothership Code workspace" loading="lazy">
+            <div class="zv-media-blueprint">
+              <span class="hud-label text-faint">Docker Compose · Caddy HTTPS</span>
+              <span class="pill">{{ cp.version }}</span>
+            </div>
           {% elsif cp.id == 'gateway' %}
             <div class="zv-media-blueprint">
               <span class="hud-label text-faint">OpenAI + Anthropic SSE</span>
