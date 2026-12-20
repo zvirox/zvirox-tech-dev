@@ -18,7 +18,7 @@ permalink: /about/
         Hi, I'm Prakashpuri Gauswami <span>(@zvirox)</span>
       </h1>
       <p class="zv-about-hero-lead">
-        Cybersecurity Analyst, SOC Practitioner, and Agentic AI Builder in Patan, Gujarat, India. I build 7 Linux desktop apps (including Mothership Vibe), 1 Android TV launcher, 1 self-hosted VPS agent, 1 commercial SaaS (Climin AI Gateway, coming soon), 1 AI agent skill, and 2 supporting repos for open telemetry and internal release management.
+        Cybersecurity Analyst, SOC Practitioner, and Agentic AI Builder in Patan, Gujarat, India. I build 7 Linux desktop apps (including Mothership Vibe), 1 Android TV launcher, 1 self-hosted web app (Mothership Code), 1 commercial SaaS (Climin AI Gateway, coming soon), 1 AI agent skill, and 2 supporting repos for open telemetry and internal release management.
       </p>
     </div>
   </section>
@@ -94,7 +94,7 @@ permalink: /about/
         <div class="zv-card-category">Complete portfolio</div>
         <h2 class="zv-section-title">What I Build</h2>
         <p class="text-muted" style="margin:0.4rem 0 0;font-size:0.92rem;">
-          7 Linux desktop apps (including Mothership Vibe) · 1 Android TV app · 1 self-hosted VPS agent · 1 commercial SaaS · 1 agent skill · 2 supporting repos.
+          7 Linux desktop apps (including Mothership Vibe) · 1 Android TV app · 1 self-hosted web app · 1 commercial SaaS · 1 agent skill · 2 supporting repos.
         </p>
       </div>
       <a href="{{ '/downloads/' | relative_url }}" class="zv-section-link">Download Portal →</a>
