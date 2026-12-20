@@ -33,14 +33,13 @@ permalink: /press-kit/
   </div>
   <div class="bp-cell" style="text-align:center;">
     <div style="background:var(--bg-raised);padding:1.25rem;border:1px solid var(--line);margin-bottom:0.75rem;">
-      <img class="only-light" src="{{ '/assets/images/logos/mothership.png' | relative_url }}" alt="Mothership Logo" style="height:48px;width:auto;margin:0 auto;">
-      <img class="only-dark" src="{{ '/assets/images/logos/mothership-dark.png' | relative_url }}" alt="Mothership Dark Logo" style="height:48px;width:auto;margin:0 auto;">
+      <img src="{{ '/assets/images/logos/mothership-code.png' | relative_url }}" alt="Mothership Code Logo" style="height:48px;width:auto;margin:0 auto;">
     </div>
-    <div class="hud-label text-strong">Mothership</div>
+    <div class="hud-label text-strong">Mothership Code</div>
   </div>
 </div>
 
-{% include v2/section-head.html index="02" title="App & Skill Icons" tag="8 PRODUCTS" %}
+{% include v2/section-head.html index="02" title="App, Skill & Spec Icons" tag="10 PRODUCTS" %}
 <div class="bp-grid bp-cols-4">
   {% for p in site.data.download_products %}
   <div class="bp-cell" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.65rem;">
@@ -54,6 +53,17 @@ permalink: /press-kit/
     <img src="{{ hhh.logo | relative_url }}" alt="hey-hi-hello" width="64" height="64" style="object-fit:contain;">
     <div class="hud-label text-strong">{{ hhh.name }}</div>
     <a class="hud-label text-accent" href="{{ hhh.logo | relative_url }}" download>PNG ↓</a>
+  </div>
+  {% assign cet = site.data.specs | first %}
+  <div class="bp-cell" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.65rem;">
+    <img src="{{ cet.logo | relative_url }}" alt="Capture Event Track" width="64" height="64" style="object-fit:contain;">
+    <div class="hud-label text-strong">{{ cet.name }}</div>
+    <a class="hud-label text-accent" href="{{ cet.logo | relative_url }}" download>PNG ↓</a>
+  </div>
+  <div class="bp-cell" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.65rem;">
+    <img src="{{ '/assets/images/logos/mothership-vibe.png' | relative_url }}" alt="Mothership Vibe" width="64" height="64" style="object-fit:contain;">
+    <div class="hud-label text-strong">Mothership Vibe</div>
+    <a class="hud-label text-accent" href="{{ '/assets/images/logos/mothership-vibe.png' | relative_url }}" download>PNG ↓</a>
   </div>
 </div>
 

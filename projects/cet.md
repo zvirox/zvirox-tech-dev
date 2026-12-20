@@ -28,7 +28,7 @@ rail:
       </div>
     </div>
     <div class="bp-cell bp-cell-raised" style="border:1px solid var(--line-strong);text-align:center;">
-      <span class="zv-card-monogram" style="margin:0 auto 1rem;width:76px;height:76px;font-size:1rem;box-shadow:none;">.CET</span>
+      <img src="{{ cet.logo | relative_url }}" alt="Capture Event Track logo" width="84" height="84" style="margin:0 auto 1rem;object-fit:contain;">
       <div class="hud-label text-accent">my-recording.mkv + my-recording.cet.jsonl</div>
       <p class="zv-card-desc" style="margin-top:0.5rem;">Fingerprinted sidecar linking Screen Studio Pro → Starship Control → Easy Edits Pro.</p>
     </div>

@@ -8,6 +8,7 @@
     "license": "Apache-2.0 / CC BY 4.0",
     "status": "Open Spec",
     "url": "/projects/cet/",
+    "logo": "/assets/images/logos/cet.png",
     "repo": "zvirox/capture-event-track",
     "repo_url": "https://github.com/zvirox/capture-event-track",
     "tagline": "Open, recorder-neutral JSON Lines sidecar format for screen recording telemetry.",

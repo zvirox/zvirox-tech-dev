@@ -186,7 +186,7 @@ rail:
         </div>
       </div>
       <div class="zv-card-icon-slot">
-        <span class="zv-card-monogram">.CET</span>
+        <img class="zv-card-icon" src="{{ cet.logo | relative_url }}" alt="{{ cet.name }} logo" width="60" height="60" loading="lazy">
       </div>
       <div class="zv-card-body">
         <h3 class="zv-card-title">{{ cet.name }}</h3>

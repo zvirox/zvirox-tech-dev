@@ -33,8 +33,7 @@ rail:
       </div>
     </div>
     <div class="bp-cell bp-cell-raised" style="border:1px solid var(--line-strong);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;">
-      <img class="only-light" src="{{ mv.logo | relative_url }}" alt="Mothership Vibe logo" width="84" height="84">
-      <img class="only-dark" src="{{ mv.logo_dark | relative_url }}" alt="Mothership Vibe logo" width="84" height="84">
+      <img src="{{ mv.logo | relative_url }}" alt="Mothership Vibe logo" width="84" height="84" style="object-fit:contain;">
       <div class="hud-label text-accent">Native Desktop · Zero Cloud VPS Needed</div>
       <div class="pill-row" style="justify-content:center;">
         <span class="pill">Rust + Tauri 2</span>

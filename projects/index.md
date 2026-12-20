@@ -39,7 +39,7 @@ rail:
       </a>
       {% endfor %}
       <a class="icon-dock-item" href="{{ '/projects/cet/' | relative_url }}">
-        <span class="zv-card-monogram" style="width:42px;height:42px;box-shadow:none;">.CET</span>
+        <img src="{{ '/assets/images/logos/cet.png' | relative_url }}" alt="Capture Event Track" width="42" height="42">
         <span class="icon-dock-label">CET</span>
       </a>
     </div>
@@ -111,7 +111,7 @@ rail:
       </div>
     </div>
     <div class="zv-card-icon-slot">
-      <span class="zv-card-monogram">.CET</span>
+      <img class="zv-card-icon" src="{{ cet.logo | relative_url }}" alt="{{ cet.name }} logo" width="60" height="60" loading="lazy">
     </div>
     <div class="zv-card-body">
       <h2 class="zv-card-title">{{ cet.name }}</h2>
