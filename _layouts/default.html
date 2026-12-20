@@ -8,10 +8,27 @@
   {% seo %}
   {% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
 
-  <!-- Favicons and browser UI theme -->
   <link rel="icon" type="image/png" href="{{ '/assets/images/zvirox-logo.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/images/zvirox-logo.png' | relative_url }}">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <!-- Synchronous OS-auto theme init (zero FOUC): manual override > OS prefers-color-scheme -->
+  <script>
+    (function () {
+      var theme;
+      try {
+        theme = localStorage.getItem("zvirox-theme");
+      } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#160709" : "#FFFFFF");
+    })();
+  </script>
 
   <!-- Organization & Knowledge Graph Schema -->
   <script type="application/ld+json">
@@ -21,7 +38,7 @@
     "name": "Zvirox",
     "url": "https://zvirox.in/",
     "logo": "https://zvirox.in/assets/images/zvirox-logo.png",
-    "description": "Open-source video, audio and TV software for Linux and Android TV.",
+    "description": "Open-source local-first Linux desktop apps, Android TV launcher, AI agent skills, and the Climin AI coding stack.",
     "founder": {
       "@type": "Person",
       "name": "Prakashpuri Gauswami",
@@ -30,11 +47,17 @@
     },
     "sameAs": [
       "https://github.com/zvirox",
+      "https://github.com/zvirox/starship-control",
+      "https://github.com/zvirox/screen-studio-pro",
       "https://github.com/zvirox/easy-edits-pro",
       "https://github.com/zvirox/audio-labs-pro",
-      "https://github.com/zvirox/screen-studio-pro",
+      "https://github.com/zvirox/agentic-tuneup-pro",
+      "https://github.com/zvirox/net-watch-pro",
       "https://github.com/zvirox/your-tv-friend",
-      "https://github.com/zvirox/hey-hi-hello"
+      "https://github.com/zvirox/capture-event-track",
+      "https://github.com/zvirox/hey-hi-hello",
+      "https://github.com/climin-ai/mother-ship-code",
+      "https://github.com/climin-ai/mothership-vibe"
     ],
     "contactPoint": [
       {
@@ -51,532 +74,263 @@
   }
   </script>
 
-  <!-- Prevent theme flash on page load -->
-  <script>
-    (function () {
-      const savedTheme = localStorage.getItem("zvirox-theme");
-      if (savedTheme === "light") {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-    })();
-  </script>
-
-  <!-- Feed autodiscovery -->
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
-
-  <!-- Zvirox stylesheet with cache-busting -->
-  <link
-    rel="stylesheet"
-    href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}"
-  >
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- =====================================================
-       HEADER
+       STICKY HEADER (#site-nav, 48px)
        ===================================================== -->
-
-  <header class="zv-header">
-
-    <!-- Scroll progress indicator -->
-    <div id="zv-scroll-progress" class="zv-scroll-progress" aria-hidden="true"></div>
-
-    <div class="zv-container zv-header-inner">
-
-      <!-- Brand -->
-      <a
-        class="zv-brand"
-        href="{{ '/' | relative_url }}"
-        aria-label="Zvirox home"
-      >
-        <img
-          src="{{ '/assets/images/zvirox-logo.png' | relative_url }}"
-          alt="Zvirox - open-source software"
-          width="130"
-          height="48"
-        >
-        <span class="zv-brand-tagline">Linux &amp; Android TV software</span>
+  <header id="site-nav">
+    <div id="zv-scroll-progress" class="nav-progress" aria-hidden="true"></div>
+    <div class="nav-inner">
+      <a class="nav-brand" href="{{ '/' | relative_url }}" aria-label="Zvirox home">
+        <img class="only-light" src="{{ '/assets/images/zvirox-logo.png' | relative_url }}" alt="Zvirox" width="110" height="41">
+        <img class="only-dark" src="{{ '/assets/images/zvirox-logo-dark.png' | relative_url }}" alt="Zvirox" width="110" height="41">
       </a>
 
+      <nav class="nav-links" aria-label="Primary navigation">
+        <div class="nav-item">
+          <a href="{{ '/' | relative_url }}" class="nav-link{% if page.url == '/' %} is-active{% endif %}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
+        </div>
 
-      <!-- Navigation -->
-      <nav
-        class="zv-nav"
-        aria-label="Main navigation"
-      >
+        <!-- 1. Apps Suite Dropdown -->
+        <div class="nav-item">
+          <button type="button" class="nav-trigger{% if page.url contains '/projects/' or page.url contains '/linux/' %} is-active{% endif %}" data-menu-trigger aria-expanded="false" aria-controls="dd-apps">
+            Apps
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="dd-apps" class="nav-dropdown nav-dropdown-wide" role="menu">
+            <a class="nav-dd-item" href="{{ '/projects/' | relative_url }}" role="menuitem">
+              <span class="nav-dd-badge">ALL</span>
+              <span><div class="nav-dd-title">Zvirox Apps Suite</div><div class="nav-dd-meta">6 Linux Apps · Android TV · CET Spec</div></span>
+            </a>
+            {% for p in site.data.download_products %}
+            <a class="nav-dd-item" href="{{ p.project_url | relative_url }}" role="menuitem">
+              {% if p.logo %}
+                <img class="nav-dd-logo" src="{{ p.logo | relative_url }}" alt="" width="24" height="24">
+              {% else %}
+                <span class="nav-dd-badge">{{ p.id | upcase }}</span>
+              {% endif %}
+              <span>
+                <div class="nav-dd-title">{{ p.name }}</div>
+                <div class="nav-dd-meta">{% if p.id == 'sc' %}Flagship Orchestrator · Linux{% elsif p.category == 'android' %}Android TV Launcher{% else %}Linux Desktop App{% endif %}</div>
+              </span>
+            </a>
+            {% endfor %}
+            <a class="nav-dd-item" href="{{ '/projects/cet/' | relative_url }}" role="menuitem">
+              <span class="nav-dd-badge">CET</span>
+              <span><div class="nav-dd-title">Capture Event Track</div><div class="nav-dd-meta">Open Telemetry Spec · v0.1-draft</div></span>
+            </a>
+          </div>
+        </div>
 
-        <a href="{{ '/projects/' | relative_url }}" class="{% if page.url contains '/projects/' %}active{% endif %}" {% if page.url contains '/projects/' %}aria-current="page"{% endif %}>
-          Projects
-        </a>
+        <!-- 2. Skills Dropdown -->
+        <div class="nav-item">
+          <button type="button" class="nav-trigger{% if page.url contains '/skills/' %} is-active{% endif %}" data-menu-trigger aria-expanded="false" aria-controls="dd-skills">
+            Skills
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="dd-skills" class="nav-dropdown" role="menu">
+            <a class="nav-dd-item" href="{{ '/skills/' | relative_url }}" role="menuitem">
+              <span class="nav-dd-badge">HUB</span>
+              <span><div class="nav-dd-title">Agent Skills Hub</div><div class="nav-dd-meta">Open-source AI agent tooling</div></span>
+            </a>
+            {% for sk in site.data.skills %}
+            <a class="nav-dd-item" href="{{ sk.url | relative_url }}" role="menuitem">
+              <img class="nav-dd-logo" src="{{ sk.logo | relative_url }}" alt="" width="24" height="24">
+              <span><div class="nav-dd-title">{{ sk.name }}</div><div class="nav-dd-meta">v{{ sk.version }} · CLI Router &amp; Vault</div></span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
 
-        <a href="{{ '/downloads/' | relative_url }}" class="{% if page.url contains '/downloads/' %}active{% endif %}" {% if page.url contains '/downloads/' %}aria-current="page"{% endif %}>
-          Downloads
-        </a>
+        <!-- 3. Climin AI Dropdown -->
+        <div class="nav-item">
+          <button type="button" class="nav-trigger{% if page.url contains '/climin-ai/' %} is-active{% endif %}" data-menu-trigger aria-expanded="false" aria-controls="dd-climin">
+            Climin AI
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="dd-climin" class="nav-dropdown nav-dropdown-wide" role="menu">
+            <a class="nav-dd-item" href="{{ '/climin-ai/' | relative_url }}" role="menuitem">
+              <img class="nav-dd-logo" src="{{ '/assets/images/logos/climin-ai.png' | relative_url }}" alt="" width="24" height="24">
+              <span><div class="nav-dd-title">Climin AI Overview</div><div class="nav-dd-meta">3-Product AI Coding Stack</div></span>
+            </a>
+            {% for cp in site.data.climin_ai.products %}
+            <a class="nav-dd-item" href="{{ cp.url | relative_url }}" role="menuitem">
+              {% if cp.logo_dark %}
+                <img class="nav-dd-logo only-light" src="{{ cp.logo | relative_url }}" alt="" width="24" height="24">
+                <img class="nav-dd-logo only-dark" src="{{ cp.logo_dark | relative_url }}" alt="" width="24" height="24">
+              {% else %}
+                <img class="nav-dd-logo" src="{{ cp.logo | relative_url }}" alt="" width="24" height="24">
+              {% endif %}
+              <span><div class="nav-dd-title">{{ cp.name }}</div><div class="nav-dd-meta">{{ cp.kind }} · {{ cp.status }}</div></span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
 
-        <a href="{{ '/skills/' | relative_url }}" class="{% if page.url contains '/skills/' %}active{% endif %}" {% if page.url contains '/skills/' %}aria-current="page"{% endif %}>
-          Skills
-        </a>
-
-        <a href="{{ '/guides/' | relative_url }}" class="{% if page.url contains '/guides/' or page.url contains '/articles/' or page.layout == 'post' %}active{% endif %}" {% if page.url contains '/guides/' or page.url contains '/articles/' or page.layout == 'post' %}aria-current="page"{% endif %}>
-          Guides
-        </a>
-
-        <a href="{{ '/licensing/' | relative_url }}" class="{% if page.url contains '/licensing/' %}active{% endif %}" {% if page.url contains '/licensing/' %}aria-current="page"{% endif %}>
-          Licensing
-        </a>
-
-        <a href="{{ '/about/' | relative_url }}" class="{% if page.url contains '/about/' %}active{% endif %}" {% if page.url contains '/about/' %}aria-current="page"{% endif %}>
-          About
-        </a>
-
-        <a href="{{ '/contact/' | relative_url }}" class="{% if page.url contains '/contact/' %}active{% endif %}" {% if page.url contains '/contact/' %}aria-current="page"{% endif %}>
-          Contact
-        </a>
-
+        <div class="nav-item">
+          <a href="{{ '/downloads/' | relative_url }}" class="nav-link{% if page.url contains '/downloads/' %} is-active{% endif %}" {% if page.url contains '/downloads/' %}aria-current="page"{% endif %}>Downloads</a>
+        </div>
+        <div class="nav-item">
+          <a href="{{ '/guides/' | relative_url }}" class="nav-link{% if page.url contains '/guides/' or page.url contains '/articles/' or page.layout == 'post' or page.url contains '/faq/' %} is-active{% endif %}">Guides</a>
+        </div>
+        <div class="nav-item">
+          <a href="{{ '/about/' | relative_url }}" class="nav-link{% if page.url contains '/about/' %} is-active{% endif %}">About</a>
+        </div>
       </nav>
 
-
-      <!-- Header controls -->
-      <div class="zv-header-actions">
-
-        <!-- GitHub link button -->
-        <a
-          href="https://github.com/zvirox"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="zv-icon-button zv-github-button"
-          aria-label="Zvirox on GitHub"
-          title="GitHub"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-          </svg>
+      <div class="nav-actions">
+        <a class="nav-icon-btn" href="https://github.com/zvirox" target="_blank" rel="noopener noreferrer" aria-label="Zvirox on GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
         </a>
-
-        <!-- Theme toggle -->
-        <button
-          id="zv-theme-toggle"
-          class="zv-icon-button"
-          type="button"
-          aria-label="Switch to light mode"
-          title="Switch theme"
-        >
-          <span id="zv-theme-icon" aria-hidden="true">☀️</span>
+        <button id="theme-toggle" type="button" class="nav-icon-btn" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="only-light" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="only-dark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
-
-        <!-- Mobile menu button -->
-        <button
-          id="zv-menu-button"
-          class="zv-icon-button zv-menu-button"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="zv-mobile-drawer"
-          title="Open menu"
-        >
-          <span id="zv-menu-icon" aria-hidden="true">☰</span>
+        <a class="nav-cta" href="{{ '/downloads/' | relative_url }}">Get Apps ↗</a>
+        <button id="mobile-nav-toggle" type="button" class="nav-icon-btn nav-mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
-
       </div>
-
     </div>
 
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <div class="mobile-drawer-group">
+        <a class="mobile-drawer-link" href="{{ '/' | relative_url }}"><span>Home</span><span>→</span></a>
+        <a class="mobile-drawer-link" href="{{ '/projects/' | relative_url }}"><span>1. Zvirox Apps Suite</span><span>8</span></a>
+        <a class="mobile-drawer-link" href="{{ '/skills/' | relative_url }}"><span>2. Skills (hey-hi-hello)</span><span>v1.2.0</span></a>
+        <a class="mobile-drawer-link" href="{{ '/climin-ai/' | relative_url }}"><span>3. Climin AI Stack</span><span>3</span></a>
+        <a class="mobile-drawer-link" href="{{ '/climin-ai/gateway/' | relative_url }}"><span class="text-muted">↳ Gateway API Spec</span><span>Soon</span></a>
+        <a class="mobile-drawer-link" href="{{ '/climin-ai/mothership-code/' | relative_url }}"><span class="text-muted">↳ Mothership Code</span><span>v1.0.0</span></a>
+        <a class="mobile-drawer-link" href="{{ '/climin-ai/mothership-vibe/' | relative_url }}"><span class="text-muted">↳ Mothership Vibe</span><span>v0.1.0</span></a>
+        <a class="mobile-drawer-link" href="{{ '/downloads/' | relative_url }}"><span>Download Portal</span><span>↗</span></a>
+        <a class="mobile-drawer-link" href="{{ '/linux/' | relative_url }}"><span>Linux Setup Guide</span><span>→</span></a>
+        <a class="mobile-drawer-link" href="{{ '/guides/' | relative_url }}"><span>Guides &amp; Articles</span><span>→</span></a>
+        <a class="mobile-drawer-link" href="{{ '/faq/' | relative_url }}"><span>FAQ</span><span>→</span></a>
+        <a class="mobile-drawer-link" href="{{ '/about/' | relative_url }}"><span>About</span><span>→</span></a>
+        <a class="mobile-drawer-link" href="{{ '/contact/' | relative_url }}"><span>Contact</span><span>→</span></a>
+      </div>
+    </div>
   </header>
 
-
-  <!-- =====================================================
-       MOBILE NAVIGATION DRAWER
-       ===================================================== -->
-
-  <div id="zv-mobile-drawer" class="zv-mobile-drawer" aria-hidden="true">
-    <div class="zv-mobile-drawer-backdrop" id="zv-drawer-backdrop"></div>
-    <div class="zv-mobile-drawer-content" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-      <div class="zv-mobile-drawer-header">
-        <span class="zv-card-category">Navigation</span>
-        <button
-          id="zv-mobile-close"
-          class="zv-icon-button"
-          type="button"
-          aria-label="Close navigation menu"
-        >
-          <span aria-hidden="true">✕</span>
-        </button>
-      </div>
-
-      <nav class="zv-mobile-nav" aria-label="Mobile navigation">
-        <a href="{{ '/projects/' | relative_url }}" class="{% if page.url contains '/projects/' %}active{% endif %}">
-          <span>Projects</span>
-          <span class="zv-mobile-nav-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="{{ '/downloads/' | relative_url }}" class="{% if page.url contains '/downloads/' %}active{% endif %}">
-          <span>Downloads</span>
-          <span class="zv-mobile-nav-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="{{ '/skills/' | relative_url }}" class="{% if page.url contains '/skills/' %}active{% endif %}">
-          <span>Skills</span>
-          <span class="zv-mobile-nav-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="{{ '/guides/' | relative_url }}" class="{% if page.url contains '/guides/' or page.url contains '/articles/' or page.layout == 'post' %}active{% endif %}">
-          <span>Guides</span>
-          <span class="zv-mobile-nav-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="{{ '/licensing/' | relative_url }}" class="{% if page.url contains '/licensing/' %}active{% endif %}">
-          <span>Licensing</span>
-          <span class="zv-mobile-nav-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="{{ '/about/' | relative_url }}" class="{% if page.url contains '/about/' %}active{% endif %}">
-          <span>About</span>
-          <span class="zv-mobile-nav-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="{{ '/contact/' | relative_url }}" class="{% if page.url contains '/contact/' %}active{% endif %}">
-          <span>Contact</span>
-          <span class="zv-mobile-nav-arrow" aria-hidden="true">→</span>
-        </a>
-      </nav>
-
-      <div class="zv-mobile-drawer-footer">
-        <p>Open-source video, audio and TV software for Linux and Android TV.</p>
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
-          <a href="https://github.com/zvirox" target="_blank" rel="noopener noreferrer" class="zv-button zv-button-secondary" style="width:100%; justify-content:center; min-height:40px; font-size:13px;">
-            GitHub Profile ↗
-          </a>
-          <a href="mailto:info@zvirox.in" class="zv-button zv-button-secondary" style="width:100%; justify-content:center; min-height:40px; font-size:13px;">
-            info@zvirox.in
-          </a>
-        </div>
-      </div>
+  <!-- Right-gutter Scroll Ruler (>=1536px ONLY) -->
+  {% if page.rail %}
+  <nav id="scroll-ruler" class="scroll-ruler" aria-label="Sections">
+    <div class="ruler-odo" aria-hidden="true">
+      <span class="ruler-digit-win"><span class="ruler-digit-col" data-odo-col>{% for d in (0..9) %}<span>{{ d }}</span>{% endfor %}</span></span>
+      <span class="ruler-digit-win"><span class="ruler-digit-col" data-odo-col>{% for d in (0..9) %}<span>{{ d }}</span>{% endfor %}</span></span>
+      <span class="ruler-digit-win"><span class="ruler-digit-col" data-odo-col>{% for d in (0..9) %}<span>{{ d }}</span>{% endfor %}</span></span>
+      <span>%</span>
     </div>
-  </div>
-
+    <div class="ruler-track" aria-hidden="true">
+      <div id="ruler-thumb" class="ruler-thumb"></div>
+    </div>
+    <div id="ruler-rail-links" class="ruler-rail-links">
+      {% for item in page.rail %}
+        <a href="#{{ item.id }}">{{ item.label }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+  {% endif %}
 
   <!-- =====================================================
-       MAIN CONTENT
+       MAIN 1280px DRAFTING-TABLE FRAME
        ===================================================== -->
-
-  <main id="main-content">
-
+  <main id="main-content" class="frame">
     {{ content }}
-
   </main>
 
-
   <!-- =====================================================
-       FOOTER
+       ARCHITECTURAL 5-TRACK FOOTER
        ===================================================== -->
-
-  <footer class="zv-footer">
-
-    <div class="zv-container">
-
-      <div class="zv-footer-grid">
-
-        <!-- Column 1: Brand & Identity -->
-        <div>
-
-          <div class="zv-footer-brand">
-            <a href="{{ '/' | relative_url }}" aria-label="Zvirox home" class="zv-footer-brand-link">
-              <img
-                src="{{ '/assets/images/zvirox-logo.png' | relative_url }}"
-                alt="Zvirox - open-source software"
-                class="zv-footer-logo"
-                width="130"
-                height="48"
-                loading="lazy"
-              >
-            </a>
-          </div>
-
-          <p>
-            Open-source video, audio and TV software for Linux and Android TV.
+  <footer class="site-footer">
+    <div class="frame">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="{{ '/' | relative_url }}" aria-label="Zvirox home" style="display:inline-flex;align-items:center;">
+            <img class="only-light" src="{{ '/assets/images/zvirox-logo.png' | relative_url }}" alt="Zvirox" width="126" height="47">
+            <img class="only-dark" src="{{ '/assets/images/zvirox-logo-dark.png' | relative_url }}" alt="Zvirox" width="126" height="47">
+          </a>
+          <p class="text-muted" style="font-size:0.875rem;margin:0.9rem 0 1rem;max-width:34ch;">
+            Local-first Linux desktop apps, Android TV software, agent skills, and the Climin AI coding stack. Zero accounts, zero telemetry.
           </p>
-
-          <div style="display:flex; flex-direction:column; gap:6px; margin-top:14px;">
-            <a href="mailto:info@zvirox.in" class="zv-footer-links" style="font-size:13px; color:var(--zv-text-muted);">
-              info@zvirox.in
-            </a>
-            <a href="mailto:zvirox@proton.me" class="zv-footer-links" style="font-size:13px; color:var(--zv-text-muted);">
-              zvirox@proton.me (Direct / Security)
-            </a>
-            <a href="https://github.com/zvirox" target="_blank" rel="noopener noreferrer" class="zv-footer-links" style="font-size:13px; color:var(--zv-text-muted);">
-              github.com/zvirox ↗
-            </a>
-          </div>
-
+          <a class="hud-label text-accent" href="mailto:info@zvirox.in">info@zvirox.in</a>
         </div>
 
-
-        <!-- Column 2: Projects -->
-        <div>
-
-          <h3>Projects</h3>
-
-          <div class="zv-footer-links">
-
-            <a href="{{ '/projects/sc/' | relative_url }}">Starship Control</a>
-            <a href="{{ '/projects/ssp/' | relative_url }}">Screen Studio Pro</a>
-            <a href="{{ '/projects/eep/' | relative_url }}">Easy Edits Pro</a>
-            <a href="{{ '/projects/alp/' | relative_url }}">Audio Labs Pro</a>
-            <a href="{{ '/projects/atp/' | relative_url }}">Agentic Tuneup Pro</a>
-            <a href="{{ '/projects/nwp/' | relative_url }}">Net Watch Pro</a>
-            <a href="{{ '/projects/ytf/' | relative_url }}">Your TV Friend</a>
-            <a href="{{ '/projects/' | relative_url }}">All Projects &rarr;</a>
-
-          </div>
-
+        <div class="footer-col">
+          <div class="hud-label text-strong">Apps Suite</div>
+          <ul class="footer-list">
+            <li><a href="{{ '/projects/' | relative_url }}">All Projects</a></li>
+            <li><a href="{{ '/projects/sc/' | relative_url }}">Starship Control</a></li>
+            <li><a href="{{ '/projects/ssp/' | relative_url }}">Screen Studio Pro</a></li>
+            <li><a href="{{ '/projects/eep/' | relative_url }}">Easy Edits Pro</a></li>
+            <li><a href="{{ '/projects/alp/' | relative_url }}">Audio Labs Pro</a></li>
+            <li><a href="{{ '/projects/atp/' | relative_url }}">Agentic Tuneup Pro</a></li>
+            <li><a href="{{ '/projects/nwp/' | relative_url }}">Net Watch Pro</a></li>
+            <li><a href="{{ '/projects/ytf/' | relative_url }}">Your TV Friend</a></li>
+            <li><a href="{{ '/projects/cet/' | relative_url }}">CET Spec</a></li>
+          </ul>
         </div>
 
-
-        <!-- Column 3: Learn and code -->
-        <div>
-
-          <h3>Learn & Code</h3>
-
-          <div class="zv-footer-links">
-
-            <a href="{{ '/downloads/' | relative_url }}">
-              Downloads Portal
-            </a>
-
-            <a href="{{ '/skills/' | relative_url }}">
-              Agent Skills
-            </a>
-
-            <a href="{{ '/skills/hey-hi-hello/' | relative_url }}">
-              Hey-Hi-Hello Skill
-            </a>
-
-            <a href="{{ '/guides/' | relative_url }}">
-              Guides
-            </a>
-
-            <a href="{{ '/licensing/' | relative_url }}">
-              Licensing
-            </a>
-
-            <a href="https://github.com/zvirox/easy-edits-pro/releases" target="_blank" rel="noopener noreferrer">
-              Releases (EEP) ↗
-            </a>
-
-            <a href="https://github.com/zvirox" target="_blank" rel="noopener noreferrer">
-              GitHub Profile ↗
-            </a>
-
-          </div>
-
+        <div class="footer-col">
+          <div class="hud-label text-strong">Climin AI &amp; Skills</div>
+          <ul class="footer-list">
+            <li><a href="{{ '/climin-ai/' | relative_url }}">Climin AI Hub</a></li>
+            <li><a href="{{ '/climin-ai/gateway/' | relative_url }}">AI Gateway (Soon)</a></li>
+            <li><a href="{{ '/climin-ai/mothership-code/' | relative_url }}">Mothership Code</a></li>
+            <li><a href="{{ '/climin-ai/mothership-vibe/' | relative_url }}">Mothership Vibe</a></li>
+            <li><a href="{{ '/skills/' | relative_url }}">Skills Hub</a></li>
+            <li><a href="{{ '/skills/hey-hi-hello/' | relative_url }}">hey-hi-hello</a></li>
+          </ul>
         </div>
 
-
-        <!-- Column 4: Company & Legal -->
-        <div>
-
-          <h3>Company</h3>
-
-          <div class="zv-footer-links">
-
-            <a href="{{ '/about/' | relative_url }}">
-              About
-            </a>
-
-            <a href="{{ '/contact/' | relative_url }}">
-              Contact
-            </a>
-
-            <a href="{{ '/privacy/' | relative_url }}">
-              Privacy
-            </a>
-
-            <a href="{{ '/terms/' | relative_url }}">
-              Terms
-            </a>
-
-            <a href="{{ '/cookies/' | relative_url }}">
-              Cookies
-            </a>
-
-            <a href="{{ '/sitemap/' | relative_url }}">
-              Site Map
-            </a>
-
-          </div>
-
+        <div class="footer-col">
+          <div class="hud-label text-strong">Resources</div>
+          <ul class="footer-list">
+            <li><a href="{{ '/downloads/' | relative_url }}">Download Portal</a></li>
+            <li><a href="{{ '/linux/' | relative_url }}">Linux Setup Guide</a></li>
+            <li><a href="{{ '/guides/' | relative_url }}">Guides</a></li>
+            <li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>
+            <li><a href="{{ '/categories/' | relative_url }}">Categories</a></li>
+            <li><a href="{{ '/faq/' | relative_url }}">FAQ</a></li>
+            <li><a href="{{ '/press-kit/' | relative_url }}">Press Kit</a></li>
+          </ul>
         </div>
 
+        <div class="footer-col">
+          <div class="hud-label text-strong">Info</div>
+          <ul class="footer-list">
+            <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+            <li><a href="{{ '/licensing/' | relative_url }}">Licensing</a></li>
+            <li><a href="{{ '/privacy/' | relative_url }}">Privacy</a></li>
+            <li><a href="{{ '/terms/' | relative_url }}">Terms</a></li>
+            <li><a href="{{ '/cookies/' | relative_url }}">Cookies</a></li>
+            <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+            <li><a href="https://github.com/zvirox" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="https://x.com/prakxlife" target="_blank" rel="noopener noreferrer">X / @prakxlife ↗</a></li>
+          </ul>
+        </div>
       </div>
 
-
-      <div class="zv-footer-bottom">
-
-        © {{ 'now' | date: "%Y" }} Zvirox. Software is released under per-project licences: AGPL-3.0 (Easy Edits Pro), Apache-2.0 (Audio Labs Pro), MIT (Screen Studio Pro, Your TV Friend).
-
+      <div class="footer-bottom hud-label">
+        <span>© {{ 'now' | date: '%Y' }} Zvirox · Built in Gujarat, India</span>
+        <span>Open-Source First · Zero Tracking</span>
       </div>
-
     </div>
-
   </footer>
 
+  <div id="zv-toast" class="zv-toast" role="status" aria-live="polite"></div>
 
-  <!-- Back to Top Floating Button -->
-  <button id="zv-back-to-top" class="zv-back-to-top" type="button" aria-label="Back to top" title="Back to top">
-    <span aria-hidden="true">↑</span>
-  </button>
-
-
-  <!-- =====================================================
-       ZVIROX INTERACTIVE SCRIPTS
-       ===================================================== -->
-
-  <script>
-    (function () {
-      "use strict";
-
-      /* 1. THEME SWITCHER */
-      const toggle = document.getElementById("zv-theme-toggle");
-      const icon = document.getElementById("zv-theme-icon");
-
-      function updateThemeButton() {
-        if (!icon || !toggle) return;
-        const isLight = document.documentElement.getAttribute("data-theme") === "light";
-        if (isLight) {
-          icon.textContent = "🌙";
-          toggle.setAttribute("aria-label", "Switch to dark mode");
-          toggle.setAttribute("title", "Switch to dark mode");
-        } else {
-          icon.textContent = "☀️";
-          toggle.setAttribute("aria-label", "Switch to light mode");
-          toggle.setAttribute("title", "Switch to light mode");
-        }
-      }
-
-      if (toggle) {
-        toggle.addEventListener("click", function () {
-          // Suppress transitions during theme swap so colors don't smear
-          document.documentElement.classList.add("zv-theme-transitioning");
-          const isLight = document.documentElement.getAttribute("data-theme") === "light";
-
-          if (isLight) {
-            document.documentElement.removeAttribute("data-theme");
-            localStorage.setItem("zvirox-theme", "dark");
-          } else {
-            document.documentElement.setAttribute("data-theme", "light");
-            localStorage.setItem("zvirox-theme", "light");
-          }
-
-          updateThemeButton();
-
-          window.requestAnimationFrame(function () {
-            window.requestAnimationFrame(function () {
-              document.documentElement.classList.remove("zv-theme-transitioning");
-            });
-          });
-        });
-
-        updateThemeButton();
-      }
-
-      /* 2. MOBILE NAVIGATION DRAWER */
-      const menuButton = document.getElementById("zv-menu-button");
-      const mobileDrawer = document.getElementById("zv-mobile-drawer");
-      const closeButton = document.getElementById("zv-mobile-close");
-      const drawerBackdrop = document.getElementById("zv-drawer-backdrop");
-
-      function openMobileDrawer() {
-        if (!mobileDrawer) return;
-        mobileDrawer.classList.add("is-open");
-        mobileDrawer.setAttribute("aria-hidden", "false");
-        if (menuButton) menuButton.setAttribute("aria-expanded", "true");
-        document.body.style.overflow = "hidden";
-      }
-
-      function closeMobileDrawer() {
-        if (!mobileDrawer) return;
-        mobileDrawer.classList.remove("is-open");
-        mobileDrawer.setAttribute("aria-hidden", "true");
-        if (menuButton) menuButton.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-      }
-
-      if (menuButton) menuButton.addEventListener("click", openMobileDrawer);
-      if (closeButton) closeButton.addEventListener("click", closeMobileDrawer);
-      if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeMobileDrawer);
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && mobileDrawer && mobileDrawer.classList.contains("is-open")) {
-          closeMobileDrawer();
-        }
-      });
-
-      /* 3. SCROLL PROGRESS INDICATOR */
-      const progressBar = document.getElementById("zv-scroll-progress");
-      if (progressBar) {
-        window.addEventListener("scroll", function () {
-          const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-          const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-          const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-          progressBar.style.width = scrolled + "%";
-        }, { passive: true });
-      }
-
-      /* 4. BACK TO TOP BUTTON */
-      const backToTop = document.getElementById("zv-back-to-top");
-      if (backToTop) {
-        window.addEventListener("scroll", function () {
-          if (window.scrollY > 350) {
-            backToTop.classList.add("is-visible");
-          } else {
-            backToTop.classList.remove("is-visible");
-          }
-        }, { passive: true });
-
-        backToTop.addEventListener("click", function () {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      }
-
-      /* 5. CODE COPY BUTTONS */
-      document.querySelectorAll(".zv-install-block, .zv-post-content pre").forEach(function (block) {
-        if (block.querySelector(".zv-code-copy-btn")) return;
-        const copyBtn = document.createElement("button");
-        copyBtn.className = "zv-code-copy-btn";
-        copyBtn.setAttribute("aria-label", "Copy code");
-        copyBtn.textContent = "Copy";
-
-        copyBtn.addEventListener("click", function () {
-          const codeEl = block.querySelector("code");
-          const rawText = codeEl ? codeEl.textContent : block.textContent;
-          const cleanText = rawText.replace(/^\$\s+/, "");
-
-          navigator.clipboard.writeText(cleanText).then(function () {
-            copyBtn.textContent = "Copied!";
-            copyBtn.classList.add("copied");
-            setTimeout(function () {
-              copyBtn.textContent = "Copy";
-              copyBtn.classList.remove("copied");
-            }, 2000);
-          }).catch(function () {
-            copyBtn.textContent = "Copied";
-            setTimeout(function () {
-              copyBtn.textContent = "Copy";
-            }, 1500);
-          });
-        });
-
-        block.style.position = "relative";
-        block.appendChild(copyBtn);
-      });
-
-      /* 6. FAQ ACCORDION INTERACTION */
-      document.querySelectorAll(".zv-faq-question").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const item = btn.closest(".zv-faq-item");
-          if (!item) return;
-          const isAlreadyOpen = item.classList.contains("is-open");
-          item.classList.toggle("is-open", !isAlreadyOpen);
-        });
-      });
-
-    })();
-  </script>
-
+  <!-- Vendored local JS (strict CSP compliant) -->
+  <script src="{{ '/assets/vendor/lenis.min.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/vendor/gsap.min.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/vendor/ScrollTrigger.min.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/halftone.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/v2.js' | relative_url }}" defer></script>
 </body>
 </html>

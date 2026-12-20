@@ -1,0 +1,16 @@
+[
+  {
+    "id": "cet",
+    "index": "08",
+    "name": "Capture Event Track",
+    "short_name": "CET",
+    "version": "v0.1-draft",
+    "license": "Apache-2.0 / CC BY 4.0",
+    "status": "Open Spec",
+    "url": "/projects/cet/",
+    "repo": "zvirox/capture-event-track",
+    "repo_url": "https://github.com/zvirox/capture-event-track",
+    "tagline": "Open, recorder-neutral JSON Lines sidecar format for screen recording telemetry.",
+    "summary": "Records exact nanosecond cursor paths, clicks, key classes, window focus, and zoom hints beside video files (.cet.jsonl). Written by Screen Studio Pro, consumed by Easy Edits Pro, orchestrated by Starship Control."
+  }
+]

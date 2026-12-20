@@ -197,13 +197,13 @@ permalink: /about/
         </span>
       </div>
       <div class="zv-verification-row">
-        <span class="zv-verification-label">Social Profiles</span>
+        <span class="zv-verification-label">Social &amp; Lab Profiles</span>
         <span class="zv-verification-value">
           <a href="https://github.com/zvirox" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+          <a href="https://github.com/zvirox/zvirox-cyber-lab" target="_blank" rel="noopener noreferrer">Cyber Lab</a> ·
+          <a href="https://x.com/prakxlife" target="_blank" rel="noopener noreferrer">X</a> ·
           <a href="https://www.linkedin.com/in/plgsevala" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-          <a href="https://www.youtube.com/@zvirox_in" target="_blank" rel="noopener noreferrer">YouTube</a> ·
-          <a href="https://www.instagram.com/plg.sevala" target="_blank" rel="noopener noreferrer">Instagram</a> ·
-          <a href="https://www.facebook.com/plg.sevala" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.youtube.com/@zvirox_in" target="_blank" rel="noopener noreferrer">YouTube</a>
         </span>
       </div>
     </div>

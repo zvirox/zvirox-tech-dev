@@ -1,0 +1,20 @@
+[
+  {
+    "id": "hey-hi-hello",
+    "index": "01",
+    "name": "hey-hi-hello",
+    "version": "1.2.0",
+    "license": "MIT",
+    "status": "Stable · npm",
+    "logo": "/assets/images/logos/hey-hi-hello.png",
+    "url": "/skills/hey-hi-hello/",
+    "repo": "zvirox/hey-hi-hello",
+    "repo_url": "https://github.com/zvirox/hey-hi-hello",
+    "npm_package": "hey-hi-hello",
+    "tagline": "Finds the right AI skill for your task, automatically — and vaults the rest to save tokens.",
+    "summary": "Cross-agent skill discovery, local lexical ranking, automatic hooks, and a reversible hash-verified vault for Claude Code, Codex, OpenCode, Antigravity, and Cursor.",
+    "install_global": "npm install -g hey-hi-hello",
+    "install_init": "hey-hi-hello init",
+    "agents": ["Claude Code", "Codex", "OpenCode", "Antigravity", "Cursor"]
+  }
+]

@@ -6,251 +6,75 @@ permalink: /guides/
 redirect_from:
   - /articles/
   - /articles/index.html
+rail:
+  - { id: "top", label: "Top" }
+  - { id: "topics", label: "01 Topics" }
+  - { id: "all", label: "02 All Guides" }
 ---
 
-<div class="zv-container">
+<section id="top" class="page-hero">
+  <span class="hud-label eyebrow-accent">Documentation · Systems · Linux · AI</span>
+  <h1 class="font-display page-title">Guides &amp; <span class="font-serif-em">notes.</span></h1>
+  <p class="page-lead">Practical explanations of network protocols, Linux tooling, local voice AI, and agentic coding workflows written by the maintainer.</p>
+</section>
 
-  <!-- =====================================================
-       HERO SECTION
-       ===================================================== -->
-
-  <section class="zv-about-hero">
-
-    <div class="zv-about-hero-content">
-
-      <div class="zv-card-category">
-        DOCUMENTATION • SYSTEMS • LINUX
-      </div>
-
-      <h1 class="zv-about-hero-title">
-        Guides & Engineering Notes.
-        <span>Practical & Tested.</span>
-      </h1>
-
-      <p class="zv-about-hero-lead">
-        In-depth explanations of network protocols, Linux administration, audio engineering, 
-        and local AI coding agents. Notes and guides written by the maintainer.
-      </p>
-
+{% include v2/section-head.html id="topics" index="01" title="Explore by Topic" tag="CATEGORY HUBS" %}
+<div id="topics" class="bp-grid bp-cols-4">
+  <a class="zv-card" href="{{ '/categories/voice-audio-ai/' | relative_url }}">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-body">
+      <span class="hud-label text-accent">01</span>
+      <h2 class="zv-card-title" style="font-size:1.15rem;">Voice &amp; Audio AI</h2>
+      <p class="zv-card-desc">Local TTS, cloning, and privacy-first offline audio tooling.</p>
+      <div class="zv-card-foot"><span class="hud-label text-accent">Explore ↗</span></div>
     </div>
-
-  </section>
-
-
-  <!-- =====================================================
-       TOPIC EXPLORER (MOVED FROM HOMEPAGE)
-       ===================================================== -->
-
-  <section class="zv-section">
-
-    <div class="zv-section-header">
-      <div>
-        <div class="zv-card-category">
-          TOPIC HUBS
-        </div>
-        <h2 class="zv-section-title">
-          Explore by Category
-        </h2>
-      </div>
-      <a href="{{ '/categories/' | relative_url }}" class="zv-section-link">
-        All categories →
-      </a>
+  </a>
+  <a class="zv-card" href="{{ '/categories/ai/' | relative_url }}">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-body">
+      <span class="hud-label text-accent">02</span>
+      <h2 class="zv-card-title" style="font-size:1.15rem;">AI &amp; Coding Agents</h2>
+      <p class="zv-card-desc">Model-agnostic BYOK agents, MCP servers, and local workflows.</p>
+      <div class="zv-card-foot"><span class="hud-label text-accent">Explore ↗</span></div>
     </div>
-
-    <div class="zv-article-grid">
-
-      <!-- Voice & Audio AI -->
-      <article class="zv-card zv-card-ai">
-        <div class="zv-card-body">
-          <div class="zv-card-category">
-            VOICE & AUDIO AI
-          </div>
-          <h3 class="zv-card-title">
-            Voice & Audio AI
-          </h3>
-          <p class="zv-card-excerpt">
-            Local voice cloning, text-to-speech, audio dubbing, and privacy-first audio tooling running on your own hardware.
-          </p>
-          <a href="{{ '/categories/voice-audio-ai/' | relative_url }}" class="zv-section-link">
-            Explore topic →
-          </a>
-        </div>
-      </article>
-
-      <!-- AI & Agents -->
-      <article class="zv-card zv-card-ai">
-        <div class="zv-card-body">
-          <div class="zv-card-category">
-            AI & AGENTS
-          </div>
-          <h3 class="zv-card-title">
-            AI & Coding Agents
-          </h3>
-          <p class="zv-card-excerpt">
-            Model-agnostic development, BYOK workflows, MCP integrations, and how open-source agents compare.
-          </p>
-          <a href="{{ '/categories/ai/' | relative_url }}" class="zv-section-link">
-            Explore topic →
-          </a>
-        </div>
-      </article>
-
-      <!-- Networking -->
-      <article class="zv-card">
-        <div class="zv-card-body">
-          <div class="zv-card-category">
-            NETWORKING
-          </div>
-          <h3 class="zv-card-title">
-            Networking & Protocols
-          </h3>
-          <p class="zv-card-excerpt">
-            The OSI model, DNS resolution, DHCP leasing, and understanding how internet packets travel.
-          </p>
-          <a href="{{ '/categories/networking/' | relative_url }}" class="zv-section-link">
-            Explore topic →
-          </a>
-        </div>
-      </article>
-
-      <!-- Linux -->
-      <article class="zv-card">
-        <div class="zv-card-body">
-          <div class="zv-card-category">
-            LINUX
-          </div>
-          <h3 class="zv-card-title">
-            Linux Systems
-          </h3>
-          <p class="zv-card-excerpt">
-            Secure Shell (SSH) configuration, Linux command-line utilities, server administration, and desktops.
-          </p>
-          <a href="{{ '/categories/linux/' | relative_url }}" class="zv-section-link">
-            Explore topic →
-          </a>
-        </div>
-      </article>
-
-      <!-- Cybersecurity -->
-      <article class="zv-card">
-        <div class="zv-card-body">
-          <div class="zv-card-category">
-            SECURITY
-          </div>
-          <h3 class="zv-card-title">
-            Cybersecurity & Defense
-          </h3>
-          <p class="zv-card-excerpt">
-            Defensive security fundamentals, threat analysis, access controls, and network hardening techniques.
-          </p>
-          <a href="{{ '/categories/cybersecurity/' | relative_url }}" class="zv-section-link">
-            Explore topic →
-          </a>
-        </div>
-      </article>
-
-      <!-- IT & Infrastructure -->
-      <article class="zv-card">
-        <div class="zv-card-body">
-          <div class="zv-card-category">
-            IT
-          </div>
-          <h3 class="zv-card-title">
-            IT & Systems
-          </h3>
-          <p class="zv-card-excerpt">
-            Practical systems administration, troubleshooting methodologies, and infrastructure setup.
-          </p>
-          <a href="{{ '/categories/it/' | relative_url }}" class="zv-section-link">
-            Explore topic →
-          </a>
-        </div>
-      </article>
-
+  </a>
+  <a class="zv-card" href="{{ '/categories/networking/' | relative_url }}">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-body">
+      <span class="hud-label text-accent">03</span>
+      <h2 class="zv-card-title" style="font-size:1.15rem;">Networking</h2>
+      <p class="zv-card-desc">DNS, DHCP, SSH, and OSI fundamentals from the terminal up.</p>
+      <div class="zv-card-foot"><span class="hud-label text-accent">Explore ↗</span></div>
     </div>
-
-  </section>
-
-
-  <!-- =====================================================
-       ALL GUIDES LIST
-       ===================================================== -->
-
-  <section class="zv-section">
-
-    <div class="zv-section-header">
-      <div>
-        <div class="zv-card-category">
-          COMPLETE ARCHIVE
-        </div>
-        <h2 class="zv-section-title">
-          All Guides
-        </h2>
-      </div>
-      <span style="font-size:13px; color:var(--zv-text-muted);">
-        {{ site.posts.size }} guides published
-      </span>
+  </a>
+  <a class="zv-card" href="{{ '/categories/linux/' | relative_url }}">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-body">
+      <span class="hud-label text-accent">04</span>
+      <h2 class="zv-card-title" style="font-size:1.15rem;">Linux Systems</h2>
+      <p class="zv-card-desc">Desktop apps, Wayland capture, packaging, and local security.</p>
+      <div class="zv-card-foot"><span class="hud-label text-accent">Explore ↗</span></div>
     </div>
+  </a>
+</div>
 
-    {% if site.posts.size > 0 %}
-
-      <div class="zv-article-grid">
-
-        {% for post in site.posts %}
-
-          <article class="zv-card">
-
-            <div class="zv-card-body">
-
-              {% if post.categories and post.categories.size > 0 %}
-                <div class="zv-card-category">
-                  {{ post.categories | first }}
-                </div>
-              {% endif %}
-
-              <h3 class="zv-card-title">
-                <a href="{{ post.url | relative_url }}">
-                  {{ post.title }}
-                </a>
-              </h3>
-
-              {% if post.description %}
-                <p class="zv-card-excerpt">
-                  {{ post.description }}
-                </p>
-              {% elsif post.excerpt %}
-                <p class="zv-card-excerpt">
-                  {{ post.excerpt | strip_html | truncate: 150 }}
-                </p>
-              {% endif %}
-
-              <div class="zv-card-meta">
-                <span>
-                  {{ post.date | date: "%b %d, %Y" }}
-                </span>
-                <span>•</span>
-                <span>
-                  Read guide →
-                </span>
-              </div>
-
-            </div>
-
-          </article>
-
-        {% endfor %}
-
+{% include v2/section-head.html id="all" index="02" title="All Published Guides" tag="REVERSE CHRONOLOGICAL" %}
+<div id="all" class="bp-grid bp-cols-3" data-reveal-group>
+  {% for post in site.posts %}
+  <a class="zv-card" href="{{ post.url | relative_url }}">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-head">
+      <span class="zv-card-idx">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</span>
+      <span class="hud-label text-faint">{{ post.date | date: "%Y-%m-%d" }}</span>
+    </div>
+    <div class="zv-card-body">
+      <h2 class="zv-card-title" style="font-size:1.15rem;">{{ post.title }}</h2>
+      <p class="zv-card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 140 }}</p>
+      <div class="zv-card-foot">
+        <span class="hud-label text-accent">Read guide ↗</span>
+        <span class="hud-label text-faint">{{ post.categories | first | default: "Guide" }}</span>
       </div>
-
-    {% else %}
-
-      <div class="zv-panel">
-        <h2 class="zv-panel-title">No guides yet</h2>
-        <p>Guides are being compiled and will appear here shortly.</p>
-      </div>
-
-    {% endif %}
-
-  </section>
-
+    </div>
+  </a>
+  {% endfor %}
 </div>

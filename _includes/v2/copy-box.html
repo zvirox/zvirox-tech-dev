@@ -1,0 +1,7 @@
+<div class="code-box">
+  <div class="code-box-head">
+    <span class="hud-label text-faint">{{ include.label | default: "Terminal" }}</span>
+    <button type="button" class="copy-btn" data-copy="{{ include.code | escape }}" data-copy-msg="Command copied">Copy</button>
+  </div>
+  <pre><code>{{ include.code | escape }}</code></pre>
+</div>

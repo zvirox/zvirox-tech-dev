@@ -1,177 +1,99 @@
-<section id="{{ include.product.id }}" class="zv-download-section">
-  <div class="zv-download-card">
-    <!-- Header -->
-    <div class="zv-download-card-header">
-      <div class="zv-download-card-title-group">
-        <div class="zv-app-title-with-logo">
-          {% if include.product.logo %}
-            <img
-              src="{{ include.product.logo | relative_url }}"
-              alt="{{ include.product.name }} logo"
-              class="zv-app-logo-lg"
-              width="56"
-              height="56"
-              loading="eager"
-            >
-          {% endif %}
-          <div>
-            <div class="zv-card-category">{{ include.product.license }} · {{ include.product.category | upcase }}</div>
-            <h1 class="zv-download-product-name" style="margin-top:4px;">
-              {{ include.product.name }}
-            </h1>
-            <p class="zv-download-product-tagline">{{ include.product.tagline }}</p>
-          </div>
-        </div>
-      </div>
+{% assign product = include.product %}
+{% assign mp = include.manifest_proj %}
 
-      <div class="zv-download-status-pills">
-        {% if include.manifest_proj.status == 'available' and include.manifest_proj.latest %}
-          {% include downloads/release-badge.html channel=include.manifest_proj.latest.release_channel prerelease=include.manifest_proj.latest.prerelease tag_name=include.manifest_proj.latest.tag_name %}
-          <span class="zv-badge zv-badge-version">{{ include.manifest_proj.latest.tag_name | escape }}</span>
-        {% else %}
-          <span class="zv-badge zv-badge-planning">In Development</span>
+<section class="page-hero">
+  <div class="page-hero-split">
+    <div>
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+        {% if product.logo %}
+          <img class="zv-card-icon" style="box-shadow:none;" src="{{ product.logo | relative_url }}" alt="{{ product.name }} logo" width="60" height="60">
         {% endif %}
-      </div>
-    </div>
-
-    <!-- Description & System Requirements -->
-    <div class="zv-download-description">
-      <p>{{ include.product.description }}</p>
-      <div class="zv-download-requirements">
-        <span class="zv-req-label">Requirements:</span>
-        <span class="zv-req-value">{{ include.product.platform_requirements }}</span>
-      </div>
-    </div>
-
-    <!-- Main Content Area -->
-    {% if include.manifest_proj.status == 'available' and include.manifest_proj.latest and include.manifest_proj.latest.assets.size > 0 %}
-      <div class="zv-download-assets-grid">
-        {% for asset in include.manifest_proj.latest.assets %}
-        <div class="zv-asset-card">
-          <div class="zv-asset-header">
-            <div class="zv-asset-icon-box">
-              {% if asset.icon == 'smartphone' %}
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-              {% elsif asset.icon == 'box' %}
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-              {% else %}
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-              {% endif %}
-            </div>
-            <div class="zv-asset-titles">
-              <span class="zv-asset-label">{{ asset.label }}</span>
-              <span class="zv-asset-platform">{{ asset.platform }}</span>
-            </div>
-          </div>
-
-          <div class="zv-asset-meta">
-            <span class="zv-asset-filename" title="{{ asset.name | escape }}">{{ asset.name | escape }}</span>
-            <span class="zv-asset-size">
-              {% assign mb_size = asset.size | divided_by: 1048576.0 %}
-              {{ mb_size | round: 2 }} MB
-            </span>
-          </div>
-
-          <div class="zv-asset-actions">
-            <a href="{{ asset.browser_download_url }}" class="zv-button zv-button-primary zv-download-action-btn" download>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Download {{ asset.label }}</span>
-            </a>
-          </div>
-
-          {% if asset.sha256 %}
-          <div class="zv-asset-checksum">
-            <details class="zv-checksum-accordion">
-              <summary class="zv-checksum-toggle">SHA-256 Checksum</summary>
-              <div class="zv-checksum-content">
-                <code>{{ asset.sha256 }}</code>
-              </div>
-            </details>
-          </div>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </div>
-
-      <!-- Quick Install Strip -->
-      <div class="zv-install-strip">
-        <p class="zv-install-strip-title">Quick install commands</p>
-        <div class="zv-install-cmd-list">
-          {% if include.product.category == 'linux' %}
-            {% assign repo_slug = include.product.repo | split: '/' | last %}
-            <div class="zv-install-cmd-item">
-              <span class="zv-install-cmd-distro">Debian / Ubuntu / Pop!_OS / Mint</span>
-              <code>sudo apt install ./{{ repo_slug }}_*_amd64.deb</code>
-            </div>
-            <div class="zv-install-cmd-item">
-              <span class="zv-install-cmd-distro">Fedora / RHEL / openSUSE</span>
-              <code>sudo dnf install ./{{ repo_slug }}-*.x86_64.rpm</code>
-            </div>
-            <div class="zv-install-cmd-item">
-              <span class="zv-install-cmd-distro">Arch Linux / Manjaro / CachyOS</span>
-              <code>sudo pacman -U ./{{ repo_slug }}-*-x86_64.pkg.tar.zst</code>
-            </div>
+        <div class="pill-row">
+          {% if mp.status == 'available' and mp.latest %}
+            {% if mp.latest.prerelease %}<span class="pill pill-accent-2">Beta</span>{% else %}<span class="pill pill-accent">Stable</span>{% endif %}
+            <span class="pill">{{ mp.latest.tag_name | escape }}</span>
           {% else %}
-            <div class="zv-install-cmd-item">
-              <span class="zv-install-cmd-distro">Sideload Launcher via ADB</span>
-              <code>adb install -r {{ include.manifest_proj.latest.assets.first.name | escape }}</code>
-            </div>
-            <div class="zv-install-cmd-item">
-              <span class="zv-install-cmd-distro">Verify APK Integrity</span>
-              <code>sha256sum {{ include.manifest_proj.latest.assets.first.name | escape }}</code>
-            </div>
+            <span class="pill">In Development</span>
           {% endif %}
+          <span class="pill">{{ product.license }}</span>
         </div>
       </div>
-
-      <!-- Release Summary Box -->
-      <div class="zv-release-summary-card">
-        <div class="zv-summary-header">
-          <span class="zv-summary-title">Release Notes ({{ include.manifest_proj.latest.tag_name | escape }})</span>
-          <a href="{{ include.manifest_proj.latest.html_url }}" target="_blank" rel="noopener noreferrer" class="zv-link-subtle">
-            Full GitHub Release ↗
-          </a>
-        </div>
-        <p class="zv-summary-text">{{ include.manifest_proj.latest.summary | escape }}</p>
+      <h1 class="font-display page-title">{{ product.name }}</h1>
+      <p class="page-lead">{{ product.description }}</p>
+      <div class="hud-label text-faint" style="margin-bottom:1.5rem;">{{ product.platform_requirements }}</div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ product.project_url | relative_url }}">Project Overview →</a>
+        <a class="btn" href="https://github.com/{{ product.repo }}/releases" target="_blank" rel="noopener noreferrer">All GitHub Releases ↗</a>
       </div>
+    </div>
 
-    {% else %}
-      <div class="zv-planning-box">
-        <div class="zv-planning-badge">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <span>Active Development</span>
-        </div>
-        <p class="zv-planning-msg">
-          Prebuilt packages for {{ include.product.name }} will publish here once the current milestone is tagged on GitHub Releases.
-        </p>
-        <div class="zv-planning-links">
-          <a href="{{ include.product.project_url | relative_url }}" class="zv-button zv-button-secondary">
-            Read Architecture Overview →
-          </a>
-          <a href="https://github.com/{{ include.product.repo }}" target="_blank" rel="noopener noreferrer" class="zv-button zv-button-secondary">
-            GitHub Repository ↗
-          </a>
-        </div>
+    <div class="bp-cell bp-cell-raised" style="border:1px solid var(--line-strong);display:grid;gap:0.75rem;">
+      <div class="hud-label text-faint">Repository</div>
+      <div style="font-family:var(--font-mono);font-size:0.95rem;color:var(--ink-strong);">{{ product.repo }}</div>
+      <div class="hud-label text-faint" style="margin-top:0.5rem;">Latest Release</div>
+      <div style="font-family:var(--font-mono);font-size:0.95rem;color:var(--accent-ink);">
+        {% if mp.latest %}{{ mp.latest.tag_name }} ({{ mp.latest.published_at | date: "%Y-%m-%d" }}){% else %}No public release yet{% endif %}
       </div>
-    {% endif %}
-
-    <!-- Footer of the card: Release History & Docs -->
-    <div class="zv-download-card-footer">
-      {% if include.manifest_proj.history.size > 0 %}
-        {% include downloads/release-history.html history=include.manifest_proj.history releases_url=include.manifest_proj.releases_url %}
+      {% if product.category == 'linux' %}
+      <a class="btn btn-sm" href="{{ '/linux/' | relative_url }}" style="margin-top:0.5rem;width:fit-content;">Distro Install Commands →</a>
       {% endif %}
-
-      <div class="zv-download-secondary-links">
-        <a href="{{ include.product.project_url | relative_url }}" class="zv-link-subtle">
-          Project Overview &rarr;
-        </a>
-        <a href="https://github.com/{{ include.product.repo }}" target="_blank" rel="noopener noreferrer" class="zv-link-subtle">
-          GitHub Repository ↗
-        </a>
-        <a href="https://github.com/{{ include.product.repo }}/releases" target="_blank" rel="noopener noreferrer" class="zv-link-subtle">
-          All Releases ↗
-        </a>
-      </div>
     </div>
   </div>
 </section>
+
+{% include v2/section-head.html index="01" title="Latest Packages" tag="DIRECT GITHUB RELEASES" %}
+{% if mp.status == 'available' and mp.latest and mp.latest.assets.size > 0 %}
+<div class="bp-grid bp-cols-3">
+  {% for asset in mp.latest.assets %}
+  <div class="bp-cell" style="display:flex;flex-direction:column;gap:0.85rem;min-width:0;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+      <span class="pill pill-accent">{{ asset.label }}</span>
+      {% if asset.size %}<span class="hud-label text-faint tabular">{{ asset.size | divided_by: 1048576 }} MB</span>{% endif %}
+    </div>
+    <div class="hud-label text-muted">{{ asset.platform }}</div>
+    <div style="font-family:var(--font-mono);font-size:0.78rem;overflow-wrap:anywhere;color:var(--ink-strong);">{{ asset.name }}</div>
+    {% if asset.sha256 %}
+    <div style="border-top:1px solid var(--line);padding-top:0.65rem;display:grid;gap:0.35rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <span class="hud-label text-faint">SHA-256</span>
+        <button type="button" class="copy-btn" data-copy="{{ asset.sha256 }}" data-copy-msg="SHA-256 copied">Copy Hash</button>
+      </div>
+      <div class="hash-code">{{ asset.sha256 }}</div>
+    </div>
+    {% endif %}
+    <a class="btn btn-primary" style="margin-top:auto;" href="{{ asset.browser_download_url }}" target="_blank" rel="noopener noreferrer">Download ↗</a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="bp-cell-lg bp-cell-raised">
+  <p class="text-muted" style="margin:0 0 1rem;">No downloadable installer is published yet for this release channel.</p>
+  <a class="btn" href="https://github.com/{{ product.repo }}/releases" target="_blank" rel="noopener noreferrer">Check GitHub Releases ↗</a>
+</div>
+{% endif %}
+
+{% if mp.history and mp.history.size > 0 %}
+{% include v2/section-head.html index="02" title="Release History" tag="RECENT TAGS" %}
+<div class="bp-table-wrap">
+  <table class="bp-table">
+    <thead>
+      <tr>
+        <th>Tag</th>
+        <th>Channel</th>
+        <th>Published</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in mp.history %}
+      <tr>
+        <td><code>{{ h.tag_name }}</code></td>
+        <td><span class="pill{% if h.prerelease %} pill-accent-2{% else %} pill-accent{% endif %}">{{ h.release_channel | default: "release" }}</span></td>
+        <td class="tabular">{{ h.published_at | date: "%Y-%m-%d" }}</td>
+        <td><a class="text-accent" href="{{ h.html_url }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}

@@ -1,84 +1,45 @@
 ---
 layout: default
 ---
+<section class="page-hero">
+  <span class="hud-label eyebrow-accent">Category Archive</span>
+  <h1 class="font-display page-title">{{ page.title }}</h1>
+  {% if page.description %}<p class="page-lead">{{ page.description }}</p>{% endif %}
+</section>
 
-<div class="zv-container">
+{% include v2/section-head.html index="01" title="Articles in Category" tag="TECHNICAL GUIDES" %}
 
-  <section class="zv-section">
-
-    <div class="zv-section-header">
-
-      <div>
-
-        <div class="zv-card-category">
-          TOPIC CATEGORY
+<div class="bp-grid bp-cols-3">
+  {% assign target_cat = page.category | default: page.slug %}
+  {% assign matched = 0 %}
+  {% for post in site.posts %}
+    {% if post.categories contains target_cat %}
+      {% assign matched = matched | plus: 1 %}
+      <a class="zv-card" href="{{ post.url | relative_url }}">
+        <div class="zv-card-bar"></div>
+        <div class="zv-card-head">
+          <span class="zv-card-idx">{{ matched | prepend: '00' | slice: -2, 2 }}</span>
+          <span class="hud-label text-faint">{{ post.date | date: "%Y-%m-%d" }}</span>
         </div>
-
-        <h1 class="zv-section-title">
-          {% if page.title %}{{ page.title }}{% else %}{{ page.category }}{% endif %}
-        </h1>
-
-      </div>
-
-    </div>
-
-
-    <div class="zv-article-grid">
-
-      {% for post in site.categories[page.category] %}
-
-        <article class="zv-card">
-
-          <div class="zv-card-body">
-
-            <div class="zv-card-category">
-              {{ page.category }}
-            </div>
-
-            <h2 class="zv-card-title">
-
-              <a href="{{ post.url | relative_url }}">
-                {{ post.title }}
-              </a>
-
-            </h2>
-
-            {% if post.description %}
-
-              <p class="zv-card-excerpt">
-                {{ post.description }}
-              </p>
-
-            {% else %}
-
-              <p class="zv-card-excerpt">
-                {{ post.excerpt | strip_html | truncate: 160 }}
-              </p>
-
-            {% endif %}
-
-            <div class="zv-card-meta">
-
-              <span>
-                {{ post.date | date: "%b %d, %Y" }}
-              </span>
-
-              <span>•</span>
-
-              <span>
-                Read article
-              </span>
-
-            </div>
-
+        <div class="zv-card-body">
+          <h2 class="zv-card-title">{{ post.title }}</h2>
+          <p class="zv-card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 150 }}</p>
+          <div class="zv-card-foot">
+            <span class="hud-label text-accent">Read guide ↗</span>
           </div>
-
-        </article>
-
-      {% endfor %}
-
-    </div>
-
-  </section>
-
+        </div>
+      </a>
+    {% endif %}
+  {% endfor %}
 </div>
+
+{% if matched == 0 %}
+<div class="bp-cell-lg">
+  <div class="prose">{{ content }}</div>
+  <a class="btn" href="{{ '/guides/' | relative_url }}">← Back to All Guides</a>
+</div>
+{% elsif content and content != '' %}
+<div class="bp-cell-lg" style="border-top:1px solid var(--line);">
+  <div class="prose">{{ content }}</div>
+</div>
+{% endif %}

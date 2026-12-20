@@ -5,7 +5,7 @@ description: Your UI — a native Android TV and Google TV launcher in five sele
 permalink: /projects/ytf/
 redirect_from:
   - /projects/your-tv-friend/
-image: "/assets/images/zvirox-logo.png"
+image: "/assets/images/logos/your-tv-friend.png"
 ---
 
 <script type="application/ld+json">

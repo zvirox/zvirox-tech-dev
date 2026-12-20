@@ -1,86 +1,66 @@
 ---
 layout: default
 title: HTML Sitemap
-description: Complete directory of all open-source project pages, per-app download portals, technical guides, and legal documents on zvirox.in.
+description: Complete directory of Zvirox Apps Suite, Agent Skills, Climin AI, downloads, guides, and legal pages on zvirox.in.
 permalink: /sitemap/
 ---
 
-<div class="zv-container">
+<section class="page-hero">
+  <span class="hud-label eyebrow-accent">Site Directory</span>
+  <h1 class="font-display page-title">Website <span class="font-serif-em">sitemap.</span></h1>
+  <p class="page-lead">
+    Complete index of all three Zvirox ecosystem pillars, per-app download pages, technical guides, and legal documents.
+    Need machine-readable XML? View <a href="{{ '/sitemap.xml' | relative_url }}" class="text-accent">sitemap.xml →</a>
+  </p>
+</section>
 
-  <section class="zv-about-hero">
-    <div class="zv-about-hero-content">
-      <div class="zv-card-category">Site directory</div>
-      <h1 class="zv-about-hero-title">
-        Website Sitemap.
-        <span>All pages &amp; downloads.</span>
-      </h1>
-      <p class="zv-about-hero-lead">
-        Complete index of all 7 open-source applications, dedicated per-app download pages, technical guides, and legal documents on Zvirox.
-        Looking for the XML index? View <a href="{{ '/sitemap.xml' | relative_url }}">sitemap.xml →</a>
-      </p>
-    </div>
-  </section>
+{% include v2/section-head.html index="01" title="All Routes" tag="3 PILLARS + RESOURCES" %}
+<div class="bp-grid bp-cols-4">
+  <div class="bp-cell">
+    <h2 class="hud-label text-accent" style="margin:0 0 0.85rem;">1. Zvirox Apps Suite</h2>
+    <ul class="footer-list">
+      <li><a href="{{ '/projects/' | relative_url }}">All Projects Overview</a></li>
+      {% for p in site.data.download_products %}
+      <li><a href="{{ p.project_url | relative_url }}">{{ p.name }}</a></li>
+      {% endfor %}
+      <li><a href="{{ '/projects/cet/' | relative_url }}">Capture Event Track (CET)</a></li>
+    </ul>
+  </div>
 
-  <section class="zv-section">
-    <div class="zv-features-grid">
+  <div class="bp-cell">
+    <h2 class="hud-label text-accent" style="margin:0 0 0.85rem;">2. Skills &amp; 3. Climin AI</h2>
+    <ul class="footer-list">
+      <li><a href="{{ '/skills/' | relative_url }}">Agent Skills Hub</a></li>
+      <li><a href="{{ '/skills/hey-hi-hello/' | relative_url }}">hey-hi-hello (v1.2.0)</a></li>
+      <li><a href="{{ '/climin-ai/' | relative_url }}">Climin AI Hub</a></li>
+      <li><a href="{{ '/climin-ai/gateway/' | relative_url }}">Climin AI Gateway (Soon)</a></li>
+      <li><a href="{{ '/climin-ai/mothership-code/' | relative_url }}">Mothership Code (v1.0.0)</a></li>
+      <li><a href="{{ '/climin-ai/mothership-vibe/' | relative_url }}">Mothership Vibe (v0.1.0)</a></li>
+    </ul>
+  </div>
 
-      <!-- Projects -->
-      <div class="zv-feature-card">
-        <h2 class="zv-feature-title" style="font-size:16px;">Open-Source Projects</h2>
-        <ul style="color:var(--zv-text-muted); font-size:14px; line-height:1.85; margin-top:12px; padding-left:18px;">
-          <li><a href="{{ '/projects/' | relative_url }}">All Projects Overview</a></li>
-          <li><a href="{{ '/projects/sc/' | relative_url }}">Starship Control (AI Cockpit &amp; HUD)</a></li>
-          <li><a href="{{ '/projects/ssp/' | relative_url }}">Screen Studio Pro (Screen Recorder)</a></li>
-          <li><a href="{{ '/projects/eep/' | relative_url }}">Easy Edits Pro (Video Editor)</a></li>
-          <li><a href="{{ '/projects/alp/' | relative_url }}">Audio Labs Pro (Audio Studio)</a></li>
-          <li><a href="{{ '/projects/atp/' | relative_url }}">Agentic Tuneup Pro (Cleaner &amp; Monitor)</a></li>
-          <li><a href="{{ '/projects/nwp/' | relative_url }}">Net Watch Pro (eBPF Bandwidth Monitor)</a></li>
-          <li><a href="{{ '/projects/ytf/' | relative_url }}">Your TV Friend (Android TV)</a></li>
-        </ul>
-      </div>
+  <div class="bp-cell">
+    <h2 class="hud-label text-accent" style="margin:0 0 0.85rem;">Download Portal</h2>
+    <ul class="footer-list">
+      <li><a href="{{ '/downloads/' | relative_url }}">Unified Download Portal</a></li>
+      {% for p in site.data.download_products %}
+      <li><a href="{{ p.download_url | relative_url }}">Download {{ p.name }}</a></li>
+      {% endfor %}
+      <li><a href="{{ '/linux/' | relative_url }}">Linux Setup Guide</a></li>
+    </ul>
+  </div>
 
-      <!-- Downloads -->
-      <div class="zv-feature-card">
-        <h2 class="zv-feature-title" style="font-size:16px;">Downloads Portal</h2>
-        <ul style="color:var(--zv-text-muted); font-size:14px; line-height:1.85; margin-top:12px; padding-left:18px;">
-          <li><a href="{{ '/downloads/' | relative_url }}">Downloads Hub (Linux &amp; Android TV)</a></li>
-          <li><a href="{{ '/downloads/sc/' | relative_url }}">Download Starship Control</a></li>
-          <li><a href="{{ '/downloads/ssp/' | relative_url }}">Download Screen Studio Pro</a></li>
-          <li><a href="{{ '/downloads/eep/' | relative_url }}">Download Easy Edits Pro</a></li>
-          <li><a href="{{ '/downloads/alp/' | relative_url }}">Download Audio Labs Pro</a></li>
-          <li><a href="{{ '/downloads/atp/' | relative_url }}">Download Agentic Tuneup Pro</a></li>
-          <li><a href="{{ '/downloads/nwp/' | relative_url }}">Download Net Watch Pro</a></li>
-          <li><a href="{{ '/downloads/ytf/' | relative_url }}">Download Your TV Friend APK</a></li>
-        </ul>
-      </div>
-
-      <!-- Agent Skills -->
-      <div class="zv-feature-card">
-        <h2 class="zv-feature-title" style="font-size:16px;">Agent Skills</h2>
-        <ul style="color:var(--zv-text-muted); font-size:14px; line-height:1.85; margin-top:12px; padding-left:18px;">
-          <li><a href="{{ '/skills/' | relative_url }}">All Agent Skills Overview</a></li>
-          <li><a href="{{ '/skills/hey-hi-hello/' | relative_url }}">Hey-Hi-Hello (Local Skill Router)</a></li>
-          <li><a href="https://github.com/zvirox/hey-hi-hello" target="_blank" rel="noopener noreferrer">Hey-Hi-Hello on GitHub ↗</a></li>
-        </ul>
-      </div>
-
-      <!-- Guides & Legal -->
-      <div class="zv-feature-card">
-        <h2 class="zv-feature-title" style="font-size:16px;">Guides &amp; Company</h2>
-        <ul style="color:var(--zv-text-muted); font-size:14px; line-height:1.85; margin-top:12px; padding-left:18px;">
-          <li><a href="{{ '/guides/' | relative_url }}">Guides &amp; Technical Notes</a></li>
-          <li><a href="{{ '/categories/voice-audio-ai/' | relative_url }}">Voice &amp; Audio AI</a></li>
-          <li><a href="{{ '/categories/ai/' | relative_url }}">Artificial Intelligence</a></li>
-          <li><a href="{{ '/categories/networking/' | relative_url }}">Networking &amp; Protocols</a></li>
-          <li><a href="{{ '/categories/linux/' | relative_url }}">Linux Systems</a></li>
-          <li><a href="{{ '/about/' | relative_url }}">About Maintainer &amp; Zvirox</a></li>
-          <li><a href="{{ '/contact/' | relative_url }}">Contact &amp; Verification</a></li>
-          <li><a href="{{ '/licensing/' | relative_url }}">Licensing Terms</a></li>
-          <li><a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a> · <a href="{{ '/terms/' | relative_url }}">Terms</a> · <a href="{{ '/cookies/' | relative_url }}">Cookies</a></li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
+  <div class="bp-cell">
+    <h2 class="hud-label text-accent" style="margin:0 0 0.85rem;">Guides &amp; Info</h2>
+    <ul class="footer-list">
+      <li><a href="{{ '/guides/' | relative_url }}">Guides &amp; Engineering Notes</a></li>
+      <li><a href="{{ '/categories/' | relative_url }}">All Categories</a></li>
+      <li><a href="{{ '/faq/' | relative_url }}">FAQ</a></li>
+      <li><a href="{{ '/press-kit/' | relative_url }}">Press Kit</a></li>
+      <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+      <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+      <li><a href="{{ '/licensing/' | relative_url }}">Licensing</a></li>
+      <li><a href="{{ '/privacy/' | relative_url }}">Privacy</a> · <a href="{{ '/terms/' | relative_url }}">Terms</a> · <a href="{{ '/cookies/' | relative_url }}">Cookies</a></li>
+    </ul>
+  </div>
 </div>

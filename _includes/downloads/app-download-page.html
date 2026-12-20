@@ -1,38 +1,29 @@
 {% assign product = site.data.download_products | where: "id", include.app_id | first %}
 {% assign manifest_proj = site.data.release_manifest.projects | where: "id", include.app_id | first %}
 
-<div class="zv-container zv-page-container">
-  <nav class="zv-dl-breadcrumb" aria-label="Breadcrumb">
-    <a href="{{ '/downloads/' | relative_url }}">Downloads</a>
-    <span aria-hidden="true">/</span>
+<div style="border-bottom:1px solid var(--line);padding:0.75rem 1.5rem;background:var(--bg-raised);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+  <nav class="hud-label text-faint" aria-label="Breadcrumb">
+    <a href="{{ '/downloads/' | relative_url }}" class="text-accent">Downloads</a>
+    <span aria-hidden="true"> / </span>
     <span>{{ product.name }}</span>
   </nav>
-
-  {% include downloads/project-section.html product=product manifest_proj=manifest_proj %}
-
-  <aside class="zv-integrity-card">
-    <div class="zv-integrity-header">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="zv-integrity-icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <div>
-        <h2 class="zv-integrity-title">Verify Before Running</h2>
-        <p class="zv-integrity-sub">Check every downloaded package locally against GitHub's SHA-256 digest.</p>
-      </div>
-    </div>
-    <div class="zv-integrity-body">
-      <div class="zv-integrity-step">
-        <span class="zv-step-number">1</span>
-        <div>
-          <strong>Match SHA-256 Hash</strong>
-          <p>Run <code>sha256sum &lt;downloaded-file&gt;</code> in your terminal and compare it with the checksum printed inside the card above.</p>
-        </div>
-      </div>
-      <div class="zv-integrity-step">
-        <span class="zv-step-number">2</span>
-        <div>
-          <strong>Check Source Builds</strong>
-          <p>All packages come straight from tagged GitHub Actions runs using <code>release-workflows</code> with open git commits.</p>
-        </div>
-      </div>
-    </div>
-  </aside>
+  <a class="hud-label text-accent" href="{{ product.project_url | relative_url }}">View Project Page →</a>
 </div>
+
+{% include downloads/project-section.html product=product manifest_proj=manifest_proj %}
+
+{% include v2/section-head.html index="03" title="Verify Before Running" tag="SHA-256 INTEGRITY" %}
+<div class="bp-grid bp-cols-2">
+  <div class="bp-cell">
+    <span class="hud-label text-accent">Step 01</span>
+    <h2 class="zv-card-title" style="margin:0.5rem 0 0.45rem;">Match SHA-256 Checksum</h2>
+    <p class="zv-card-desc">Compare the output of <code>sha256sum &lt;downloaded-file&gt;</code> against the exact digest printed on the package card above.</p>
+  </div>
+  <div class="bp-cell">
+    <span class="hud-label text-accent">Step 02</span>
+    <h2 class="zv-card-title" style="margin:0.5rem 0 0.45rem;">Open Tagged Builds</h2>
+    <p class="zv-card-desc">Every installer is compiled straight from tagged commits on GitHub via reusable <code>release-workflows</code> CI pipelines.</p>
+  </div>
+</div>
+
+{% include v2/share-strip.html %}

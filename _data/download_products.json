@@ -255,7 +255,7 @@
     "id": "ytf",
     "name": "Your TV Friend",
     "category": "android",
-    "logo": null,
+    "logo": "/assets/images/logos/your-tv-friend.png",
     "tagline": "Native Android TV and Google TV launcher in five selectable looks",
     "description": "Plain-Java Android TV launcher (Your UI) for Android 8.0+ with zero WebViews and zero telemetry. Ships 5 live-switchable looks, 26 languages, real TV inputs, weather, photo screensaver, and crash-watchdog rollback.",
     "repo": "zvirox/your-tv-friend",

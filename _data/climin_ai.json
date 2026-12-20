@@ -1,0 +1,158 @@
+{
+  "name": "Climin AI",
+  "tagline": "Curated AI coding inference gateway and open-source coding agents.",
+  "summary": "A three-part coding stack built for predictable daily coding hours, strict zero-data-retention privacy, and reviewable agent workflows across VPS servers and native Linux desktops.",
+  "logo": "/assets/images/logos/climin-ai.png",
+  "products": [
+    {
+      "id": "gateway",
+      "index": "01",
+      "name": "Climin AI Gateway",
+      "short_name": "Gateway",
+      "kind": "Managed Inference API",
+      "status": "Coming Soon",
+      "status_tone": "warn",
+      "version": "Spec v1.0",
+      "license": "Commercial SaaS",
+      "url": "/climin-ai/gateway/",
+      "logo": "/assets/images/logos/climin-ai.png",
+      "repo": null,
+      "summary": "Dual-protocol OpenAI and Anthropic inference gateway with three lab-qualified coding profiles, predictable daily coding-hour plans, and zero prompt body storage.",
+      "delivery": "Managed API · Launching Soon",
+      "highlights": [
+        { "num": "01", "title": "One Key, Two Protocols", "body": "Speaks both OpenAI (/v1/chat/completions, /v1/models) and Anthropic (/v1/messages, thinking-block passthrough) behind a single clm_live_... key." },
+        { "num": "02", "title": "Three Curated Profiles", "body": "Task-aligned routing across climin/code-fast, climin/code-balanced, and climin/code-reasoning — backed by lab-qualified models instead of 300+ unvetted options." },
+        { "num": "03", "title": "Predictable Daily Hours", "body": "Four monthly tiers mapped to 2, 4, 6, or 8 daily coding hours with Option C hybrid quotas and atomic monthly compute pools." },
+        { "num": "04", "title": "Graduated Long Context", "body": "256K context on Lite and Dev, 512K plus Reasoning on Pro, and API-verified 1M-token context on Max for Balanced and Reasoning." },
+        { "num": "05", "title": "Zero Prompt Storage", "body": "Defaults all accounts to zero-data-retention commercial upstream endpoints. Stores metadata-only usage ledgers — never prompts or completions." },
+        { "num": "06", "title": "Built for Coding Agents", "body": "Designed for OpenCode, Goose, Claude Code, Mothership Code, Mothership Vibe, and Starship Control with automatic failover and circuit breakers." }
+      ]
+    },
+    {
+      "id": "mothership-code",
+      "index": "02",
+      "name": "Mothership Code",
+      "short_name": "Code",
+      "kind": "Self-Hosted VPS Agent",
+      "status": "v1.0.0 · MIT",
+      "status_tone": "ok",
+      "version": "v1.0.0",
+      "license": "MIT",
+      "url": "/climin-ai/mothership-code/",
+      "logo": "/assets/images/logos/mothership.png",
+      "logo_dark": "/assets/images/logos/mothership-dark.png",
+      "repo": "climin-ai/mother-ship-code",
+      "repo_url": "https://github.com/climin-ai/mother-ship-code",
+      "summary": "Self-hosted, single-admin browser-based AI coding agent for your own Linux VPS. Clone repos, review snapshot-bound diffs, and open GitHub PRs behind Caddy HTTPS.",
+      "delivery": "Docker Compose · Self-Hosted VPS",
+      "stack": "TypeScript · Node 22 · React 19 · Docker Compose · Caddy",
+      "screenshots": [
+        { "src": "/assets/images/climin-ai/mothership-code-agent-workspace.webp", "alt": "Mothership Code agent workspace with project sidebar and Server Files drawer", "caption": "Workspace & Server Files — Code Mode, Chat Mode, and repo browser" },
+        { "src": "/assets/images/climin-ai/mothership-code-login-dark.webp", "alt": "Mothership Code dark mode single-admin login screen", "caption": "Single-Admin Sign-In — Dark matte theme with secure session cookie" },
+        { "src": "/assets/images/climin-ai/mothership-code-login-light.webp", "alt": "Mothership Code light mode single-admin login screen", "caption": "Single-Admin Sign-In — Matching light theme" },
+        { "src": "/assets/images/climin-ai/mothership-code-settings.webp", "alt": "Mothership Code settings screen with providers, models, and server details", "caption": "Settings — Provider keys, model picker, project, and server status" },
+        { "src": "/assets/images/climin-ai/mothership-code-welcome-tour.webp", "alt": "Mothership Code first-login welcome tour card", "caption": "Welcome Tour — Guided onboarding cards on first sign-in" }
+      ]
+    },
+    {
+      "id": "mothership-vibe",
+      "index": "03",
+      "name": "Mothership Vibe",
+      "short_name": "Vibe",
+      "kind": "Linux Desktop Agent Force",
+      "status": "In Development · M0–M1 ✓",
+      "status_tone": "accent",
+      "version": "v0.1.0",
+      "license": "MIT",
+      "url": "/climin-ai/mothership-vibe/",
+      "logo": "/assets/images/logos/mothership.png",
+      "logo_dark": "/assets/images/logos/mothership-dark.png",
+      "repo": "climin-ai/mothership-vibe",
+      "repo_url": "https://github.com/climin-ai/mothership-vibe",
+      "summary": "Native Linux desktop sibling of Mothership Code. Open local folders, run a 7-tool agent against any OpenAI-compatible API, and coordinate a multi-agent Force in isolated git worktrees.",
+      "delivery": "Linux Desktop · Build from Source (Packages Planned)",
+      "stack": "Rust · Tauri 2 · Go 1.27 · Python 3.12+ · React 19 · SQLite FTS5"
+    }
+  ],
+  "pricing_tiers": [
+    {
+      "slug": "lite",
+      "index": "01",
+      "name": "Lite",
+      "price_usd": 12,
+      "daily_hours": "2 hrs / day",
+      "monthly_credits": "6,700",
+      "mix": "90% Fast · 10% Balanced",
+      "context": "256K max context",
+      "concurrency": "1 concurrent session",
+      "profiles": ["code-fast", "code-balanced"],
+      "audience": "Solo builders: everyday coding, edits, and light planning.",
+      "highlight": false
+    },
+    {
+      "slug": "dev",
+      "index": "02",
+      "name": "Dev",
+      "price_usd": 29,
+      "daily_hours": "4 hrs / day",
+      "monthly_credits": "16,300",
+      "mix": "70% Fast · 30% Balanced",
+      "context": "256K max context",
+      "concurrency": "2 concurrent sessions",
+      "profiles": ["code-fast", "code-balanced"],
+      "audience": "Daily drivers: adds deeper multi-file refactoring and debugging.",
+      "highlight": true
+    },
+    {
+      "slug": "pro",
+      "index": "03",
+      "name": "Pro",
+      "price_usd": 59,
+      "daily_hours": "6 hrs / day",
+      "monthly_credits": "33,100",
+      "mix": "60% Fast · 30% Balanced · 10% Reasoning",
+      "context": "512K Balanced & Reasoning",
+      "concurrency": "3 concurrent sessions",
+      "profiles": ["code-fast", "code-balanced", "code-reasoning"],
+      "audience": "Full-stack engineers: unlocks Code Reasoning & security review.",
+      "highlight": false
+    },
+    {
+      "slug": "max",
+      "index": "04",
+      "name": "Max",
+      "price_usd": 99,
+      "daily_hours": "8 hrs / day",
+      "monthly_credits": "55,500",
+      "mix": "50% Fast · 30% Balanced · 20% Reasoning",
+      "context": "1M Balanced & Reasoning",
+      "concurrency": "4 concurrent sessions",
+      "profiles": ["code-fast", "code-balanced", "code-reasoning"],
+      "audience": "Power users: full-stack loops plus API-verified 1M-token context.",
+      "highlight": false
+    }
+  ],
+  "profiles": [
+    {
+      "id": "climin/code-fast",
+      "tier": "Lite · Dev · Pro · Max",
+      "context": "256K",
+      "burn": "100 Credits / hr",
+      "role": "Fast edits, inline completion, boilerplate, unit tests, and quick refactors."
+    },
+    {
+      "id": "climin/code-balanced",
+      "tier": "Lite (256K) · Dev (256K) · Pro (512K) · Max (1M)",
+      "context": "256K – 1M",
+      "burn": "450 Credits / hr",
+      "role": "Default multi-file coding agent driver, feature delivery, and debugging."
+    },
+    {
+      "id": "climin/code-reasoning",
+      "tier": "Pro (512K) · Max (1M)",
+      "context": "512K – 1M",
+      "burn": "1,100 Credits / hr",
+      "role": "Architecture design, complex root-cause debugging, and security reviews."
+    }
+  ]
+}

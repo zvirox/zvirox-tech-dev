@@ -1,0 +1,12 @@
+<div class="section-head" data-choreo{% if include.id %} id="{{ include.id }}-head"{% endif %}>
+  <div class="section-head-left">
+    <span class="cross-tick" aria-hidden="true"></span>
+    <span class="hud-label section-head-idx">{{ include.index }}</span>
+    <span class="hud-label text-faint">/</span>
+    <span class="hud-label section-head-title">{{ include.title }}</span>
+  </div>
+  {% if include.tag %}
+  <span class="hud-label section-head-tag">{{ include.tag }}</span>
+  {% endif %}
+</div>
+<div class="choreo-rule" aria-hidden="true"></div>

@@ -569,7 +569,7 @@
       "id": "ytf",
       "name": "Your TV Friend",
       "category": "android",
-      "logo": null,
+      "logo": "/assets/images/logos/your-tv-friend.png",
       "repo": "zvirox/your-tv-friend",
       "project_url": "/projects/ytf/",
       "download_url": "/downloads/ytf/",

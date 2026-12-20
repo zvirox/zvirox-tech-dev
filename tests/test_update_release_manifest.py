@@ -100,7 +100,7 @@ class TestUpdateReleaseManifest(unittest.TestCase):
         self.assertEqual(len(android_apps), 1)
         for app in linux_apps:
             self.assertTrue(app["logo"])
-        self.assertIsNone(android_apps[0]["logo"])
+        self.assertEqual(android_apps[0]["logo"], "/assets/images/logos/your-tv-friend.png")
 
     def test_checksum_extraction(self):
         asset = {
