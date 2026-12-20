@@ -1,15 +1,14 @@
 ---
 layout: default
-title: "Download Portal — Zvirox Apps Suite, Climin AI & Skills"
-description: "Unified download and install portal for all 6 Linux desktop apps (.deb, .rpm, .pkg.tar.zst), Your TV Friend (Android TV APK), Climin AI (Gateway spec, Mothership Code, Mothership Vibe), hey-hi-hello CLI, and CET spec."
+title: "Download Portal — Zvirox Apps Suite, Mothership Vibe & hey-hi-hello"
+description: "Download portal for all 6 Linux desktop apps (.deb, .rpm, .pkg.tar.zst), Your TV Friend (Android TV APK), Mothership Vibe (Linux desktop), and hey-hi-hello CLI."
 permalink: /downloads/
 rail:
   - { id: "top", label: "Top" }
   - { id: "linux-apps", label: "01 Linux" }
   - { id: "android-tv", label: "02 TV" }
-  - { id: "climin-ai", label: "03 Climin" }
+  - { id: "mothership-vibe", label: "03 Vibe" }
   - { id: "skills", label: "04 Skills" }
-  - { id: "specs", label: "05 Specs" }
 ---
 
 <section id="top" class="page-hero">
@@ -20,21 +19,20 @@ rail:
   </div>
   <h1 class="font-display page-title">Download <span class="font-serif-em">Portal.</span></h1>
   <p class="page-lead">
-    Every release across all three pillars in one place: native Linux packages, Android TV APK, self-hosted Docker Compose deploy, desktop agent source, npm CLI, and open telemetry schemas.
+    Every downloadable desktop app, Android TV APK, and installable CLI tool in one place — with SHA-256 checksums synced daily from GitHub Releases.
   </p>
   <div class="hud-label text-faint">
     Release manifest last scanned: {{ site.data.release_manifest.generated_at | date: "%Y-%m-%d %H:%M UTC" }}
   </div>
 </section>
 
-<!-- Interactive Pillar Filter Tabs -->
+<!-- Interactive Filter Tabs -->
 <div class="tab-bar" role="tablist" aria-label="Filter downloads by category" data-filter-group="portal">
-  <button type="button" class="tab-btn" role="tab" aria-selected="true" data-filter-value="all">All (12)</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="true" data-filter-value="all">All (9)</button>
   <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter-value="linux">Linux Apps (6)</button>
-  <button type="button" class="tab-btn" aria-selected="false" role="tab" data-filter-value="android">Android TV (1)</button>
-  <button type="button" class="tab-btn" aria-selected="false" data-filter-value="climin">Climin AI (3)</button>
-  <button type="button" class="tab-btn" aria-selected="false" data-filter-value="skills">Skills (1)</button>
-  <button type="button" class="tab-btn" aria-selected="false" data-filter-value="specs">Specs (1)</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter-value="android">Android TV (1)</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter-value="vibe">Mothership Vibe (1)</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter-value="skills">Skills (1)</button>
 </div>
 
 <!-- 01 / LINUX DESKTOP APPS (6) -->
@@ -120,51 +118,30 @@ rail:
   </div>
 </section>
 
-<!-- 03 / CLIMIN AI (3) -->
-<section id="climin-ai" data-filter-target="portal" data-category="climin" data-rail>
-  {% include v2/section-head.html index="03" title="Climin AI Stack" tag="API · SELF-HOST · DESKTOP" %}
-  <div class="bp-grid bp-cols-3" data-reveal-group>
-    {% for cp in site.data.climin_ai.products %}
-    <div class="zv-card">
-      <div class="zv-card-bar"></div>
-      <div class="zv-card-head">
-        <span class="zv-card-idx">{{ cp.index }}</span>
-        <span class="hud-label text-faint">{{ cp.delivery }}</span>
+<!-- 03 / MOTHERSHIP VIBE (1) -->
+<section id="mothership-vibe" data-filter-target="portal" data-category="vibe" data-rail>
+  {% include v2/section-head.html index="03" title="Mothership Vibe" tag="LINUX DESKTOP · RELEASING SHORTLY" %}
+  {% assign mv = site.data.climin_ai.products | where: "id", "mothership-vibe" | first %}
+  <div class="bp-grid bp-cols-2">
+    <div class="bp-cell">
+      <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;">
+        <img src="{{ mv.logo | relative_url }}" alt="Mothership Vibe logo" width="48" height="48" style="object-fit:contain;border:1px solid var(--line);padding:4px;">
+        <div>
+          <h2 class="zv-card-title" style="margin:0;">{{ mv.name }}</h2>
+          <span class="pill pill-accent-2">Releasing Shortly · {{ mv.version }} · {{ mv.license }}</span>
+        </div>
       </div>
-      <div class="zv-card-body">
-        <div style="display:flex;align-items:center;gap:0.75rem;">
-          {% if cp.logo_dark %}
-            <img class="only-light" src="{{ cp.logo | relative_url }}" alt="" width="44" height="44" style="object-fit:contain;border:1px solid var(--line);padding:4px;">
-            <img class="only-dark" src="{{ cp.logo_dark | relative_url }}" alt="" width="44" height="44" style="object-fit:contain;border:1px solid var(--line);padding:4px;">
-          {% else %}
-            <img src="{{ cp.logo | relative_url }}" alt="" width="44" height="44" style="object-fit:contain;border:1px solid var(--line);padding:4px;">
-          {% endif %}
-          <div>
-            <h2 class="zv-card-title" style="font-size:1.15rem;">{{ cp.name }}</h2>
-            <span class="pill{% if cp.status_tone == 'warn' %} pill-accent-2{% elsif cp.status_tone == 'accent' %} pill-accent{% endif %}">{{ cp.status }}</span>
-          </div>
-        </div>
-        <p class="zv-card-desc">{{ cp.summary }}</p>
-
-        {% if cp.id == 'gateway' %}
-          {% include v2/copy-box.html label="Placeholder env (Coming Soon)" code="export OPENAI_BASE_URL=<gateway-base-url>/v1" %}
-        {% elsif cp.id == 'mothership-code' %}
-          {% include v2/copy-box.html label="VPS Docker Deploy" code="git clone https://github.com/climin-ai/mother-ship-code.git" %}
-        {% else %}
-          {% include v2/copy-box.html label="Build From Source" code="git clone https://github.com/climin-ai/mothership-vibe.git" %}
-        {% endif %}
-
-        <div class="zv-card-foot">
-          <a class="hud-label text-accent" href="{{ cp.url | relative_url }}">Open Page →</a>
-          {% if cp.repo_url %}
-            <a class="hud-label text-faint" href="{{ cp.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          {% else %}
-            <span class="hud-label text-faint">Launching Soon</span>
-          {% endif %}
-        </div>
+      <p class="zv-card-desc" style="margin-bottom:1rem;">{{ mv.summary }}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ mv.url | relative_url }}">Overview &amp; Safety →</a>
+        <a class="btn" href="{{ mv.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
       </div>
     </div>
-    {% endfor %}
+    <div class="bp-cell bp-cell-sunken" style="display:flex;flex-direction:column;justify-content:center;gap:0.85rem;">
+      {% include v2/copy-box.html label="Build from source (packages releasing shortly)" code="git clone https://github.com/climin-ai/mothership-vibe.git
+cd mothership-vibe && pnpm install && pnpm build:web" %}
+      <span class="hud-label text-faint">Native Linux packages (.deb, .rpm, AppImage, PKGBUILD) planned after M1.</span>
+    </div>
   </div>
 </section>
 
@@ -175,7 +152,7 @@ rail:
   <div class="bp-grid bp-cols-2">
     <div class="bp-cell">
       <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;">
-        <img src="{{ hhh.logo | relative_url }}" alt="hey-hi-hello logo" width="48" height="48" style="border:1px solid var(--line);padding:4px;">
+        <img src="{{ hhh.logo | relative_url }}" alt="hey-hi-hello logo" width="48" height="48" style="object-fit:contain;border:1px solid var(--line);padding:4px;">
         <div>
           <h2 class="zv-card-title" style="margin:0;">{{ hhh.name }}</h2>
           <span class="hud-label text-accent">v{{ hhh.version }} · {{ hhh.license }} · Node.js &gt;= 20.12</span>
@@ -191,29 +168,6 @@ rail:
     <div class="bp-cell bp-cell-sunken" style="display:flex;flex-direction:column;justify-content:center;gap:0.85rem;">
       {% include v2/copy-box.html label="Global install" code="npm install -g hey-hi-hello" %}
       {% include v2/copy-box.html label="Initialize entry skill" code="hey-hi-hello init" %}
-    </div>
-  </div>
-</section>
-
-<!-- 05 / OPEN SPECS -->
-<section id="specs" data-filter-target="portal" data-category="specs" data-rail>
-  {% include v2/section-head.html index="05" title="Open Specs" tag="SCHEMAS & FORMATS" %}
-  {% assign cet = site.data.specs | first %}
-  <div class="bp-grid bp-cols-2">
-    <a class="zv-card" href="{{ cet.url | relative_url }}">
-      <div class="zv-card-bar"></div>
-      <div class="zv-card-body">
-        <span class="hud-label text-accent">{{ cet.version }} · {{ cet.license }}</span>
-        <h2 class="zv-card-title">{{ cet.name }}</h2>
-        <p class="zv-card-desc">{{ cet.tagline }}</p>
-        <div class="zv-card-foot"><span class="hud-label text-accent">Read Spec ↗</span></div>
-      </div>
-    </a>
-    <div class="bp-cell bp-cell-raised" style="display:flex;flex-direction:column;justify-content:center;gap:0.85rem;">
-      <span class="hud-label text-faint">Integrity First</span>
-      <h2 class="zv-card-title" style="margin:0;">SHA-256 Verified Releases</h2>
-      <p class="zv-card-desc" style="margin:0;">Every desktop installer and Android TV APK ships directly from public GitHub releases with local checksum verification commands.</p>
-      <div><a class="btn btn-sm" href="{{ '/linux/' | relative_url }}">Verification Guide →</a></div>
     </div>
   </div>
 </section>

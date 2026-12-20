@@ -37,7 +37,7 @@ rail:
         <div id="hero-dl-menu" class="split-cta-menu" role="menu">
           <a class="nav-dd-item" href="{{ '/downloads/#linux-apps' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">Linux Desktop Apps</div><div class="nav-dd-meta">DEB · RPM · Arch + SHA-256</div></span></a>
           <a class="nav-dd-item" href="{{ '/downloads/ytf/' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">Your TV Friend</div><div class="nav-dd-meta">Android TV APK</div></span></a>
-          <a class="nav-dd-item" href="{{ '/downloads/#climin-ai' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">Climin AI Stack</div><div class="nav-dd-meta">Gateway · Code · Vibe</div></span></a>
+          <a class="nav-dd-item" href="{{ '/downloads/#mothership-vibe' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">Mothership Vibe</div><div class="nav-dd-meta">Linux Desktop · Releasing Shortly</div></span></a>
           <a class="nav-dd-item" href="{{ '/downloads/#skills' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">hey-hi-hello CLI</div><div class="nav-dd-meta">npm v1.2.0</div></span></a>
         </div>
       </div>
