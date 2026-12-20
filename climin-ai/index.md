@@ -24,14 +24,20 @@ rail:
         <a class="btn" href="{{ '/climin-ai/mothership-code/' | relative_url }}">Mothership Code ↗</a>
       </div>
     </div>
-    <div class="bp-cell bp-cell-raised" style="border:1px solid var(--line-strong);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;text-align:center;">
-      <img src="{{ '/assets/images/logos/climin-ai.png' | relative_url }}" alt="Climin AI logo" width="88" height="88" style="object-fit:contain;">
-      <div class="hud-label text-faint">3 Products · 1 Shared Coding Workflow</div>
-      <div class="pill-row" style="justify-content:center;">
-        <span class="pill pill-accent-2">Gateway Coming Soon</span>
-        <span class="pill">Code v1.0.0 MIT</span>
-        <span class="pill">Vibe v0.1.0 MIT</span>
-      </div>
+    <!-- 3-Tile Icon Dock (matching Zvirox Apps Suite) -->
+    <div class="icon-dock" style="grid-template-columns:repeat(3, minmax(0, 1fr));" aria-label="Quick Climin AI product jumps">
+      <a class="icon-dock-item" href="{{ '/climin-ai/gateway/' | relative_url }}">
+        <img src="{{ '/assets/images/logos/climin-ai.png' | relative_url }}" alt="Climin AI Gateway" width="42" height="42">
+        <span class="icon-dock-label">CAG</span>
+      </a>
+      <a class="icon-dock-item" href="{{ '/climin-ai/mothership-code/' | relative_url }}">
+        <img src="{{ '/assets/images/logos/mothership-code.png' | relative_url }}" alt="Mothership Code" width="42" height="42">
+        <span class="icon-dock-label">MSC</span>
+      </a>
+      <a class="icon-dock-item" href="{{ '/climin-ai/mothership-vibe/' | relative_url }}">
+        <img src="{{ '/assets/images/logos/mothership-vibe.png' | relative_url }}" alt="Mothership Vibe" width="42" height="42">
+        <span class="icon-dock-label">MSV</span>
+      </a>
     </div>
   </div>
 </section>

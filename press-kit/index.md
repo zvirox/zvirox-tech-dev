@@ -27,9 +27,9 @@ permalink: /press-kit/
   </div>
   <div class="bp-cell" style="text-align:center;">
     <div style="background:var(--bg-raised);padding:1.25rem;border:1px solid var(--line);margin-bottom:0.75rem;">
-      <img src="{{ '/assets/images/logos/climin-ai.png' | relative_url }}" alt="Climin AI Logo" style="height:48px;width:auto;margin:0 auto;">
+      <img src="{{ '/assets/images/logos/climin-ai.png' | relative_url }}" alt="Climin AI Gateway Logo" style="height:48px;width:auto;margin:0 auto;">
     </div>
-    <div class="hud-label text-strong">Climin AI</div>
+    <div class="hud-label text-strong">Climin AI Gateway</div>
   </div>
   <div class="bp-cell" style="text-align:center;">
     <div style="background:var(--bg-raised);padding:1.25rem;border:1px solid var(--line);margin-bottom:0.75rem;">
