@@ -195,9 +195,9 @@ rail:
   </div>
 </section>
 
-<!-- 05 / OPEN SPECS & PACKAGING -->
+<!-- 05 / OPEN SPECS -->
 <section id="specs" data-filter-target="portal" data-category="specs" data-rail>
-  {% include v2/section-head.html index="05" title="Open Specs & Packaging" tag="SCHEMAS & CI" %}
+  {% include v2/section-head.html index="05" title="Open Specs" tag="SCHEMAS & FORMATS" %}
   {% assign cet = site.data.specs | first %}
   <div class="bp-grid bp-cols-2">
     <a class="zv-card" href="{{ cet.url | relative_url }}">
@@ -209,14 +209,11 @@ rail:
         <div class="zv-card-foot"><span class="hud-label text-accent">Read Spec ↗</span></div>
       </div>
     </a>
-    <a class="zv-card" href="https://github.com/zvirox/release-workflows" target="_blank" rel="noopener noreferrer">
-      <div class="zv-card-bar"></div>
-      <div class="zv-card-body">
-        <span class="hud-label text-accent">CI / CD Pipeline · v1</span>
-        <h2 class="zv-card-title">release-workflows</h2>
-        <p class="zv-card-desc">Shared reusable GitHub Actions workflow packaging all 6 Linux desktop apps with <code>nfpm</code> (<code>.deb</code>, <code>.rpm</code>, <code>.pkg.tar.zst</code>) and SHA-256 digests.</p>
-        <div class="zv-card-foot"><span class="hud-label text-accent">View on GitHub ↗</span></div>
-      </div>
-    </a>
+    <div class="bp-cell bp-cell-raised" style="display:flex;flex-direction:column;justify-content:center;gap:0.85rem;">
+      <span class="hud-label text-faint">Integrity First</span>
+      <h2 class="zv-card-title" style="margin:0;">SHA-256 Verified Releases</h2>
+      <p class="zv-card-desc" style="margin:0;">Every desktop installer and Android TV APK ships directly from public GitHub releases with local checksum verification commands.</p>
+      <div><a class="btn btn-sm" href="{{ '/linux/' | relative_url }}">Verification Guide →</a></div>
+    </div>
   </div>
 </section>

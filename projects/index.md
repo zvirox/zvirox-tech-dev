@@ -138,7 +138,7 @@ rail:
   <div class="bp-cell">
     <span class="hud-label text-accent">02</span>
     <h3 class="zv-card-title" style="margin:0.65rem 0 0.45rem;">Uniform Packaging</h3>
-    <p class="zv-card-desc">Built via shared <code>nfpm</code> GitHub Actions (<code>release-workflows</code>) emitting <code>.deb</code>, <code>.rpm</code>, <code>.pkg.tar.zst</code>, and <code>SHA256SUMS</code>.</p>
+    <p class="zv-card-desc">Built via automated <code>nfpm</code> GitHub Actions emitting <code>.deb</code>, <code>.rpm</code>, <code>.pkg.tar.zst</code>, and <code>SHA256SUMS</code>.</p>
   </div>
   <div class="bp-cell">
     <span class="hud-label text-accent">03</span>

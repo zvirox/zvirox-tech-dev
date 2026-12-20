@@ -18,7 +18,7 @@ rail:
   </div>
   <h1 class="font-display page-title">Linux Setup <span class="font-serif-em">Guide.</span></h1>
   <p class="page-lead">
-    All six Zvirox desktop apps ship as native <code>.deb</code>, <code>.rpm</code>, and <code>.pkg.tar.zst</code> packages built through our shared <code>release-workflows</code> pipeline. No AppImage bloat or third-party PPAs required.
+    All six Zvirox desktop apps ship as native <code>.deb</code>, <code>.rpm</code>, and <code>.pkg.tar.zst</code> packages built through automated GitHub Actions pipelines. No AppImage bloat or third-party PPAs required.
   </p>
 </section>
 
