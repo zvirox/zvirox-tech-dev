@@ -23,7 +23,7 @@ permalink: /about/
         Hi, I'm Prakashpuri Gauswami <span>(@zvirox)</span>
       </h1>
       <p class="zv-about-hero-lead">
-        I'm a cybersecurity analyst and solo builder in Patan, Gujarat. I direct AI coding agents to ship 7 Linux desktop apps, 1 Android TV launcher, 1 self-hosted web app, 1 commercial SaaS, 1 agent skill, and 2 supporting repos for open telemetry and internal release management.
+        Cybersecurity analyst and solo builder in Patan, Gujarat. I direct AI coding agents to ship 7 Linux desktop apps, 1 Android TV launcher, 1 self-hosted web app, 1 commercial SaaS, 1 agent skill, and 2 supporting repos for open telemetry and internal release management.
       </p>
     </div>
   </section>
@@ -58,17 +58,17 @@ permalink: /about/
       <div class="bp-cell">
         <span class="hud-label text-accent">01 / SIEM</span>
         <h3 class="zv-card-title" style="margin:0.65rem 0 0.5rem;">Logs &amp; Endpoints</h3>
-        <p class="zv-card-desc">A multi-node KVM/QEMU lab running Wazuh SIEM. I ingest Windows Sysmon events and Linux audit logs to practice alert triage and rule tuning.</p>
+        <p class="zv-card-desc">A KVM/QEMU lab running Wazuh SIEM. I pull in Windows Sysmon and Linux audit logs, tune noisy rules, and practice alert triage daily.</p>
       </div>
       <div class="bp-cell">
         <span class="hud-label text-accent">02 / Network</span>
         <h3 class="zv-card-title" style="margin:0.65rem 0 0.5rem;">Packets &amp; Hardening</h3>
-        <p class="zv-card-desc">Daily reps with Wireshark, Nmap, TCP/IP, DNS, DHCP, and SSH hardening. The same curiosity led straight to building Net Watch Pro with eBPF.</p>
+        <p class="zv-card-desc">Wireshark, Nmap, DNS, DHCP, and SSH hardening. That habit built Net Watch Pro.</p>
       </div>
       <div class="bp-cell">
         <span class="hud-label text-accent">03 / Stack</span>
         <h3 class="zv-card-title" style="margin:0.65rem 0 0.5rem;">OS &amp; Languages</h3>
-        <p class="zv-card-desc">Arch Linux, Fedora, Ubuntu, and Kali Linux on the desktop. Rust, Java, Python, TypeScript, Tauri 2, React 19, Aya eBPF, and GStreamer in code.</p>
+        <p class="zv-card-desc">Arch, Fedora, Ubuntu, and Kali. Code spans Rust, Java, Python, TypeScript, Tauri 2, React 19, Aya eBPF, and GStreamer.</p>
       </div>
     </div>
   </section>
@@ -257,7 +257,7 @@ permalink: /about/
     </div>
 
     <p class="hud-label text-faint" style="margin:1rem 0 0;">
-      A second supporting repo handles internal packaging and release automation for my own build management.
+      One more private-style repo runs internal packaging and release automation.
     </p>
   </section>
 
