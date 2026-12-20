@@ -121,7 +121,7 @@
             </a>
             {% endfor %}
             <a class="nav-dd-item" href="{{ '/projects/cet/' | relative_url }}" role="menuitem">
-              <span class="nav-dd-badge">CET</span>
+              <img class="nav-dd-logo" src="{{ '/assets/images/logos/cet.png' | relative_url }}" alt="" width="24" height="24">
               <span><div class="nav-dd-title">Capture Event Track</div><div class="nav-dd-meta">Open Telemetry Spec · v0.1-draft</div></span>
             </a>
           </div>
@@ -133,9 +133,9 @@
             Skills
             <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div id="dd-skills" class="nav-dropdown" role="menu">
+          <div id="dd-skills" class="nav-dropdown nav-dropdown-wide" role="menu">
             <a class="nav-dd-item" href="{{ '/skills/' | relative_url }}" role="menuitem">
-              <span class="nav-dd-badge">HUB</span>
+              <span class="nav-dd-badge">ALL</span>
               <span><div class="nav-dd-title">Agent Skills Hub</div><div class="nav-dd-meta">Open-source AI agent tooling</div></span>
             </a>
             {% for sk in site.data.skills %}
@@ -155,7 +155,7 @@
           </button>
           <div id="dd-climin" class="nav-dropdown nav-dropdown-wide" role="menu">
             <a class="nav-dd-item" href="{{ '/climin-ai/' | relative_url }}" role="menuitem">
-              <img class="nav-dd-logo" src="{{ '/assets/images/logos/climin-ai.png' | relative_url }}" alt="" width="24" height="24">
+              <span class="nav-dd-badge">ALL</span>
               <span><div class="nav-dd-title">Climin AI Overview</div><div class="nav-dd-meta">3-Product AI Coding Stack</div></span>
             </a>
             {% for cp in site.data.climin_ai.products %}
