@@ -1,141 +1,127 @@
 ---
 layout: default
 title: Contact
-description: Get in touch with Prakashpuri Gauswami (@Prakash), solo maintainer of Zvirox open-source projects.
+description: Reach Prakashpuri Gauswami (@zvirox), maintainer of Zvirox Apps Suite, hey-hi-hello, and the Climin AI coding stack.
 permalink: /contact/
+rail:
+  - { id: "top", label: "Top" }
+  - { id: "channels", label: "01 Channels" }
+  - { id: "issues", label: "02 Issues" }
+  - { id: "records", label: "03 Records" }
 ---
 
-<div class="zv-container">
+<section id="top" class="page-hero">
+  <span class="hud-label eyebrow-accent">Get in Touch</span>
+  <h1 class="font-display page-title">Contact <span class="font-serif-em">Zvirox.</span></h1>
+  <p class="page-lead">
+    Direct contact with Prakashpuri Gauswami (@zvirox) in Patan, Gujarat, India for licensing, bug reports, security disclosures, and product questions across all 12 projects.
+  </p>
+</section>
 
-  <!-- HERO SECTION -->
-  <section class="zv-about-hero">
-    <div class="zv-about-hero-content">
-      <div class="zv-card-category">
-        GET IN TOUCH
-      </div>
-      <h1 class="zv-about-hero-title">
-        Contact Zvirox.
-        <span>Reach the maintainer.</span>
-      </h1>
-      <p class="zv-about-hero-lead">
-        Zvirox is an independent open-source software project built and maintained solo 
-        by Prakashpuri Gauswami in Gujarat, India.
-      </p>
+{% include v2/section-head.html id="channels" index="01" title="Direct Channels" tag="EMAIL & SECURITY" %}
+<div id="channels" class="bp-grid bp-cols-3">
+  <div class="bp-cell" style="display:flex;flex-direction:column;gap:0.9rem;">
+    <span class="hud-label text-accent">01 / General</span>
+    <h2 class="zv-card-title" style="margin:0;">General &amp; Commercial</h2>
+    <p class="zv-card-desc">Project questions, AGPL-3.0 commercial dual-licensing, collaborations, or Climin AI inquiries.</p>
+    <a class="btn btn-primary" style="margin-top:auto;width:fit-content;" href="mailto:info@zvirox.in">info@zvirox.in</a>
+  </div>
+  <div class="bp-cell" style="display:flex;flex-direction:column;gap:0.9rem;">
+    <span class="hud-label text-accent">02 / Security</span>
+    <h2 class="zv-card-title" style="margin:0;">Responsible Disclosure</h2>
+    <p class="zv-card-desc">Vulnerability reports, IPC/sandbox findings, or confidential messages sent via encrypted email.</p>
+    <a class="btn btn-primary" style="margin-top:auto;width:fit-content;" href="mailto:zvirox@proton.me">zvirox@proton.me</a>
+  </div>
+  <div class="bp-cell" style="display:flex;flex-direction:column;gap:0.9rem;">
+    <span class="hud-label text-accent">03 / Support</span>
+    <h2 class="zv-card-title" style="margin:0;">Sponsor Open Source</h2>
+    <p class="zv-card-desc">Optional funding for ongoing Linux desktop, Android TV, and agent skill maintenance.</p>
+    <div class="btn-row" style="margin-top:auto;">
+      <a class="btn btn-sm" href="https://github.com/sponsors/zvirox" target="_blank" rel="noopener noreferrer">Sponsors ↗</a>
+      <a class="btn btn-sm" href="https://ko-fi.com/zvirox" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- CONTACT CHANNELS -->
-  <section class="zv-section">
-    <div class="zv-features-grid">
-
-      <!-- Email -->
-      <div class="zv-feature-card">
-        <div class="zv-feature-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
-        </div>
-        <h3 class="zv-feature-title">General & Commercial Inquiries</h3>
-        <p class="zv-feature-desc">
-          For project questions, licensing requests, commercial evaluations, or technical discussions, send an email directly to:
-        </p>
-        <p style="margin-top:16px;">
-          <a href="mailto:info@zvirox.in" class="zv-button zv-button-primary" style="font-size:13px;">
-            info@zvirox.in
-          </a>
-        </p>
+{% include v2/section-head.html id="issues" index="02" title="Repository Issue Trackers" tag="BUG REPORTS & PRs" %}
+<div id="issues" class="bp-grid bp-cols-4">
+  {% for p in site.data.download_products %}
+  <a class="zv-card" href="https://github.com/{{ p.repo }}/issues" target="_blank" rel="noopener noreferrer">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-body" style="padding:1.1rem 1.25rem;gap:0.45rem;">
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <img src="{{ p.logo | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+        <span class="zv-card-title" style="font-size:0.98rem;">{{ p.name }}</span>
       </div>
-
-      <!-- GitHub Issues -->
-      <div class="zv-feature-card">
-        <div class="zv-feature-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
-        </div>
-        <h3 class="zv-feature-title">Bug Reports & Features</h3>
-        <p class="zv-feature-desc">
-          To report software bugs, request features, or review development pull requests, please open an issue in the respective repository:
-        </p>
-        <div class="zv-footer-links" style="margin-top:14px;">
-          <a href="https://github.com/zvirox/easy-edits-pro/issues" target="_blank" rel="noopener noreferrer">Easy Edits Pro Issues ↗</a>
-          <a href="https://github.com/zvirox/audio-labs-pro/issues" target="_blank" rel="noopener noreferrer">Audio Labs Pro Issues ↗</a>
-          <a href="https://github.com/zvirox/your-tv-friend/issues" target="_blank" rel="noopener noreferrer">Your TV Friend Issues ↗</a>
-        </div>
-      </div>
-
-      <!-- Security -->
-      <div class="zv-feature-card">
-        <div class="zv-feature-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-        </div>
-        <h3 class="zv-feature-title">Security & Direct Inquiries</h3>
-        <p class="zv-feature-desc">
-          For responsible security disclosures, vulnerability reports, or confidential communications, contact directly via encrypted mail:
-        </p>
-        <p style="margin-top:16px;">
-          <a href="mailto:zvirox@proton.me" class="zv-button zv-button-primary" style="font-size:13px;">
-            zvirox@proton.me
-          </a>
-        </p>
-      </div>
-
+      <span class="hud-label text-accent">Issues ↗</span>
     </div>
-  </section>
-
-  <!-- VERIFICATION BLOCK -->
-  <section class="zv-section">
-    <div class="zv-section-header">
-      <div>
-        <div class="zv-card-category">
-          IDENTITY & VERIFICATION
-        </div>
-        <h2 class="zv-section-title">
-          Maintainer Verification
-        </h2>
+  </a>
+  {% endfor %}
+  <a class="zv-card" href="https://github.com/climin-ai/mothership-vibe/issues" target="_blank" rel="noopener noreferrer">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-body" style="padding:1.1rem 1.25rem;gap:0.45rem;">
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <img src="{{ '/assets/images/logos/mothership-vibe.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+        <span class="zv-card-title" style="font-size:0.98rem;">Mothership Vibe</span>
       </div>
+      <span class="hud-label text-accent">Issues ↗</span>
     </div>
-
-    <div class="zv-verification-box">
-      <div class="zv-verification-row">
-        <span class="zv-verification-label">Maintainer</span>
-        <span class="zv-verification-value">Prakashpuri Gauswami (@Prakash)</span>
+  </a>
+  <a class="zv-card" href="https://github.com/climin-ai/mother-ship-code/issues" target="_blank" rel="noopener noreferrer">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-body" style="padding:1.1rem 1.25rem;gap:0.45rem;">
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <img src="{{ '/assets/images/logos/mothership-code.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+        <span class="zv-card-title" style="font-size:0.98rem;">Mothership Code</span>
       </div>
-      <div class="zv-verification-row">
-        <span class="zv-verification-label">Location</span>
-        <span class="zv-verification-value">Gujarat, India</span>
-      </div>
-      <div class="zv-verification-row">
-        <span class="zv-verification-label">Official Website</span>
-        <span class="zv-verification-value"><a href="https://zvirox.in">https://zvirox.in</a></span>
-      </div>
-      <div class="zv-verification-row">
-        <span class="zv-verification-label">Project Inquiries</span>
-        <span class="zv-verification-value"><a href="mailto:info@zvirox.in">info@zvirox.in</a></span>
-      </div>
-      <div class="zv-verification-row">
-        <span class="zv-verification-label">Direct & Security</span>
-        <span class="zv-verification-value"><a href="mailto:zvirox@proton.me">zvirox@proton.me</a></span>
-      </div>
-      <div class="zv-verification-row">
-        <span class="zv-verification-label">GitHub Organization</span>
-        <span class="zv-verification-value"><a href="https://github.com/zvirox" target="_blank" rel="noopener noreferrer">github.com/zvirox</a></span>
-      </div>
-      <div class="zv-verification-row">
-        <span class="zv-verification-label">Repositories</span>
-        <span class="zv-verification-value">
-          <a href="https://github.com/zvirox/easy-edits-pro" target="_blank" rel="noopener noreferrer">easy-edits-pro</a> · 
-          <a href="https://github.com/zvirox/audio-labs-pro" target="_blank" rel="noopener noreferrer">audio-labs-pro</a> · 
-          <a href="https://github.com/zvirox/screen-studio-pro" target="_blank" rel="noopener noreferrer">screen-studio-pro</a> · 
-          <a href="https://github.com/zvirox/your-tv-friend" target="_blank" rel="noopener noreferrer">your-tv-friend</a>
-        </span>
-      </div>
+      <span class="hud-label text-accent">Issues ↗</span>
     </div>
-  </section>
+  </a>
+  <a class="zv-card" href="https://github.com/zvirox/hey-hi-hello/issues" target="_blank" rel="noopener noreferrer">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-body" style="padding:1.1rem 1.25rem;gap:0.45rem;">
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <img src="{{ '/assets/images/logos/hey-hi-hello.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+        <span class="zv-card-title" style="font-size:0.98rem;">hey-hi-hello</span>
+      </div>
+      <span class="hud-label text-accent">Issues ↗</span>
+    </div>
+  </a>
+  <a class="zv-card" href="https://github.com/zvirox/capture-event-track/issues" target="_blank" rel="noopener noreferrer">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-body" style="padding:1.1rem 1.25rem;gap:0.45rem;">
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <img src="{{ '/assets/images/logos/cet.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+        <span class="zv-card-title" style="font-size:0.98rem;">Capture Event Track</span>
+      </div>
+      <span class="hud-label text-accent">Issues ↗</span>
+    </div>
+  </a>
+  <a class="zv-card" href="{{ '/climin-ai/gateway/' | relative_url }}">
+    <div class="zv-card-bar"></div>
+    <div class="zv-card-body" style="padding:1.1rem 1.25rem;gap:0.45rem;">
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <img src="{{ '/assets/images/logos/climin-ai.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+        <span class="zv-card-title" style="font-size:0.98rem;">Climin AI Gateway</span>
+      </div>
+      <span class="hud-label text-faint">Coming Soon</span>
+    </div>
+  </a>
+</div>
 
+{% include v2/section-head.html id="records" index="03" title="Identity & Public Records" tag="VERIFIED MAINTAINER" %}
+<div id="records" class="bp-table-wrap">
+  <table class="bp-table">
+    <tbody>
+      <tr><th style="width:200px;">Maintainer</th><td>Prakashpuri Gauswami (@zvirox)</td></tr>
+      <tr><th>Location</th><td>Patan, Gujarat, India</td></tr>
+      <tr><th>Role Focus</th><td>SOC Analyst L1 / Blue Team Security Operations</td></tr>
+      <tr><th>Official Website</th><td><a class="text-accent" href="https://zvirox.in">https://zvirox.in</a></td></tr>
+      <tr><th>General Email</th><td><a class="text-accent" href="mailto:info@zvirox.in">info@zvirox.in</a></td></tr>
+      <tr><th>Direct &amp; Security</th><td><a class="text-accent" href="mailto:zvirox@proton.me">zvirox@proton.me</a></td></tr>
+      <tr><th>Support</th><td><a class="text-accent" href="https://github.com/sponsors/zvirox" target="_blank" rel="noopener noreferrer">GitHub Sponsors ↗</a> · <a class="text-accent" href="https://ko-fi.com/zvirox" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a></td></tr>
+      <tr><th>GitHub Orgs</th><td><a class="text-accent" href="https://github.com/zvirox" target="_blank" rel="noopener noreferrer">github.com/zvirox ↗</a> · <a class="text-accent" href="https://github.com/climin-ai" target="_blank" rel="noopener noreferrer">github.com/climin-ai ↗</a></td></tr>
+      <tr><th>Profiles</th><td><a class="text-accent" href="https://github.com/zvirox" target="_blank" rel="noopener noreferrer">GitHub</a> · <a class="text-accent" href="https://github.com/zvirox/zvirox-cyber-lab" target="_blank" rel="noopener noreferrer">Cyber Lab</a> · <a class="text-accent" href="https://x.com/prakxlife" target="_blank" rel="noopener noreferrer">X</a> · <a class="text-accent" href="https://www.linkedin.com/in/plgsevala" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a class="text-accent" href="https://www.youtube.com/@zvirox_in" target="_blank" rel="noopener noreferrer">YouTube</a></td></tr>
+    </tbody>
+  </table>
 </div>

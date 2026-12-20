@@ -1,89 +1,63 @@
 ---
 layout: default
 title: Terms of Use
-description: Short, straightforward terms governing the Zvirox website and open-source software usage.
+description: Terms governing zvirox.in and all 12 Zvirox and Climin AI software projects, specs, and skills.
 permalink: /terms/
+rail:
+  - { id: "top", label: "Top" }
+  - { id: "site", label: "01 Website" }
+  - { id: "licenses", label: "02 Software" }
+  - { id: "trademarks", label: "03 Trademarks" }
 ---
 
-<div class="zv-container">
+<section id="top" class="page-hero">
+  <span class="hud-label eyebrow-accent">Terms of Use</span>
+  <h1 class="font-display page-title">Terms of <span class="font-serif-em">service.</span></h1>
+  <p class="page-lead">Plain-language terms for using <code>zvirox.in</code>, open-source apps, skills, open specs, and upcoming Climin AI services.</p>
+</section>
 
-  <!-- HERO SECTION -->
-  <section class="zv-about-hero">
-    <div class="zv-about-hero-content">
-      <div class="zv-card-category">
-        TERMS OF USE
-      </div>
-      <h1 class="zv-about-hero-title">
-        Terms of Service.
-        <span>Clear & Simple.</span>
-      </h1>
-      <p class="zv-about-hero-lead">
-        Plain-language terms for using the Zvirox website and open-source applications.
-      </p>
-    </div>
-  </section>
+{% include v2/section-head.html id="site" index="01" title="Website Content & Conduct" tag="ZVIROX.IN" %}
+<div id="site" class="bp-cell-lg">
+  <div class="prose" style="margin:0;">
+    <p>
+      Guides, documentation, architecture notes, and code examples published on <code>zvirox.in</code> are written by Prakashpuri Gauswami. You may cite, link, and share excerpts with proper attribution.
+    </p>
+  </div>
+</div>
 
-  <!-- TERMS SECTIONS -->
-  <section class="zv-section">
-    <div class="zv-content" style="max-width:800px; margin:0 auto;">
+{% include v2/section-head.html id="licenses" index="02" title="Software Usage & Licensing" tag="ALL 12 PRODUCTS" %}
+<div id="licenses" class="bp-cell-lg">
+  <div class="prose" style="margin:0;">
+    <ul>
+      <li><strong>Starship Control:</strong> Apache License 2.0</li>
+      <li><strong>Screen Studio Pro:</strong> MIT License</li>
+      <li><strong>Easy Edits Pro:</strong> AGPL-3.0 (commercial dual-license on request)</li>
+      <li><strong>Audio Labs Pro:</strong> Apache License 2.0</li>
+      <li><strong>Agentic Tuneup Pro:</strong> AGPL-3.0</li>
+      <li><strong>Net Watch Pro:</strong> AGPL-3.0</li>
+      <li><strong>Mothership Vibe:</strong> MIT License</li>
+      <li><strong>Your TV Friend:</strong> MIT License</li>
+      <li><strong>Mothership Code:</strong> MIT License (self-hosted on your own VPS; you operate and secure your instance)</li>
+      <li><strong>Climin AI Gateway:</strong> Upcoming commercial SaaS governed by separate subscription terms published before public launch</li>
+      <li><strong>hey-hi-hello:</strong> MIT License</li>
+      <li><strong>Capture Event Track (CET):</strong> Apache-2.0 (schemas &amp; tools) and CC BY 4.0 (specification prose)</li>
+    </ul>
+    <p>Full details live on the <a href="{{ '/licensing/' | relative_url }}">Licensing page</a>.</p>
+  </div>
+</div>
 
-      <div class="zv-feature-card" style="margin-bottom:24px;">
-        <h2 class="zv-feature-title">1. Website Content</h2>
-        <p class="zv-feature-desc">
-          Articles, guides, code examples, and editorial documentation published on <code>zvirox.in</code> 
-          are written by Prakashpuri Gauswami. You are free to cite, reference, and share these materials 
-          with proper attribution.
-        </p>
-      </div>
-
-      <div class="zv-feature-card" style="margin-bottom:24px;">
-        <h2 class="zv-feature-title">2. Software Usage & Licensing</h2>
-        <p class="zv-feature-desc">
-          All software repositories built under the Zvirox project are licensed individually:
-        </p>
-        <ul style="color:var(--zv-text-muted); font-size:14px; line-height:1.7; margin-top:12px; padding-left:20px;">
-          <li><strong>Easy Edits Pro:</strong> GNU Affero General Public License v3.0 (AGPL-3.0) or commercial license.</li>
-          <li><strong>Audio Labs Pro:</strong> Apache License 2.0.</li>
-          <li><strong>Screen Studio Pro:</strong> MIT License.</li>
-          <li><strong>Your TV Friend:</strong> MIT License.</li>
-        </ul>
-        <p class="zv-feature-desc" style="margin-top:12px;">
-          Detailed terms and commercial options are described on our <a href="{{ '/licensing/' | relative_url }}">Licensing page</a>.
-        </p>
-      </div>
-
-      <div class="zv-feature-card" style="margin-bottom:24px;">
-        <h2 class="zv-feature-title">3. Disclaimer of Warranties</h2>
-        <p class="zv-feature-desc">
-          The website, documentation, and open-source applications are provided "AS IS", without warranty of any kind, 
-          express or implied, including but not limited to the warranties of merchantability, fitness for a particular 
-          purpose, or non-infringement. In no event shall the authors or maintainers be liable for any claim, damages, 
-          or other liability arising from the use of the software.
-        </p>
-      </div>
-
-      <div class="zv-feature-card" style="margin-bottom:24px;">
-        <h2 class="zv-feature-title">4. Trademarks & Project Names</h2>
-        <p class="zv-feature-desc">
-          "Zvirox", "Easy Edits Pro", "Audio Labs Pro", "Screen Studio Pro", and "Your TV Friend" are project names 
-          and trademarks maintained by Prakashpuri Gauswami. You may use these names in descriptive text referencing 
-          the projects. You may not use them to brand unrelated forks or proprietary distributions in a way that suggests 
-          official endorsement. See <code>TRADEMARKS.md</code> in the respective repositories for complete guidance.
-        </p>
-      </div>
-
-      <div class="zv-feature-card">
-        <h2 class="zv-feature-title">5. Contact</h2>
-        <p class="zv-feature-desc">
-          For legal inquiries, trademark questions, or commercial licensing requests, please email 
-          <a href="mailto:info@zvirox.in">info@zvirox.in</a>.
-        </p>
-        <p style="font-size:12px; color:var(--zv-text-muted); margin-top:12px;">
-          Last updated: November 2026.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
+{% include v2/section-head.html id="trademarks" index="03" title="Warranties, Trademarks & Contact" tag="DECEMBER 2026" %}
+<div id="trademarks" class="bp-grid bp-cols-2">
+  <div class="bp-cell">
+    <h2 class="zv-card-title" style="margin:0 0 0.5rem;">Disclaimer of Warranties</h2>
+    <p class="zv-card-desc">The website, documentation, specs, and open-source software are provided "AS IS", without warranty of any kind, express or implied. Maintainers are not liable for any claim, data loss, or damages arising from use of the software.</p>
+  </div>
+  <div class="bp-cell">
+    <h2 class="zv-card-title" style="margin:0 0 0.5rem;">Project Names &amp; Trademarks</h2>
+    <p class="zv-card-desc">Zvirox, Starship Control, Screen Studio Pro, Easy Edits Pro, Audio Labs Pro, Agentic Tuneup Pro, Net Watch Pro, Your TV Friend, Capture Event Track, hey-hi-hello, Climin AI, Mothership Code, and Mothership Vibe are names maintained by Prakashpuri Gauswami. Descriptive reference is fine; branding forks as official releases is not.</p>
+  </div>
+</div>
+<div class="bp-cell bp-cell-raised" style="border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+  <span class="hud-label text-faint">Last updated: December 2026</span>
+  <a class="hud-label text-accent" href="mailto:info@zvirox.in">Legal inquiries: info@zvirox.in →</a>
 </div>

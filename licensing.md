@@ -1,229 +1,159 @@
 ---
 layout: default
 title: Licensing
-description: Per-project open-source licenses and commercial licensing options for Zvirox software applications.
+description: Complete per-project open-source licenses, open spec terms, and commercial options across all 12 Zvirox and Climin AI products.
 permalink: /licensing/
+rail:
+  - { id: "top", label: "Top" }
+  - { id: "matrix", label: "01 Matrix" }
+  - { id: "dual", label: "02 Dual" }
+  - { id: "faq", label: "03 FAQ" }
 ---
 
-<div class="zv-container">
+<section id="top" class="page-hero">
+  <span class="hud-label eyebrow-accent">Legal &amp; Governance</span>
+  <h1 class="font-display page-title">Software <span class="font-serif-em">licensing.</span></h1>
+  <p class="page-lead">
+    Every Zvirox and Climin AI repository carries its own explicit license file matching its architecture and distribution model.
+  </p>
+</section>
 
-  <!-- HERO SECTION -->
-  <section class="zv-about-hero">
-    <div class="zv-about-hero-content">
-      <div class="zv-card-category">
-        LEGAL & GOVERNANCE
-      </div>
-      <h1 class="zv-about-hero-title">
-        Software Licensing.
-        <span>Transparent & Verified.</span>
-      </h1>
-      <p class="zv-about-hero-lead">
-        Zvirox releases software under per-project, OSI-approved open-source licenses. 
-        Each repository maintains its own explicit license file reflecting its codebase architecture.
-      </p>
-    </div>
-  </section>
+{% include v2/section-head.html id="matrix" index="01" title="All 12 Products" tag="PER-PROJECT BREAKDOWN" %}
+<div id="matrix" class="bp-table-wrap">
+  <table class="bp-table">
+    <thead>
+      <tr>
+        <th>Project</th>
+        <th>Platform / Kind</th>
+        <th>License</th>
+        <th>Commercial Option</th>
+        <th>Repository</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><a href="{{ '/projects/sc/' | relative_url }}" class="text-accent">Starship Control</a></strong></td>
+        <td>Linux Desktop</td>
+        <td><span class="pill">Apache-2.0</span></td>
+        <td>Permissive Apache-2.0 terms</td>
+        <td><a href="https://github.com/zvirox/starship-control" target="_blank" rel="noopener noreferrer">zvirox/starship-control ↗</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/projects/ssp/' | relative_url }}" class="text-accent">Screen Studio Pro</a></strong></td>
+        <td>Linux Desktop</td>
+        <td><span class="pill">MIT</span></td>
+        <td>Permissive MIT terms</td>
+        <td><a href="https://github.com/zvirox/screen-studio-pro" target="_blank" rel="noopener noreferrer">zvirox/screen-studio-pro ↗</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/projects/eep/' | relative_url }}" class="text-accent">Easy Edits Pro</a></strong></td>
+        <td>Linux Desktop</td>
+        <td><span class="pill pill-accent-2">AGPL-3.0</span></td>
+        <td>Dual-license available on request</td>
+        <td><a href="https://github.com/zvirox/easy-edits-pro" target="_blank" rel="noopener noreferrer">zvirox/easy-edits-pro ↗</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/projects/alp/' | relative_url }}" class="text-accent">Audio Labs Pro</a></strong></td>
+        <td>Linux Desktop</td>
+        <td><span class="pill">Apache-2.0</span></td>
+        <td>Permissive Apache-2.0 terms</td>
+        <td><a href="https://github.com/zvirox/audio-labs-pro" target="_blank" rel="noopener noreferrer">zvirox/audio-labs-pro ↗</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/projects/atp/' | relative_url }}" class="text-accent">Agentic Tuneup Pro</a></strong></td>
+        <td>Linux Desktop</td>
+        <td><span class="pill pill-accent-2">AGPL-3.0</span></td>
+        <td>Contact for commercial terms</td>
+        <td><a href="https://github.com/zvirox/agentic-tuneup-pro" target="_blank" rel="noopener noreferrer">zvirox/agentic-tuneup-pro ↗</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/projects/nwp/' | relative_url }}" class="text-accent">Net Watch Pro</a></strong></td>
+        <td>Linux Desktop</td>
+        <td><span class="pill pill-accent-2">AGPL-3.0</span></td>
+        <td>Contact for commercial terms</td>
+        <td><a href="https://github.com/zvirox/net-watch-pro" target="_blank" rel="noopener noreferrer">zvirox/net-watch-pro ↗</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/climin-ai/mothership-vibe/' | relative_url }}" class="text-accent">Mothership Vibe</a></strong></td>
+        <td>Linux Desktop</td>
+        <td><span class="pill">MIT</span></td>
+        <td>Permissive MIT terms</td>
+        <td><a href="https://github.com/climin-ai/mothership-vibe" target="_blank" rel="noopener noreferrer">climin-ai/mothership-vibe ↗</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/projects/ytf/' | relative_url }}" class="text-accent">Your TV Friend</a></strong></td>
+        <td>Android TV</td>
+        <td><span class="pill">MIT</span></td>
+        <td>Permissive MIT terms</td>
+        <td><a href="https://github.com/zvirox/your-tv-friend" target="_blank" rel="noopener noreferrer">zvirox/your-tv-friend ↗</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/climin-ai/mothership-code/' | relative_url }}" class="text-accent">Mothership Code</a></strong></td>
+        <td>Self-Hosted Web App</td>
+        <td><span class="pill">MIT</span></td>
+        <td>Permissive MIT terms</td>
+        <td><a href="https://github.com/climin-ai/mother-ship-code" target="_blank" rel="noopener noreferrer">climin-ai/mother-ship-code ↗</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/climin-ai/gateway/' | relative_url }}" class="text-accent">Climin AI Gateway</a></strong></td>
+        <td>Commercial SaaS</td>
+        <td><span class="pill pill-accent-2">Proprietary</span></td>
+        <td>Paid subscription (Coming Soon)</td>
+        <td>Closed pre-launch</td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/skills/hey-hi-hello/' | relative_url }}" class="text-accent">hey-hi-hello</a></strong></td>
+        <td>Agent Skill CLI</td>
+        <td><span class="pill">MIT</span></td>
+        <td>Permissive MIT terms</td>
+        <td><a href="https://github.com/zvirox/hey-hi-hello" target="_blank" rel="noopener noreferrer">zvirox/hey-hi-hello ↗</a></td>
+      </tr>
+      <tr>
+        <td><strong><a href="{{ '/projects/cet/' | relative_url }}" class="text-accent">Capture Event Track</a></strong></td>
+        <td>Open Spec</td>
+        <td><span class="pill">Apache-2.0 / CC BY 4.0</span></td>
+        <td>Open schema &amp; spec</td>
+        <td><a href="https://github.com/zvirox/capture-event-track" target="_blank" rel="noopener noreferrer">zvirox/capture-event-track ↗</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-  <!-- LICENSING OVERVIEW TABLE -->
-  <section class="zv-section">
-    <div class="zv-section-header">
-      <div>
-        <div class="zv-card-category">
-          PER-PROJECT OVERVIEW
-        </div>
-        <h2 class="zv-section-title">
-          Project License Breakdown
-        </h2>
-      </div>
-    </div>
+{% include v2/section-head.html id="dual" index="02" title="AGPL-3.0 & Commercial Use" tag="DUAL LICENSING" %}
+<div id="dual" class="bp-grid bp-cols-3">
+  <div class="bp-cell">
+    <span class="hud-label text-accent">01</span>
+    <h2 class="zv-card-title" style="margin:0.65rem 0 0.45rem;">AGPL-3.0 Apps</h2>
+    <p class="zv-card-desc">Easy Edits Pro, Agentic Tuneup Pro, and Net Watch Pro use AGPL-3.0. You can run, study, modify, and share them freely. Modified network or distributed builds stay under AGPL-3.0.</p>
+  </div>
+  <div class="bp-cell">
+    <span class="hud-label text-accent">02</span>
+    <h2 class="zv-card-title" style="margin:0.65rem 0 0.45rem;">Commercial License</h2>
+    <p class="zv-card-desc">If a company wants to embed Easy Edits Pro (or another AGPL-3.0 app) inside closed-source software without copyleft obligations, a commercial license is available on request.</p>
+  </div>
+  <div class="bp-cell">
+    <span class="hud-label text-accent">03</span>
+    <h2 class="zv-card-title" style="margin:0.65rem 0 0.45rem;">Content You Create</h2>
+    <p class="zv-card-desc">Videos, audio stems, recordings, transcripts, and sidecar files made with Zvirox apps belong entirely to you. Sell or publish them with zero royalties.</p>
+  </div>
+</div>
 
-    <div class="zv-table-wrap">
-      <table class="zv-table">
-        <thead>
-          <tr>
-            <th>Project</th>
-            <th>Platform</th>
-            <th>Open-Source License</th>
-            <th>Commercial Option</th>
-            <th>Repository</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <strong>Easy Edits Pro</strong><br>
-              <span style="font-size:12px; color:var(--zv-text-muted);">Desktop Video Editor</span>
-            </td>
-            <td>Linux</td>
-            <td>
-              <span class="zv-tag" style="font-size:11px;">AGPL-3.0</span>
-            </td>
-            <td>
-              Available on request<br>
-              <span style="font-size:11px; color:var(--zv-text-muted);">(Proprietary / closed-source use)</span>
-            </td>
-            <td>
-              <a href="https://github.com/zvirox/easy-edits-pro" target="_blank" rel="noopener noreferrer">
-                github.com/zvirox/easy-edits-pro ↗
-              </a>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <strong>Audio Labs Pro</strong><br>
-              <span style="font-size:12px; color:var(--zv-text-muted);">Audio Workstation</span>
-            </td>
-            <td>Linux</td>
-            <td>
-              <span class="zv-tag" style="font-size:11px;">Apache-2.0</span>
-            </td>
-            <td>
-              Permissive Apache-2.0 terms
-            </td>
-            <td>
-              <a href="https://github.com/zvirox/audio-labs-pro" target="_blank" rel="noopener noreferrer">
-                github.com/zvirox/audio-labs-pro ↗
-              </a>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <strong>Screen Studio Pro</strong><br>
-              <span style="font-size:12px; color:var(--zv-text-muted);">Wayland Screen Recorder</span>
-            </td>
-            <td>Linux</td>
-            <td>
-              <span class="zv-tag" style="font-size:11px;">MIT</span>
-            </td>
-            <td>
-              Permissive MIT terms
-            </td>
-            <td>
-              <a href="https://github.com/zvirox/screen-studio-pro" target="_blank" rel="noopener noreferrer">
-                github.com/zvirox/screen-studio-pro ↗
-              </a>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <strong>Your TV Friend</strong><br>
-              <span style="font-size:12px; color:var(--zv-text-muted);">Android TV Launcher (Your UI)</span>
-            </td>
-            <td>Android TV</td>
-            <td>
-              <span class="zv-tag" style="font-size:11px;">MIT</span>
-            </td>
-            <td>
-              Permissive MIT terms
-            </td>
-            <td>
-              <a href="https://github.com/zvirox/your-tv-friend" target="_blank" rel="noopener noreferrer">
-                github.com/zvirox/your-tv-friend ↗
-              </a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- DUAL LICENSING FOR EASY EDITS PRO -->
-  <section class="zv-section">
-    <div class="zv-section-header">
-      <div>
-        <div class="zv-card-category">
-          DUAL-LICENSING MODEL
-        </div>
-        <h2 class="zv-section-title">
-          Easy Edits Pro: Community & Commercial Licensing
-        </h2>
-      </div>
-    </div>
-
-    <div class="zv-features-grid">
-      <div class="zv-feature-card">
-        <h3 class="zv-feature-title">Community Edition (AGPL-3.0)</h3>
-        <p class="zv-feature-desc">
-          Easy Edits Pro is published under the GNU Affero General Public License v3.0 (AGPL-3.0). 
-          You can inspect, compile, run, modify, and distribute the software freely. 
-          If you modify or integrate the codebase into a network service or software package, 
-          the modified source code must remain available under AGPL-3.0 terms.
-        </p>
-      </div>
-
-      <div class="zv-feature-card">
-        <h3 class="zv-feature-title">Commercial License</h3>
-        <p class="zv-feature-desc">
-          For companies or teams requiring integration into closed-source commercial workflows 
-          without the copyleft obligations of AGPL-3.0, a commercial license is available on request. 
-          See <code>LICENSING.md</code> and <code>LICENSE-COMMERCIAL.md</code> in the repository.
-        </p>
-      </div>
-
-      <div class="zv-feature-card">
-        <h3 class="zv-feature-title">Content You Create</h3>
-        <p class="zv-feature-desc">
-          Your media is yours. Videos, audio recordings, project files, and exports generated with 
-          Easy Edits Pro and Audio Labs Pro belong entirely to you. You are free to monetize, sell, 
-          or distribute your creative work with zero licensing fees or royalties.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FREQUENTLY ASKED QUESTIONS -->
-  <section class="zv-section">
-    <div class="zv-section-header">
-      <div>
-        <div class="zv-card-category">
-          QUESTIONS & ANSWERS
-        </div>
-        <h2 class="zv-section-title">
-          Licensing FAQ
-        </h2>
-      </div>
-    </div>
-
-    <div class="zv-faq-list">
-      <div class="zv-faq-item">
-        <button class="zv-faq-question" type="button">
-          <span>Can I use Easy Edits Pro and Audio Labs Pro for commercial content production?</span>
-          <span class="zv-faq-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="zv-faq-answer">
-          <p>
-            Yes. Open-source licenses govern the application code itself, not the media files you create with it. 
-            Any video or audio rendered with Zvirox software is 100% your intellectual property.
-          </p>
-        </div>
-      </div>
-
-      <div class="zv-faq-item">
-        <button class="zv-faq-question" type="button">
-          <span>When do I need a commercial license for Easy Edits Pro?</span>
-          <span class="zv-faq-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="zv-faq-answer">
-          <p>
-            A commercial license is only required if you wish to bundle or embed Easy Edits Pro source code 
-            within a closed-source proprietary product without making your downstream code available under AGPL-3.0.
-          </p>
-        </div>
-      </div>
-
-      <div class="zv-faq-item">
-        <button class="zv-faq-question" type="button">
-          <span>How do I request a commercial license?</span>
-          <span class="zv-faq-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="zv-faq-answer">
-          <p>
-            Contact Prakashpuri Gauswami directly at <a href="mailto:info@zvirox.in">info@zvirox.in</a> detailing 
-            your organization and intended deployment.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+{% include v2/section-head.html id="faq" index="03" title="Licensing FAQ" tag="COMMON QUESTIONS" %}
+<div id="faq">
+  <details class="faq-item" open>
+    <summary>Can I use Zvirox apps for paid client or YouTube work?</summary>
+    <div class="faq-body">Yes. Open-source licenses cover application source code, not the videos, audio, recordings, or screenshots you produce.</div>
+  </details>
+  <details class="faq-item">
+    <summary>When do I need a commercial license for an AGPL-3.0 project?</summary>
+    <div class="faq-body">Only when embedding or modifying AGPL-3.0 code inside a closed-source product or hosted service without sharing your modified source under AGPL-3.0.</div>
+  </details>
+  <details class="faq-item">
+    <summary>How is Capture Event Track (CET) licensed?</summary>
+    <div class="faq-body">Schemas, test vectors, and tools are licensed under <strong>Apache-2.0</strong>. Specification prose is licensed under <strong>CC BY 4.0</strong>.</div>
+  </details>
+  <details class="faq-item">
+    <summary>How do I request commercial licensing?</summary>
+    <div class="faq-body">Email Prakashpuri Gauswami at <a class="text-accent" href="mailto:info@zvirox.in">info@zvirox.in</a> with your organization and deployment details.</div>
+  </details>
 </div>

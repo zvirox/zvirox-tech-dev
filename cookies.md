@@ -1,83 +1,60 @@
 ---
 layout: default
 title: Cookie Policy
-description: Zvirox cookie policy. We set zero tracking cookies and use browser localStorage strictly for your theme preference.
+description: Cookie and local storage policy for zvirox.in and all Zvirox / Climin AI products. Zero tracking cookies.
 permalink: /cookies/
 ---
 
-<div class="zv-container">
+<section class="page-hero">
+  <span class="hud-label eyebrow-accent">Storage &amp; Preferences</span>
+  <h1 class="font-display page-title">Cookie <span class="font-serif-em">policy.</span></h1>
+  <p class="page-lead">
+    <code>zvirox.in</code> sets zero advertising, tracking, or analytics cookies on your device.
+  </p>
+</section>
 
-  <!-- HERO SECTION -->
-  <section class="zv-about-hero">
-    <div class="zv-about-hero-content">
-      <div class="zv-card-category">
-        STORAGE & PREFERENCES
-      </div>
-      <h1 class="zv-about-hero-title">
-        Cookie Policy.
-        <span>No tracking. Ever.</span>
-      </h1>
-      <p class="zv-about-hero-lead">
-        The Zvirox website does not set any advertising, tracking, or analytics cookies on your device.
-      </p>
-    </div>
-  </section>
+{% include v2/section-head.html index="01" title="Website Local Storage (zvirox.in)" tag="ONE KEY ONLY" %}
+<div class="bp-table-wrap">
+  <table class="bp-table">
+    <thead>
+      <tr>
+        <th>Key</th>
+        <th>Allowed Values</th>
+        <th>Purpose</th>
+        <th>Sent to Server?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>zvirox-theme</code></td>
+        <td><code>"light"</code> or <code>"dark"</code></td>
+        <td>Saves your manual theme override over OS <code>prefers-color-scheme</code></td>
+        <td>No (browser only)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-  <!-- CONTENT -->
-  <section class="zv-section">
-    <div class="zv-content" style="max-width:800px; margin:0 auto;">
+{% include v2/section-head.html index="02" title="Software & Companion Products" tag="ACROSS ALL 12 PROJECTS" %}
+<div class="bp-grid bp-cols-3">
+  <div class="bp-cell">
+    <span class="hud-label text-accent">Apps, TV, CLI &amp; Spec</span>
+    <h2 class="zv-card-title" style="margin:0.55rem 0 0.45rem;">Zero Cookies</h2>
+    <p class="zv-card-desc">All 7 Linux desktop apps (including Mothership Vibe), Your TV Friend, hey-hi-hello, and Capture Event Track use no browser tracking cookies.</p>
+  </div>
+  <div class="bp-cell">
+    <span class="hud-label text-accent">Mothership Code</span>
+    <h2 class="zv-card-title" style="margin:0.55rem 0 0.45rem;">Session Cookie on Your VPS</h2>
+    <p class="zv-card-desc">When you self-host Mothership Code on your own VPS, it sets one essential single-admin login cookie (<code>HttpOnly; Secure; SameSite=Strict</code>) on your own domain only.</p>
+  </div>
+  <div class="bp-cell">
+    <span class="hud-label text-accent">Climin AI Gateway</span>
+    <h2 class="zv-card-title" style="margin:0.55rem 0 0.45rem;">Coming Soon</h2>
+    <p class="zv-card-desc">The future web dashboard will publish its exact authentication cookie notice before public launch.</p>
+  </div>
+</div>
 
-      <div class="zv-feature-card" style="margin-bottom:24px;">
-        <h2 class="zv-feature-title">1. No Tracking or Marketing Cookies</h2>
-        <p class="zv-feature-desc">
-          We do not use tracking cookies, analytics identifiers, advertising tags, or third-party session beacons. 
-          When you browse <code>zvirox.in</code>, your behavior is not tracked or monetized.
-        </p>
-      </div>
-
-      <div class="zv-feature-card" style="margin-bottom:24px;">
-        <h2 class="zv-feature-title">2. Browser Local Storage (Theme Preference)</h2>
-        <p class="zv-feature-desc">
-          To remember whether you prefer Dark Mode or Light Mode across page visits, our site stores a single value 
-          in your browser's <code>localStorage</code>:
-        </p>
-        <div class="zv-table-wrap" style="margin-top:16px;">
-          <table class="zv-table">
-            <thead>
-              <tr>
-                <th>Key</th>
-                <th>Possible Values</th>
-                <th>Purpose</th>
-                <th>Storage Location</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>zvirox-theme</code></td>
-                <td><code>"dark"</code> or <code>"light"</code></td>
-                <td>Remembers your chosen interface color theme</td>
-                <td>Local to your browser</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="zv-feature-desc" style="margin-top:12px;">
-          This key contains no personal information and is never transmitted to our servers. 
-          You can clear it at any time by resetting your browser storage.
-        </p>
-      </div>
-
-      <div class="zv-feature-card" style="margin-bottom:24px;">
-        <h2 class="zv-feature-title">3. Contact</h2>
-        <p class="zv-feature-desc">
-          If you have questions regarding this policy, contact <a href="mailto:info@zvirox.in">info@zvirox.in</a>.
-        </p>
-        <p style="font-size:12px; color:var(--zv-text-muted); margin-top:12px;">
-          Last updated: November 2026.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
+<div class="bp-cell bp-cell-raised" style="border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+  <span class="hud-label text-faint">Last updated: December 2026</span>
+  <a class="hud-label text-accent" href="mailto:info@zvirox.in">Questions: info@zvirox.in →</a>
 </div>
