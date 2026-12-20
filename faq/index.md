@@ -1,48 +1,251 @@
 ---
 layout: default
-title: "FAQ — Zvirox Apps Suite, Your TV Friend, Skills & Climin AI"
-description: "Straight answers about Zvirox local-first desktop apps, Your TV Friend launcher, hey-hi-hello CLI, and Climin AI."
+title: "FAQ — Common & Per-Project Questions Across All 12 Projects"
+description: "Frequently asked questions covering privacy, licensing, downloads, and every project in the Zvirox Apps Suite, Climin AI stack, and hey-hi-hello CLI."
 permalink: /faq/
+rail:
+  - { id: "top", label: "Top" }
+  - { id: "common", label: "01 Common" }
+  - { id: "suite", label: "02 Suite" }
+  - { id: "climin", label: "03 Climin" }
+  - { id: "skills", label: "04 Skills" }
 ---
 
-<section class="page-hero">
-  <span class="hud-label eyebrow-accent">Frequently Asked Questions</span>
-  <h1 class="font-display page-title">Straight <span class="font-serif-em">answers.</span></h1>
-  <p class="page-lead">Direct answers covering local-first privacy, packaging, Android TV launcher scope, agent skill vaulting, and Climin AI's pre-launch status.</p>
+{% assign msv = site.data.climin_ai.products | where: "id", "mothership-vibe" | first %}
+{% assign msc = site.data.climin_ai.products | where: "id", "mothership-code" | first %}
+{% assign cag = site.data.climin_ai.products | where: "id", "gateway" | first %}
+{% assign hhh = site.data.skills | first %}
+{% assign cet = site.data.specs | first %}
+
+<section id="top" class="page-hero">
+  <span class="hud-label eyebrow-accent">Help &amp; Reference</span>
+  <h1 class="font-display page-title">Frequently asked <span class="font-serif-em">questions.</span></h1>
+  <p class="page-lead">Direct answers for common questions plus dedicated FAQs for every single project across Zvirox Apps Suite, Climin AI, and Agent Skills.</p>
+  <div class="pill-row">
+    <a class="pill" href="#common">Common</a>
+    <a class="pill" href="#suite">Apps Suite (8)</a>
+    <a class="pill" href="#climin">Climin AI (3)</a>
+    <a class="pill" href="#skills">Skills (1)</a>
+  </div>
 </section>
 
-{% include v2/section-head.html index="01" title="Apps Suite & Privacy" tag="LOCAL-FIRST" %}
-<div>
-  <details class="faq-item" open>
-    <summary>Do Zvirox desktop apps require an account or send telemetry?</summary>
-    <div class="faq-body">No. All six Linux desktop apps and Your TV Friend work offline with zero accounts, zero analytics beacons, and zero background cloud sync.</div>
-  </details>
-  <details class="faq-item">
-    <summary>Does Your TV Friend include a debloater?</summary>
-    <div class="faq-body">No. Your TV Friend (<code>Your UI</code>) is a focused, plain-Java <strong>launcher-only</strong> project for Android TV and Google TV 8.0–14 with five selectable looks, 26 languages, weather, photo screensaver, and crash-watchdog rollback. Debloating tools were removed to keep the project focused and safe.</div>
-  </details>
+<!-- 01 / COMMON & SITE-WIDE -->
+<section id="common" data-rail>
+  {% include v2/section-head.html index="01" title="Common Questions" tag="ALL PROJECTS" %}
+  <div>
+    <details class="faq-item" open>
+      <summary>Do Zvirox apps require accounts or send telemetry?</summary>
+      <div class="faq-body">No. All 7 Linux desktop apps, Your TV Friend, hey-hi-hello, and Capture Event Track run locally with zero accounts, zero analytics beacons, and zero background cloud sync.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Can I use Zvirox software for commercial client or YouTube work?</summary>
+      <div class="faq-body">Yes. Open-source licenses govern source code, not the videos, audio, recordings, or exports you create. You own everything you make. See <a class="text-accent" href="{{ '/licensing/' | relative_url }}">Licensing</a> for AGPL-3.0 commercial dual-license terms.</div>
+    </details>
+    <details class="faq-item">
+      <summary>How do I verify downloaded installers before running them?</summary>
+      <div class="faq-body">Every release card in the <a class="text-accent" href="{{ '/downloads/' | relative_url }}">Download Portal</a> displays a copyable SHA-256 hash. Compare it locally using <code>sha256sum &lt;file&gt;</code> or <code>sha256sum -c SHA256SUMS --ignore-missing</code>. Steps are listed on the <a class="text-accent" href="{{ '/linux/' | relative_url }}">Linux Setup Guide</a>.</div>
+    </details>
+    <details class="faq-item">
+      <summary>How often are download links updated?</summary>
+      <div class="faq-body">A daily GitHub Actions job scans tagged public releases every morning at 06:00 AM IST and updates the site manifest automatically.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Where should I report bugs or security issues?</summary>
+      <div class="faq-body">Open an issue in the matching repository listed on <a class="text-accent" href="{{ '/contact/' | relative_url }}">Contact</a>. For sensitive security reports, email <a class="text-accent" href="mailto:zvirox@proton.me">zvirox@proton.me</a>.</div>
+    </details>
+  </div>
+</section>
+
+<!-- 02 / ZVIROX APPS SUITE (8 PROJECT-WISE BLOCKS) -->
+<section id="suite" data-rail>
+  {% include v2/section-head.html index="02" title="Zvirox Apps Suite" tag="PROJECT-WISE FAQ (8)" %}
+
+  <!-- Starship Control -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ '/assets/images/logos/starship-control.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ '/projects/sc/' | relative_url }}">Starship Control (SC) →</a>
+  </div>
   <details class="faq-item">
     <summary>Do I have to install Starship Control to use the other Linux apps?</summary>
-    <div class="faq-body">No. Every app works completely standalone. Starship Control simply connects to them over local kernel-checked Unix sockets (<code>SO_PEERCRED</code>) when you want multi-app orchestration.</div>
+    <div class="faq-body">No. Every desktop app runs completely standalone. Starship Control connects to them over local Unix sockets (<code>SO_PEERCRED</code>) only when you want cross-app automation.</div>
   </details>
   <details class="faq-item">
-    <summary>Why are some Linux apps tagged Beta?</summary>
-    <div class="faq-body">We label releases honestly based on real testing status. Every beta release ships working <code>.deb</code>, <code>.rpm</code>, and <code>.pkg.tar.zst</code> packages with SHA-256 checksums, updated daily at 06:00 AM IST in the <a href="{{ '/downloads/' | relative_url }}" class="text-accent">Download Portal</a>.</div>
+    <summary>Does Starship Control work offline without paid API keys?</summary>
+    <div class="faq-body">Yes. You can run local GGUF models via its managed <code>llama-server</code> sidecar (Vulkan/ROCm optional) or plug in optional cloud keys when you want.</div>
   </details>
-</div>
+  <details class="faq-item">
+    <summary>Can Starship Control modify files or kill processes automatically?</summary>
+    <div class="faq-body">Read-only inspection runs freely. Mutating or destructive actions pause for explicit human confirmation before executing.</div>
+  </details>
 
-{% include v2/section-head.html index="02" title="Skills & Climin AI" tag="AI CODING STACK" %}
-<div>
+  <!-- Screen Studio Pro -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ '/assets/images/logos/screen-studio-pro.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ '/projects/ssp/' | relative_url }}">Screen Studio Pro (SSP) →</a>
+  </div>
+  <details class="faq-item">
+    <summary>Does Screen Studio Pro work on Wayland as well as X11?</summary>
+    <div class="faq-body">Yes. It captures monitors, windows, and regions through PipeWire and <code>xdg-desktop-portal</code> with native Wayland and X11 support.</div>
+  </details>
+  <details class="faq-item">
+    <summary>What recording features are included?</summary>
+    <div class="faq-body">Dual-channel microphone and desktop audio meters, webcam overlay, hardware encoding (VAAPI/NVENC/x264), crash-resilient muxing, and optional <code>.cet.jsonl</code> sidecar telemetry.</div>
+  </details>
+
+  <!-- Easy Edits Pro -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ '/assets/images/logos/easy-edits-pro.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ '/projects/eep/' | relative_url }}">Easy Edits Pro (EEP) →</a>
+  </div>
+  <details class="faq-item">
+    <summary>Does Easy Edits Pro destroy or overwrite my source video clips?</summary>
+    <div class="faq-body">No. Edits are non-destructive and stored in a Rust-owned transactional project core powered by GStreamer pipelines.</div>
+  </details>
+  <details class="faq-item">
+    <summary>When do I need a commercial license for Easy Edits Pro?</summary>
+    <div class="faq-body">Only if you embed or redistribute modified Easy Edits Pro source code inside a closed-source product without complying with AGPL-3.0. Creating and selling videos is always free.</div>
+  </details>
+
+  <!-- Audio Labs Pro -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ '/assets/images/logos/audio-labs-pro.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ '/projects/alp/' | relative_url }}">Audio Labs Pro (ALP) →</a>
+  </div>
+  <details class="faq-item">
+    <summary>Do Audio Labs Pro voice models run offline?</summary>
+    <div class="faq-body">Yes. Synthesis, transcription, and noise cleanup run locally in an isolated ONNX/GGUF process. The app contacts the network only when you choose to download optional model weights.</div>
+  </details>
+  <details class="faq-item">
+    <summary>Which audio plugin formats are supported?</summary>
+    <div class="faq-body">Supports CLAP and LV2 plugins alongside PipeWire, ALSA, and PulseAudio backends.</div>
+  </details>
+
+  <!-- Agentic Tuneup Pro -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ '/assets/images/logos/agentic-tuneup-pro.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ '/projects/atp/' | relative_url }}">Agentic Tuneup Pro (ATP) →</a>
+  </div>
+  <details class="faq-item">
+    <summary>Does Agentic Tuneup Pro permanently delete files on cleanup?</summary>
+    <div class="faq-body">No. Cleaned caches and stale build folders move into a reversible SHA-256 quarantine vault so you can undo mistakes instead of losing data instantly.</div>
+  </details>
+  <details class="faq-item">
+    <summary>Which Linux package managers does it track?</summary>
+    <div class="faq-body">It inspects <code>apt</code>, <code>dnf</code>, <code>pacman</code>, and Flatpak inventories in one interface alongside systemd and process health views.</div>
+  </details>
+
+  <!-- Net Watch Pro -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ '/assets/images/logos/net-watch-pro.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ '/projects/nwp/' | relative_url }}">Net Watch Pro (NWP) →</a>
+  </div>
+  <details class="faq-item">
+    <summary>What kernel version does Net Watch Pro need?</summary>
+    <div class="faq-body">Linux kernel 5.8+ is required for Aya eBPF per-app socket attribution. Older kernels gracefully fall back to interface-level bandwidth totals.</div>
+  </details>
+  <details class="faq-item">
+    <summary>Does Net Watch Pro upload traffic history or DNS records?</summary>
+    <div class="faq-body">No. It stores 90 days of hourly and daily byte rollups inside local SQLite strictly on your own disk.</div>
+  </details>
+
+  <!-- Your TV Friend -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ '/assets/images/logos/your-tv-friend.png' | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ '/projects/ytf/' | relative_url }}">Your TV Friend (YTF) →</a>
+  </div>
+  <details class="faq-item">
+    <summary>Does Your TV Friend include a debloater?</summary>
+    <div class="faq-body">No. Your TV Friend (<code>Your UI</code>) is a <strong>launcher-only</strong> project written in plain Java for Android TV and Google TV 8.0–14. Debloating tools were removed to keep it safe and focused.</div>
+  </details>
+  <details class="faq-item">
+    <summary>What happens if a launcher update crashes on my TV?</summary>
+    <div class="faq-body">A built-in crash watchdog rolls back Home handover safely so your television stays usable. It also ships 5 switchable looks, 26 languages, real TV inputs, weather, and a photo screensaver.</div>
+  </details>
+
+  <!-- Capture Event Track -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ cet.logo | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ cet.url | relative_url }}">Capture Event Track (CET) →</a>
+  </div>
+  <details class="faq-item">
+    <summary>Is Capture Event Track an app you download and install?</summary>
+    <div class="faq-body">No. CET is an open JSON Lines sidecar specification (<code>.cet.jsonl</code>) written by Screen Studio Pro and consumed by Easy Edits Pro and Starship Control. That is why it lives under Specs rather than the Download Portal.</div>
+  </details>
+  <details class="faq-item">
+    <summary>Does a CET file record passwords or typed text?</summary>
+    <div class="faq-body">No. Typed text is off by default, password fields are strictly never recorded, and key events capture generic classes only unless you explicitly opt into named shortcuts.</div>
+  </details>
+</section>
+
+<!-- 03 / CLIMIN AI STACK (3 PROJECT-WISE BLOCKS) -->
+<section id="climin" data-rail>
+  {% include v2/section-head.html index="03" title="Climin AI Stack" tag="PROJECT-WISE FAQ (3)" %}
+
+  <!-- Climin AI Gateway -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ cag.logo | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ cag.url | relative_url }}">Climin AI Gateway (CAG) →</a>
+  </div>
+  <details class="faq-item">
+    <summary>When will Climin AI Gateway launch and why is it not in Downloads?</summary>
+    <div class="faq-body">Climin AI Gateway is an upcoming commercial SaaS cloud API, not a downloadable binary. Its <a class="text-accent" href="{{ cag.url | relative_url }}">product page</a> previews the three curated coding profiles and planned monthly tiers ($12 Lite / $29 Dev / $59 Pro / $99 Max).</div>
+  </details>
+  <details class="faq-item">
+    <summary>Will Climin AI Gateway store my prompts or source code?</summary>
+    <div class="faq-body">No. New accounts default to zero-data-retention (ZDR) commercial upstream endpoints, and the gateway stores metadata-only usage ledgers instead of prompt or completion bodies.</div>
+  </details>
+
+  <!-- Mothership Code -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ msc.logo | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ msc.url | relative_url }}">Mothership Code (MSC) →</a>
+  </div>
+  <details class="faq-item">
+    <summary>Why is Mothership Code not listed on the Download Portal?</summary>
+    <div class="faq-body">Mothership Code is a self-hosted web app deployed directly onto your own Linux VPS with Docker Compose and Caddy HTTPS. Full setup and health-check steps live on its <a class="text-accent" href="{{ msc.url | relative_url }}">VPS Guide</a>.</div>
+  </details>
+  <details class="faq-item">
+    <summary>Does it require a separate database or multi-tenant signup?</summary>
+    <div class="faq-body">No. It runs as a single-admin appliance behind one HTTPS ingress with AES-256-GCM encrypted keys and an isolated command-runner sidecar.</div>
+  </details>
+
+  <!-- Mothership Vibe -->
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ msv.logo | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ msv.url | relative_url }}">Mothership Vibe (MSV) →</a>
+  </div>
+  <details class="faq-item">
+    <summary>How is Mothership Vibe different from Mothership Code?</summary>
+    <div class="faq-body">Mothership Code runs in a browser on your VPS. Mothership Vibe is its native Linux desktop sibling (Tauri 2 + Go + Python + React 19) that opens local folders and coordinates a parallel multi-agent Force across isolated git worktrees.</div>
+  </details>
+  <details class="faq-item">
+    <summary>When will packaged installers for Mothership Vibe be ready?</summary>
+    <div class="faq-body">M0 and M1 foundations are complete and source builds work today on Linux. Native <code>.deb</code>, <code>.rpm</code>, AppImage, and PKGBUILD packages are planned after M1.</div>
+  </details>
+</section>
+
+<!-- 04 / AGENT SKILLS -->
+<section id="skills" data-rail>
+  {% include v2/section-head.html index="04" title="Agent Skills" tag="HEY-HI-HELLO (V1.2.0)" %}
+  <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
+    <img src="{{ hhh.logo | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
+    <a class="hud-label text-strong" href="{{ hhh.url | relative_url }}">hey-hi-hello →</a>
+  </div>
   <details class="faq-item">
     <summary>Will hey-hi-hello delete my installed skills?</summary>
-    <div class="faq-body">No. Vaulting is dry-run by default and never deletes files. Skills move into <code>~/.hey-hi-hello/vault</code> with a manifest, and <code>hey-hi-hello vault restore --all --yes</code> restores every entry with hash verification.</div>
+    <div class="faq-body">No. Vault moves are dry-run by default and never delete files. Everything moves into <code>~/.hey-hi-hello/vault</code> with a manifest, and <code>hey-hi-hello vault restore --all --yes</code> restores every skill with hash verification.</div>
   </details>
   <details class="faq-item">
-    <summary>When will Climin AI Gateway launch?</summary>
-    <div class="faq-body">Climin AI Gateway is currently in pre-launch spec &amp; closed preparation. The <a href="{{ '/climin-ai/gateway/' | relative_url }}" class="text-accent">Gateway page</a> previews its architecture, three curated coding profiles, and planned launch pricing (<code>$12 / $29 / $59 / $99</code>) — signup details will be announced at launch.</div>
+    <summary>Which AI coding agents are supported?</summary>
+    <div class="faq-body">Entry skills work with Claude Code, Codex, OpenCode, Antigravity, and Cursor. Automatic prompt hooks work on Claude Code, Codex, OpenCode, and Antigravity; Cursor stays manual because its hook cannot inject context.</div>
   </details>
   <details class="faq-item">
-    <summary>What is the difference between Mothership Code and Mothership Vibe?</summary>
-    <div class="faq-body"><strong>Mothership Code</strong> (<code>v1.0.0</code>, MIT) runs in a browser on your own Linux VPS via Docker Compose + Caddy. <strong>Mothership Vibe</strong> (<code>v0.1.0</code>, MIT, in development) is a native Linux desktop app (Tauri 2 + Go + Python) that opens local folders and runs a parallel multi-agent Force in isolated git worktrees.</div>
+    <summary>Does hey-hi-hello slow down prompts or phone home?</summary>
+    <div class="faq-body">Warm CLI runs finish in ~129 ms (~13 ms in-process ranking) on a 275-skill reference machine and make zero network calls unless you explicitly run <code>hey-hi-hello update</code>.</div>
   </details>
+</section>
+
+<div class="bp-cell bp-cell-raised" style="border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+  <span class="hud-label text-muted">Still have a question?</span>
+  <a class="btn btn-sm" href="{{ '/contact/' | relative_url }}">Contact Zvirox →</a>
 </div>
