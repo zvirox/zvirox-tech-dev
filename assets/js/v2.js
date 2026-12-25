@@ -220,11 +220,26 @@
           syncTouch: false,
           autoResize: true
         });
+        let lenisRafId = null;
         function raf(time) {
+          if (document.hidden) {
+            lenisRafId = null;
+            return;
+          }
           lenis.raf(time);
-          requestAnimationFrame(raf);
+          lenisRafId = requestAnimationFrame(raf);
         }
-        requestAnimationFrame(raf);
+        lenisRafId = requestAnimationFrame(raf);
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden && lenisRafId !== null) {
+            cancelAnimationFrame(lenisRafId);
+            lenisRafId = null;
+            lenis.stop();
+          } else if (!document.hidden && lenisRafId === null) {
+            lenis.start();
+            lenisRafId = requestAnimationFrame(raf);
+          }
+        });
       } catch (_) {}
     }
 

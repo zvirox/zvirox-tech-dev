@@ -24,9 +24,9 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run Manifest Tests
+      - name: Run Unit Tests
         run: |
-          python -m unittest tests/test_update_release_manifest.py -v
+          python -m unittest discover tests -v
 
       - name: Fetch and Generate Release Manifest
         env:

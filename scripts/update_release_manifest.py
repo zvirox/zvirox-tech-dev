@@ -9,7 +9,6 @@ Runs at build time in CI or locally. 100% Python standard library.
 
 import argparse
 import datetime
-from html.parser import HTMLParser
 import json
 import os
 import re
@@ -26,31 +25,29 @@ DEFAULT_PRODUCTS_FILE = ROOT_DIR / "_data" / "download_products.json"
 DEFAULT_MANIFEST_FILE = ROOT_DIR / "_data" / "release_manifest.json"
 SAFE_ASSET_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]*$")
 
-
-class _StripHTMLParser(HTMLParser):
-    """Extracts plain text while discarding HTML tags and script/style bodies."""
-
-    def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
-        self._skip_depth = 0
-        self._parts: list[str] = []
-
-    def handle_starttag(self, tag: str, attrs) -> None:
-        if tag.lower() in ("script", "style"):
-            self._skip_depth += 1
-        elif tag.lower() in ("br", "p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6"):
-            self._parts.append(" ")
-
-    def handle_endtag(self, tag: str) -> None:
-        if tag.lower() in ("script", "style") and self._skip_depth > 0:
-            self._skip_depth -= 1
-
-    def handle_data(self, data: str) -> None:
-        if self._skip_depth == 0:
-            self._parts.append(data)
-
-    def get_text(self) -> str:
-        return "".join(self._parts)
+LINUX_NATIVE_ASSET_RULES = [
+    {
+        "id": "deb",
+        "label": "DEB Package",
+        "platform": "Debian / Ubuntu / Mint / Pop!_OS",
+        "icon": "package",
+        "pattern": r"^[A-Za-z0-9._+-]+_amd64\.deb$",
+    },
+    {
+        "id": "rpm",
+        "label": "RPM Package",
+        "platform": "Fedora / RHEL / openSUSE",
+        "icon": "package",
+        "pattern": r"^[A-Za-z0-9._+-]+\.x86_64\.rpm$",
+    },
+    {
+        "id": "arch",
+        "label": "Arch Package",
+        "platform": "Arch Linux / Manjaro / CachyOS",
+        "icon": "box",
+        "pattern": r"^[A-Za-z0-9._+-]+\.pkg\.tar\.zst$",
+    },
+]
 
 
 def fetch_releases(repo: str, per_page: int = 10) -> list[dict]:
@@ -63,8 +60,8 @@ def fetch_releases(repo: str, per_page: int = 10) -> list[dict]:
         url,
         headers={
             "User-Agent": USER_AGENT,
-            "Accept": "application/vnd.github+json"
-        }
+            "Accept": "application/vnd.github+json",
+        },
     )
 
     # Optional GitHub token for higher rate limits in CI
@@ -76,15 +73,13 @@ def fetch_releases(repo: str, per_page: int = 10) -> list[dict]:
     for attempt in range(max_attempts):
         try:
             with urllib.request.urlopen(req, timeout=15) as resp:
-                data = resp.read()
-                return json.loads(data.decode("utf-8"))
+                return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             if e.code in (403, 429):
                 raise RuntimeError(
                     f"GitHub API rate limit exceeded while querying '{repo}' (HTTP {e.code}): {e.reason}"
                 ) from e
             if e.code == 404:
-                # Repo or releases not found
                 return []
             if e.code >= 500 and attempt < max_attempts - 1:
                 time.sleep(1.0)
@@ -99,43 +94,9 @@ def fetch_releases(repo: str, per_page: int = 10) -> list[dict]:
     return []
 
 
-def sanitize_release_notes(body: str | None, max_length: int = 240) -> str:
+def extract_checksum(asset: dict) -> str | None:
     """
-    Parses and strips HTML using stdlib HTMLParser (skipping script/style bodies),
-    removes markdown headings and URLs, and returns a safe plain-text summary.
-    """
-    if not body:
-        return "Latest release with performance improvements and bug fixes."
-
-    parser = _StripHTMLParser()
-    parser.feed(body)
-    parser.close()
-    text = parser.get_text()
-    # Strip any stray angle brackets left from malformed HTML fragments
-    text = text.replace("<", "").replace(">", "")
-    # Remove markdown links [text](url) -> text
-    text = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", text)
-    # Remove URLs
-    text = re.sub(r"https?://\S+", "", text)
-    # Remove GitHub automated footer/links
-    text = re.sub(r"\*{0,2}Full Changelog\*{0,2}:?\s*", "", text, flags=re.IGNORECASE)
-    # Remove markdown headers and list bullets
-    text = re.sub(r"^#{1,6}\s*", "", text, flags=re.MULTILINE)
-    text = re.sub(r"^[\*\-\+]\s+", "", text, flags=re.MULTILINE)
-    text = re.sub(r"\*{1,2}([^\*]+)\*{1,2}", r"\1", text)
-    # Collapse multiple whitespaces and newlines
-    text = re.sub(r"\s+", " ", text).strip()
-
-    if len(text) > max_length:
-        text = text[:max_length].rstrip() + "..."
-
-    return text or "Latest release with performance improvements and bug fixes."
-
-
-def extract_checksum(asset: dict, all_assets: list[dict]) -> str | None:
-    """
-    Extracts sha256 checksum if available.
-    Prefers GitHub's native asset digest field (sha256:xxxx).
+    Extracts sha256 checksum from GitHub's native asset digest field (sha256:xxxx).
     Enforces valid 64-character lowercase hexadecimal hash.
     """
     digest = asset.get("digest")
@@ -166,12 +127,10 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
     Normalizes a project's releases into the standardized manifest contract:
     - Filters out drafts.
     - Selects latest stable release (or latest prerelease if allow_prerelease is True).
-    - Matches configured assets against asset_rules patterns.
+    - Matches configured assets (defaulting to LINUX_NATIVE_ASSET_RULES).
     - Limits history to 5 newest releases.
     """
     published = [r for r in releases if not r.get("draft", False)]
-
-    # Distinguish stable vs prerelease
     stables = [r for r in published if not r.get("prerelease", False)]
     prereleases = [r for r in published if r.get("prerelease", False)]
 
@@ -200,7 +159,7 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
             **base_meta,
             "status": "planning",
             "latest": None,
-            "history": []
+            "history": [],
         }
 
     # Match assets
@@ -208,12 +167,13 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
     raw_assets = latest_release.get("assets", [])
     allowed_download_prefix = f"https://github.com/{product['repo']}/releases/download/"
     allowed_release_prefix = f"https://github.com/{product['repo']}/releases/"
+    asset_rules = product.get("asset_rules") or LINUX_NATIVE_ASSET_RULES
 
-    for rule in product.get("asset_rules", []):
+    for rule in asset_rules:
         pattern = re.compile(rule["pattern"], re.IGNORECASE)
         for raw in raw_assets:
             name = raw.get("name", "")
-            # Security: reject filenames containing whitespace, path traversal, or shell/HTML metacharacters
+            # Security: reject filenames with whitespace, path traversal, or shell/HTML metacharacters
             if not SAFE_ASSET_NAME_RE.match(name) or ".." in name:
                 continue
             if pattern.search(name):
@@ -221,7 +181,6 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
                 # Security: pin download URLs strictly to this repository's GitHub Releases download path
                 if not download_url.startswith(allowed_download_prefix):
                     continue
-                sha256 = extract_checksum(raw, raw_assets)
                 matched_assets.append({
                     "rule_id": rule["id"],
                     "label": rule["label"],
@@ -230,7 +189,7 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
                     "name": name,
                     "size": raw.get("size", 0),
                     "browser_download_url": download_url,
-                    "sha256": sha256
+                    "sha256": extract_checksum(raw),
                 })
                 break  # Pick first match per rule
 
@@ -248,7 +207,7 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
             "published_at": rel.get("published_at", ""),
             "html_url": rel_url,
             "prerelease": rel_pre,
-            "release_channel": detect_release_channel(rel_tag, rel_pre)
+            "release_channel": detect_release_channel(rel_tag, rel_pre),
         })
 
     latest_html_url = latest_release.get("html_url", "")
@@ -267,10 +226,9 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
             "html_url": latest_html_url,
             "prerelease": latest_pre,
             "release_channel": detect_release_channel(latest_tag, latest_pre),
-            "summary": sanitize_release_notes(latest_release.get("body", "")),
-            "assets": matched_assets
+            "assets": matched_assets,
         },
-        "history": history
+        "history": history,
     }
 
 
@@ -279,17 +237,11 @@ def build_manifest(products: list[dict], fetcher=fetch_releases) -> dict:
     Builds the complete multi-project release manifest.
     Fails atomic operation if any project fetch raises an exception.
     """
-    normalized_projects = []
-    for product in products:
-        repo = product["repo"]
-        releases = fetcher(repo)
-        norm = normalize_project(product, releases)
-        normalized_projects.append(norm)
-
+    normalized_projects = [normalize_project(p, fetcher(p["repo"])) for p in products]
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {
         "generated_at": now_utc,
-        "projects": normalized_projects
+        "projects": normalized_projects,
     }
 
 
@@ -319,18 +271,18 @@ def main():
         "--products",
         type=Path,
         default=DEFAULT_PRODUCTS_FILE,
-        help="Path to download_products.json"
+        help="Path to download_products.json",
     )
     parser.add_argument(
         "--output",
         type=Path,
         default=DEFAULT_MANIFEST_FILE,
-        help="Path to output release_manifest.json"
+        help="Path to output release_manifest.json",
     )
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Validate product definitions and connectivity without overwriting output"
+        help="Validate product definitions and connectivity without overwriting output",
     )
     args = parser.parse_args()
 
@@ -342,7 +294,6 @@ def main():
         products = json.load(f)
 
     print(f"Loaded {len(products)} products from {args.products}")
-
     manifest = build_manifest(products)
 
     if args.check:

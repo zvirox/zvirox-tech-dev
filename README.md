@@ -7,183 +7,121 @@
 <h1 align="center">Zvirox Web (<code>zvirox-tech-dev</code>)</h1>
 
 <p align="center">
-  <b>Official Website &amp; Technical Documentation Hub for <a href="https://zvirox.in">zvirox.in</a></b>
+  <b>Official Website &amp; Documentation Hub for <a href="https://zvirox.in">zvirox.in</a></b>
   <br>
-  <i>Cyber Defender · Privacy-First · Linux &amp; Android TV Open-Source Software</i>
+  <i>Local-First Linux Apps · Android TV · Agent Skills · Climin AI</i>
 </p>
 
 <p align="center">
   <a href="https://zvirox.in"><img src="https://img.shields.io/website?url=https%3A%2F%2Fzvirox.in&label=zvirox.in&style=flat-square&labelColor=111213" alt="Site Status"></a>
-  <a href="https://zvirox.in/downloads/"><img src="https://img.shields.io/badge/downloads-7%20apps-3355FF?style=flat-square&labelColor=111213" alt="Downloads Hub"></a>
-  <a href="https://github.com/zvirox"><img src="https://img.shields.io/badge/maintainer-@zvirox-3355FF?style=flat-square&labelColor=111213" alt="Maintainer"></a>
+  <a href="https://zvirox.in/downloads/"><img src="https://img.shields.io/badge/auto--synced-8%20products-00A3D9?style=flat-square&labelColor=111213" alt="Downloads Hub"></a>
+  <a href="https://github.com/zvirox"><img src="https://img.shields.io/badge/maintainer-@zvirox-0B3D91?style=flat-square&labelColor=111213" alt="Maintainer"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square&labelColor=111213" alt="License: MIT"></a>
 </p>
 
-> The official website, release directory, and engineering documentation hub for **[Zvirox](https://zvirox.in)** — showcasing 7 open-source Linux and Android TV tools built by **Prakashpuri Gauswami** (`@zvirox`).
+> Static Jekyll 4 site powering **[zvirox.in](https://zvirox.in)** across three pillars: the **Zvirox Apps Suite**, **Agent Skills (`hey-hi-hello`)**, and **Climin AI**. Maintained by **Prakashpuri Gauswami** (`@zvirox`).
 
 ---
 
-## 🚀 Overview
+## Live Release Directory
 
-`zvirox-tech-dev` powers [zvirox.in](https://zvirox.in), presenting seven local-first open-source applications, a live categorized [Downloads Directory](https://zvirox.in/downloads/) (updated daily at 06:00 AM IST), and systems engineering guides:
+`.github/workflows/update-downloads.yml` runs daily at **06:00 AM IST** (`30 0 * * *` UTC) to update `_data/release_manifest.json` from GitHub Releases with verified SHA-256 checksums for all 8 downloadable apps:
 
-| App | Category | Current Release | Pages | License |
+| App | Pillar / Category | Current Release | Pages | License |
 | :--- | :--- | :--- | :--- | :--- |
-| **Starship Control** (`sc`) | Linux Desktop | `v0.1.0-beta.1` (Beta) | [Project](https://zvirox.in/projects/sc/) · [Downloads](https://zvirox.in/downloads/sc/) | Apache-2.0 |
-| **Screen Studio Pro** (`ssp`) | Linux Desktop | `v0.1.0-beta.1` (Beta) | [Project](https://zvirox.in/projects/ssp/) · [Downloads](https://zvirox.in/downloads/ssp/) | MIT |
-| **Easy Edits Pro** (`eep`) | Linux Desktop | `v0.1.3-beta.3` (Beta) | [Project](https://zvirox.in/projects/eep/) · [Downloads](https://zvirox.in/downloads/eep/) | AGPL-3.0 + Commercial |
-| **Audio Labs Pro** (`alp`) | Linux Desktop | `v0.1.0-beta.1` (Beta) | [Project](https://zvirox.in/projects/alp/) · [Downloads](https://zvirox.in/downloads/alp/) | Apache-2.0 |
-| **Agentic Tuneup Pro** (`atp`) | Linux Desktop | `v0.1.0-beta.1` (Beta) | [Project](https://zvirox.in/projects/atp/) · [Downloads](https://zvirox.in/downloads/atp/) | AGPL-3.0 |
-| **Net Watch Pro** (`nwp`) | Linux Desktop | `v0.9.2-beta.5` (Beta) | [Project](https://zvirox.in/projects/nwp/) · [Downloads](https://zvirox.in/downloads/nwp/) | AGPL-3.0 |
-| **Your TV Friend** (`ytf`) | Android TV | `v0.0.3` (Stable) | [Project](https://zvirox.in/projects/ytf/) · [Downloads](https://zvirox.in/downloads/ytf/) | MIT |
+| **Starship Control** (`sc`) | Zvirox Suite / Linux | `v0.1.0-beta.9` (Beta) | [Project](https://zvirox.in/projects/sc/) · [Downloads](https://zvirox.in/downloads/sc/) | Apache-2.0 |
+| **Screen Studio Pro** (`ssp`) | Zvirox Suite / Linux | `v0.1.0-beta.12` (Beta) | [Project](https://zvirox.in/projects/ssp/) · [Downloads](https://zvirox.in/downloads/ssp/) | MIT |
+| **Easy Edits Pro** (`eep`) | Zvirox Suite / Linux | `v0.1.3-beta.7` (Beta) | [Project](https://zvirox.in/projects/eep/) · [Downloads](https://zvirox.in/downloads/eep/) | AGPL-3.0 |
+| **Audio Labs Pro** (`alp`) | Zvirox Suite / Linux | `v0.1.0-beta.12` (Beta) | [Project](https://zvirox.in/projects/alp/) · [Downloads](https://zvirox.in/downloads/alp/) | Apache-2.0 |
+| **Agentic Tuneup Pro** (`atp`) | Zvirox Suite / Linux | `v0.1.0-beta.5` (Beta) | [Project](https://zvirox.in/projects/atp/) · [Downloads](https://zvirox.in/downloads/atp/) | AGPL-3.0 |
+| **Net Watch Pro** (`nwp`) | Zvirox Suite / Linux | `v0.9.2-beta.8` (Beta) | [Project](https://zvirox.in/projects/nwp/) · [Downloads](https://zvirox.in/downloads/nwp/) | AGPL-3.0 |
+| **Your TV Friend** (`ytf`) | Zvirox Suite / Android TV | `v0.0.3` (Stable) | [Project](https://zvirox.in/projects/ytf/) · [Downloads](https://zvirox.in/downloads/ytf/) | MIT |
+| **Mothership Vibe** (`msv`) | Climin AI / Linux | `v0.4.0` (Stable) | [Overview](https://zvirox.in/climin-ai/mothership-vibe/) · [Downloads](https://zvirox.in/downloads/msv/) | MIT |
+
+Additional ecosystem pages:
+- **Capture Event Track (`cet`):** Open `.cet.jsonl` telemetry spec (`v0.1-draft`, Apache-2.0 / CC BY 4.0) — [zvirox.in/projects/cet/](https://zvirox.in/projects/cet/)
+- **hey-hi-hello:** Cross-agent skill discovery CLI & vault (`v1.2.0`, MIT, npm) — [zvirox.in/skills/hey-hi-hello/](https://zvirox.in/skills/hey-hi-hello/)
+- **Mothership Code:** Self-hosted VPS coding agent (`v1.0.0`, MIT) — [zvirox.in/climin-ai/mothership-code/](https://zvirox.in/climin-ai/mothership-code/)
+- **Climin AI Gateway:** Pre-launch commercial SaaS specification — [zvirox.in/climin-ai/gateway/](https://zvirox.in/climin-ai/gateway/)
 
 ---
 
-## 🛠️ Architecture & Tech Stack
+## Architecture & Stack
 
-- **Static Site Generator:** [Jekyll 4](https://jekyllrb.com/) hosted on **GitHub Pages**
-- **Domain:** Custom apex domain `zvirox.in` with HTTPS enforced via GitHub Pages
-- **Design System:** Linear Matte Dark aesthetic (`#050505` void canvas, `#111213` surface, `#3355FF` Cobalt accent, `1px` crisp borders) with high-contrast Light mode toggle (`#F3F4F6` / `#FFFFFF`)
-- **Automated Release Sync:** `.github/workflows/update-downloads.yml` runs daily at 06:00 AM IST (`30 0 * * *` UTC) to refresh `_data/release_manifest.json` with SHA-256 checksums for `.deb`, `.rpm`, `.pkg.tar.zst`, and `.apk` assets
-- **Styling:** Custom SCSS (`assets/css/style.scss`) compiled via Dart Sass with `@media (prefers-reduced-motion)` compliance
-- **Privacy-First:** Zero third-party analytics, zero ad beacons, zero telemetry. Browser `localStorage` is used exclusively for theme preference (`zvirox-theme: dark | light`).
-- **Jekyll Plugins:**
-  - `jekyll-feed` — Atom RSS feed generation (`/feed.xml`)
-  - `jekyll-sitemap` — Automated root sitemap (`/sitemap.xml`)
-  - `jekyll-seo-tag` — Open Graph, Twitter Cards, and schema markup
-  - `jekyll-redirect-from` — Server-side redirect handling for clean canonical URLs
+- **Generator & Host:** Jekyll 4 on GitHub Pages (`CNAME`: `zvirox.in`, HTTPS enforced)
+- **Theme:** Dual-mode palette following OS `prefers-color-scheme` with manual toggle (`zvirox-theme` in `localStorage` only):
+  - Light mode: Halftone Cyan (`#FFFFFF` / `#EEF6FF` / `#00A3D9` / `#0B3D91` / `#FF5CAE`)
+  - Dark mode: Crimson (`#160709` / `#251012` / `#E8263C` / `#F2D7B6` / `#FBECEE`)
+- **Security:** Strict `script-src 'self';` CSP (no inline executable JS; theme init lives in `assets/js/theme-init.js`), vendored local JS (`lenis`, `gsap`, `ScrollTrigger`), SHA-pinned GitHub Actions, repo-scoped download URL validation, and zero third-party analytics/telemetry
+- **Plugins:** `jekyll-feed`, `jekyll-sitemap`, `jekyll-seo-tag`, `jekyll-redirect-from`
+- **Tests:** Python stdlib `unittest` suite in `tests/` (release manifest logic, security allowlists, atomic writes, and local post image checks)
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 zvirox-tech-dev/
-├── _config.yml               # Jekyll site configuration & plugin definitions
-├── CNAME                     # Custom apex domain configuration (zvirox.in)
-├── robots.txt                # Search engine crawler directives & sitemap pointers
-├── index.md                  # Homepage: Linear hero stage, 7-project cards, Why Zvirox
-├── about.md                  # Maintainer profile (Prakashpuri Gauswami / @zvirox)
-├── contact.md                # Contact channels, GitHub issue trackers & security policy
-├── licensing.md              # Per-project licenses & AGPL-3.0 commercial dual-licensing
-├── privacy.md                # Truthful per-application privacy statement (DPDP Act 2023)
-├── terms.md                  # Plain-language website terms of service & trademark policy
-├── cookies.md                # Transparent cookie statement (localStorage theme only)
-├── llms.txt                  # Structured catalog for AI assistants & crawlers
+├── _config.yml                # Jekyll configuration, plugins & excludes
+├── CNAME                      # Custom domain (zvirox.in)
+├── LICENSE                    # MIT License (website source & content)
+├── robots.txt                 # Crawler directives & /sitemap.xml pointer
+├── llms.txt                   # Structured index for AI assistants
 ├── .github/workflows/
-│   └── update-downloads.yml  # Daily 06:00 AM IST release manifest sync
+│   └── update-downloads.yml   # Daily 06:00 AM IST manifest sync (SHA-pinned)
 ├── _data/
-│   ├── download_products.json # Release rules (.deb, .rpm, .pkg.tar.zst, .apk)
-│   └── release_manifest.json  # Generated live release versions, checksums & channels
-├── sitemap/
-│   └── index.html            # User-facing HTML visual directory
-├── downloads/
-│   ├── index.md              # Categorized Downloads Hub (Linux Apps & Android Apps)
-│   ├── sc.md                 # Starship Control downloads
-│   ├── ssp.md                # Screen Studio Pro downloads
-│   ├── eep.md                # Easy Edits Pro downloads
-│   ├── alp.md                # Audio Labs Pro downloads
-│   ├── atp.md                # Agentic Tuneup Pro downloads
-│   ├── nwp.md                # Net Watch Pro downloads
-│   └── ytf.md                # Your TV Friend downloads
-├── projects/
-│   ├── index.md              # Projects portfolio showcase
-│   ├── sc.md                 # Starship Control project page
-│   ├── ssp.md                # Screen Studio Pro project page
-│   ├── eep.md                # Easy Edits Pro project page
-│   ├── alp.md                # Audio Labs Pro project page
-│   ├── atp.md                # Agentic Tuneup Pro project page
-│   ├── nwp.md                # Net Watch Pro project page
-│   └── ytf.md                # Your TV Friend project page
-├── guides/
-│   └── index.md              # Technical guides hub & topic explorer
-├── categories/
-│   ├── index.md              # All categories directory
-│   ├── voice-audio-ai/       # Voice & Audio AI guides
-│   ├── ai/                   # AI & coding agents guides
-│   ├── networking/           # Network protocols & architecture
-│   ├── linux/                # Linux systems & administration
-│   ├── cybersecurity/        # Defensive security fundamentals
-│   ├── it/                   # IT infrastructure & troubleshooting
-│   └── development/          # Software development notes
-├── _posts/                   # Published technical guides & architectural articles
+│   ├── download_products.json # Product catalog (8 synced apps)
+│   ├── release_manifest.json  # Auto-generated tags, URLs & SHA-256 digests
+│   ├── climin_ai.json         # Climin AI stack, profiles & planned pricing
+│   ├── skills.json            # hey-hi-hello metadata
+│   └── specs.json             # Capture Event Track metadata
 ├── _includes/
-│   ├── downloads/            # Download directory cards, release badges & history
-│   └── projects/             # Interactive Linear motion stages & hero headers
-├── _layouts/
-│   ├── default.html          # Global layout (header, mobile drawer, 4-column footer)
-│   ├── post.html             # Article layout with dynamic table of contents
-│   └── category.html         # Category archive layout
-└── assets/
-    ├── css/style.scss        # Master stylesheet & Linear Matte tokens
-    └── images/
-        ├── logos/            # Resized 256x256 PNG logos for all 6 Linux apps
-        └── projects/eep/     # Article feature diagrams & screenshots
+│   ├── downloads/             # app-download-page.html, project-section.html
+│   ├── projects/              # hero-motion-stage.html, project-hero.html
+│   └── v2/                    # copy-box.html, section-head.html, share-strip.html
+├── _layouts/                  # default.html, post.html, category.html
+├── assets/
+│   ├── css/style.scss         # Master stylesheet (Light/Dark tokens)
+│   ├── fonts/                 # Self-hosted WOFF2 fonts
+│   ├── images/                # Brand logos & WebP article heroes
+│   ├── js/                    # theme-init.js, halftone.js, v2.js
+│   └── vendor/                # Vendored lenis, gsap, ScrollTrigger
+├── climin-ai/                 # Hub, Gateway spec, Mothership Code & Vibe pages
+├── downloads/                 # Portal index + 8 per-app download pages
+├── projects/                  # Suite hub, 7 app pages & CET spec page
+├── skills/                    # Skills hub & hey-hi-hello guide
+├── guides/, categories/, faq/ # Documentation & archive pages
+├── _posts/                    # Published technical articles
+├── scripts/
+│   └── update_release_manifest.py
+└── tests/
+    ├── test_update_release_manifest.py
+    └── test_local_post_images.py
 ```
 
 ---
 
-## 🔍 Google Search Console & SEO
+## Local Development & Verification
 
-This website generates a single authoritative XML sitemap via `jekyll-sitemap`, structured for **Google Search Console** and Bing Webmaster Tools:
+```bash
+# Run all unit tests (stdlib Python 3)
+python3 -m unittest discover tests -v
 
-- **Submission URL:** `https://zvirox.in/sitemap.xml`
-- **Visual Directory:** `https://zvirox.in/sitemap/`
+# Preview live release manifest without modifying _data/release_manifest.json
+python3 scripts/update_release_manifest.py --check
 
-The old `/sitemap/sitemap.xml` path is retired and returns 404 — do not submit it. `robots.txt` and `llms.txt` advertise only `/sitemap.xml`.
-
-### Features:
-- 100% canonical HTTPS endpoints with accurate W3C `lastmod` timestamps.
-- Zero broken links, zero 404s, and zero redirected URLs.
-- Legacy URLs (`/articles/` and `/voice%20ai/`) seamlessly forward to canonical endpoints via `jekyll-redirect-from` and meta-refresh fallbacks.
-- Open Graph and Schema.org metadata verified via `jekyll-seo-tag`.
+# Build site via Docker (matches Jekyll 4)
+docker run --rm \
+  -v "$PWD":/srv/jekyll:ro \
+  -v /tmp/zvirox_out:/tmp/out \
+  jekyll/jekyll:4 \
+  jekyll build --destination /tmp/out --disable-disk-cache --strict_front_matter
+```
 
 ---
 
-## 💻 Local Development
-
-### 1. Clone the Repository
-```bash
-git clone git@github.com:zvirox/zvirox-tech-dev.git
-cd zvirox-tech-dev
-```
-
-### 2. Compile Stylesheet (Dart Sass)
-```bash
-npx --yes sass assets/css/style.scss assets/css/style.css
-```
-
-### 3. Build & Run Locally (Jekyll)
-If Ruby and Bundler are installed:
-```bash
-bundle install
-bundle exec jekyll serve --livereload
-```
-Preview at `http://localhost:4000/`.
-
----
-
-## 📜 Licensing
+## Licensing & Maintainer
 
 - **Website Source & Content:** Copyright © 2026 Prakashpuri Gauswami. Released under the [MIT License](LICENSE).
-- **Associated Software Repositories:**
-  - [Starship Control](https://github.com/zvirox/starship-control): Apache License 2.0 ([Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)).
-  - [Screen Studio Pro](https://github.com/zvirox/screen-studio-pro): MIT License ([MIT](https://opensource.org/licenses/MIT)).
-  - [Easy Edits Pro](https://github.com/zvirox/easy-edits-pro): GNU Affero General Public License v3.0 ([AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html)) + Commercial License available on request.
-  - [Audio Labs Pro](https://github.com/zvirox/audio-labs-pro): Apache License 2.0 ([Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)).
-  - [Agentic Tuneup Pro](https://github.com/zvirox/agentic-tuneup-pro): GNU Affero General Public License v3.0 ([AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html)).
-  - [Net Watch Pro](https://github.com/zvirox/net-watch-pro): GNU Affero General Public License v3.0 ([AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html)).
-  - [Your TV Friend](https://github.com/zvirox/your-tv-friend): MIT License ([MIT](https://opensource.org/licenses/MIT)).
-
-For complete details, visit the [Licensing Page](https://zvirox.in/licensing/).
-
----
-
-## 👤 Maintainer Verification
-
-- **Maintainer:** Prakashpuri Gauswami (`@zvirox`)
-- **Role:** Cybersecurity Analyst & Builder
-- **Location:** Patan, Gujarat, India
-- **Official Domain:** [zvirox.in](https://zvirox.in)
-- **Email:** [info@zvirox.in](mailto:info@zvirox.in)
-- **GitHub:** [@zvirox](https://github.com/zvirox)
+- **Linked Projects:** Each app keeps its own license (Apache-2.0, MIT, AGPL-3.0, or CC BY 4.0); see [zvirox.in/licensing/](https://zvirox.in/licensing/).
+- **Maintainer:** Prakashpuri Gauswami (`@zvirox`) · Patan, Gujarat, India · [info@zvirox.in](mailto:info@zvirox.in) · [github.com/zvirox](https://github.com/zvirox)

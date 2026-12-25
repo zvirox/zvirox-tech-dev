@@ -184,6 +184,5 @@
     io.observe(canvas);
   }
 
-  if (reduced) draw(0);
-  else start();
+  if (!reduced) start();
 })();

@@ -11,35 +11,7 @@
     "download_url": "/downloads/sc/",
     "license": "Apache-2.0",
     "allow_prerelease": true,
-    "platform_requirements": "Linux 64-bit (Wayland or X11, Vulkan/ROCm optional for local GGUF)",
-    "asset_rules": [
-      {
-        "id": "deb",
-        "label": "DEB Package",
-        "platform": "Debian / Ubuntu / Mint / Pop!_OS",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
-      },
-      {
-        "id": "rpm",
-        "label": "RPM Package",
-        "platform": "Fedora / RHEL / openSUSE",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
-      },
-      {
-        "id": "arch",
-        "label": "Arch Package",
-        "platform": "Arch Linux / Manjaro / CachyOS",
-        "icon": "box",
-        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
-      }
-    ],
-    "checksum_patterns": [
-      "^SHA256SUMS$",
-      "^sha256sums\\.txt$",
-      "^.*\\.sha256$"
-    ]
+    "platform_requirements": "Linux 64-bit (Wayland or X11, Vulkan/ROCm optional for local GGUF)"
   },
   {
     "id": "ssp",
@@ -53,35 +25,7 @@
     "download_url": "/downloads/ssp/",
     "license": "MIT",
     "allow_prerelease": true,
-    "platform_requirements": "Linux 64-bit (Wayland / X11 with PipeWire and xdg-desktop-portal)",
-    "asset_rules": [
-      {
-        "id": "deb",
-        "label": "DEB Package",
-        "platform": "Debian / Ubuntu / Mint / Pop!_OS",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
-      },
-      {
-        "id": "rpm",
-        "label": "RPM Package",
-        "platform": "Fedora / RHEL / openSUSE",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
-      },
-      {
-        "id": "arch",
-        "label": "Arch Package",
-        "platform": "Arch Linux / Manjaro / CachyOS",
-        "icon": "box",
-        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
-      }
-    ],
-    "checksum_patterns": [
-      "^SHA256SUMS$",
-      "^sha256sums\\.txt$",
-      "^.*\\.sha256$"
-    ]
+    "platform_requirements": "Linux 64-bit (Wayland / X11 with PipeWire and xdg-desktop-portal)"
   },
   {
     "id": "eep",
@@ -95,35 +39,7 @@
     "download_url": "/downloads/eep/",
     "license": "AGPL-3.0",
     "allow_prerelease": true,
-    "platform_requirements": "Linux 64-bit (Wayland or X11 with GStreamer 1.x codecs)",
-    "asset_rules": [
-      {
-        "id": "deb",
-        "label": "DEB Package",
-        "platform": "Debian / Ubuntu / Mint / Pop!_OS",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
-      },
-      {
-        "id": "rpm",
-        "label": "RPM Package",
-        "platform": "Fedora / RHEL / openSUSE",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
-      },
-      {
-        "id": "arch",
-        "label": "Arch Package",
-        "platform": "Arch Linux / Manjaro / CachyOS",
-        "icon": "box",
-        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
-      }
-    ],
-    "checksum_patterns": [
-      "^SHA256SUMS$",
-      "^sha256sums\\.txt$",
-      "^.*\\.sha256$"
-    ]
+    "platform_requirements": "Linux 64-bit (Wayland or X11 with GStreamer 1.x codecs)"
   },
   {
     "id": "alp",
@@ -137,35 +53,7 @@
     "download_url": "/downloads/alp/",
     "license": "Apache-2.0",
     "allow_prerelease": true,
-    "platform_requirements": "Linux 64-bit (PipeWire / ALSA / PulseAudio backend)",
-    "asset_rules": [
-      {
-        "id": "deb",
-        "label": "DEB Package",
-        "platform": "Debian / Ubuntu / Mint / Pop!_OS",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
-      },
-      {
-        "id": "rpm",
-        "label": "RPM Package",
-        "platform": "Fedora / RHEL / openSUSE",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
-      },
-      {
-        "id": "arch",
-        "label": "Arch Package",
-        "platform": "Arch Linux / Manjaro / CachyOS",
-        "icon": "box",
-        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
-      }
-    ],
-    "checksum_patterns": [
-      "^SHA256SUMS$",
-      "^sha256sums\\.txt$",
-      "^.*\\.sha256$"
-    ]
+    "platform_requirements": "Linux 64-bit (PipeWire / ALSA / PulseAudio backend)"
   },
   {
     "id": "atp",
@@ -179,35 +67,7 @@
     "download_url": "/downloads/atp/",
     "license": "AGPL-3.0",
     "allow_prerelease": true,
-    "platform_requirements": "Linux 64-bit (systemd / PolicyKit for optional system package changes)",
-    "asset_rules": [
-      {
-        "id": "deb",
-        "label": "DEB Package",
-        "platform": "Debian / Ubuntu / Mint / Pop!_OS",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
-      },
-      {
-        "id": "rpm",
-        "label": "RPM Package",
-        "platform": "Fedora / RHEL / openSUSE",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
-      },
-      {
-        "id": "arch",
-        "label": "Arch Package",
-        "platform": "Arch Linux / Manjaro / CachyOS",
-        "icon": "box",
-        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
-      }
-    ],
-    "checksum_patterns": [
-      "^SHA256SUMS$",
-      "^sha256sums\\.txt$",
-      "^.*\\.sha256$"
-    ]
+    "platform_requirements": "Linux 64-bit (systemd / PolicyKit for optional system package changes)"
   },
   {
     "id": "nwp",
@@ -221,35 +81,7 @@
     "download_url": "/downloads/nwp/",
     "license": "AGPL-3.0",
     "allow_prerelease": true,
-    "platform_requirements": "Linux 64-bit (Linux kernel 5.8+ for eBPF socket attribution; interface fallback on older kernels)",
-    "asset_rules": [
-      {
-        "id": "deb",
-        "label": "DEB Package",
-        "platform": "Debian / Ubuntu / Mint / Pop!_OS",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
-      },
-      {
-        "id": "rpm",
-        "label": "RPM Package",
-        "platform": "Fedora / RHEL / openSUSE",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
-      },
-      {
-        "id": "arch",
-        "label": "Arch Package",
-        "platform": "Arch Linux / Manjaro / CachyOS",
-        "icon": "box",
-        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
-      }
-    ],
-    "checksum_patterns": [
-      "^SHA256SUMS$",
-      "^sha256sums\\.txt$",
-      "^.*\\.sha256$"
-    ]
+    "platform_requirements": "Linux 64-bit (Linux kernel 5.8+ for eBPF socket attribution; interface fallback on older kernels)"
   },
   {
     "id": "ytf",
@@ -272,11 +104,6 @@
         "icon": "smartphone",
         "pattern": "^(Your-UI-v[A-Za-z0-9._+-]+\\.apk|app-release\\.apk)$"
       }
-    ],
-    "checksum_patterns": [
-      "^.*\\.apk\\.sha256$",
-      "^SHA256SUMS$",
-      "^sha256sums\\.txt$"
     ]
   },
   {
@@ -291,34 +118,6 @@
     "download_url": "/downloads/msv/",
     "license": "MIT",
     "allow_prerelease": true,
-    "platform_requirements": "Linux 64-bit (Ubuntu/Debian, Fedora/RHEL, Arch Linux; Wayland or X11)",
-    "asset_rules": [
-      {
-        "id": "deb",
-        "label": "DEB Package",
-        "platform": "Debian / Ubuntu / Mint / Pop!_OS",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
-      },
-      {
-        "id": "rpm",
-        "label": "RPM Package",
-        "platform": "Fedora / RHEL / openSUSE",
-        "icon": "package",
-        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
-      },
-      {
-        "id": "arch",
-        "label": "Arch Package",
-        "platform": "Arch Linux / Manjaro / CachyOS",
-        "icon": "box",
-        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
-      }
-    ],
-    "checksum_patterns": [
-      "^SHA256SUMS$",
-      "^sha256sums\\.txt$",
-      "^.*\\.sha256$"
-    ]
+    "platform_requirements": "Linux 64-bit (Ubuntu/Debian, Fedora/RHEL, Arch Linux; Wayland or X11)"
   }
 ]
