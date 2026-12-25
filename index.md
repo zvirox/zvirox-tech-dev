@@ -37,7 +37,8 @@ rail:
         <div id="hero-dl-menu" class="split-cta-menu" role="menu">
           <a class="nav-dd-item" href="{{ '/downloads/#linux-apps' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">Linux Desktop Apps</div><div class="nav-dd-meta">DEB · RPM · Arch + SHA-256</div></span></a>
           <a class="nav-dd-item" href="{{ '/downloads/ytf/' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">Your TV Friend</div><div class="nav-dd-meta">Android TV APK</div></span></a>
-          <a class="nav-dd-item" href="{{ '/downloads/#mothership-vibe' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">Mothership Vibe</div><div class="nav-dd-meta">Linux Desktop · Releasing Shortly</div></span></a>
+          {% assign msv_home_rel = site.data.release_manifest.projects | where: "id", "msv" | first %}
+          <a class="nav-dd-item" href="{{ '/downloads/msv/' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">Mothership Vibe</div><div class="nav-dd-meta">{{ msv_home_rel.latest.tag_name | default: "v0.4.0" }} · DEB · RPM · Arch</div></span></a>
           <a class="nav-dd-item" href="{{ '/downloads/#skills' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">hey-hi-hello CLI</div><div class="nav-dd-meta">npm v1.2.0</div></span></a>
         </div>
       </div>
@@ -107,7 +108,7 @@ rail:
         <div class="pill-row">
           <span class="pill pill-accent-2">Gateway Soon</span>
           <span class="pill">Code v1.0</span>
-          <span class="pill">Vibe v0.1</span>
+          <span class="pill">Vibe {{ msv_home_rel.latest.tag_name | default: "v0.4.0" }}</span>
         </div>
         <div class="zv-card-foot">
           <span class="hud-label text-accent">Explore Climin AI ↗</span>
@@ -122,7 +123,8 @@ rail:
 <section id="suite" data-rail>
   {% include v2/section-head.html index="02" title="Zvirox Apps Suite" tag="PICK AN APP TO EXPLORE" %}
   <div class="bp-grid bp-cols-4" data-reveal-group>
-    {% for product in site.data.download_products %}
+    {% assign suite_products = site.data.download_products | where_exp: "p", "p.category != 'climin-ai'" %}
+    {% for product in suite_products %}
       {% assign manifest_p = site.data.release_manifest.projects | where: "id", product.id | first %}
       {% assign idx_num = forloop.index | prepend: '00' | slice: -2, 2 %}
       <a class="zv-card" href="{{ product.project_url | relative_url }}">
@@ -229,7 +231,7 @@ rail:
           {% else %}
             <div class="zv-media-blueprint">
               <span class="hud-label text-faint">Coordinator + 1–8 Workers</span>
-              <span class="pill pill-accent">M0–M1 ✓ · M2+ WIP</span>
+              <span class="pill pill-accent">{{ msv_home_rel.latest.tag_name | default: "v0.4.0" }} · DEB · RPM · Arch</span>
             </div>
           {% endif %}
         </div>

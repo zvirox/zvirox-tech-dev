@@ -278,5 +278,47 @@
       "^SHA256SUMS$",
       "^sha256sums\\.txt$"
     ]
+  },
+  {
+    "id": "msv",
+    "name": "Mothership Vibe",
+    "category": "climin-ai",
+    "logo": "/assets/images/logos/mothership-vibe.png",
+    "tagline": "Native Linux desktop AI coding agent with multi-agent Force",
+    "description": "Native Linux desktop sibling of Mothership Code. Open local folders, run a 7-tool agent against any OpenAI-compatible API, and coordinate a multi-agent Force in isolated git worktrees inside bwrap, Landlock, and seccomp sandboxes.",
+    "repo": "climin-ai/mothership-vibe",
+    "project_url": "/climin-ai/mothership-vibe/",
+    "download_url": "/downloads/msv/",
+    "license": "MIT",
+    "allow_prerelease": true,
+    "platform_requirements": "Linux 64-bit (Ubuntu/Debian, Fedora/RHEL, Arch Linux; Wayland or X11)",
+    "asset_rules": [
+      {
+        "id": "deb",
+        "label": "DEB Package",
+        "platform": "Debian / Ubuntu / Mint / Pop!_OS",
+        "icon": "package",
+        "pattern": "^.*_amd64\\.deb$"
+      },
+      {
+        "id": "rpm",
+        "label": "RPM Package",
+        "platform": "Fedora / RHEL / openSUSE",
+        "icon": "package",
+        "pattern": "^.*\\.x86_64\\.rpm$"
+      },
+      {
+        "id": "arch",
+        "label": "Arch Package",
+        "platform": "Arch Linux / Manjaro / CachyOS",
+        "icon": "box",
+        "pattern": "^.*\\.pkg\\.tar\\.zst$"
+      }
+    ],
+    "checksum_patterns": [
+      "^SHA256SUMS$",
+      "^sha256sums\\.txt$",
+      "^.*\\.sha256$"
+    ]
   }
 ]

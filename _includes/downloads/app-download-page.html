@@ -12,6 +12,7 @@
 
 {% include downloads/project-section.html product=product manifest_proj=manifest_proj %}
 
+{% unless include.hide_tail %}
 {% include v2/section-head.html index="03" title="Verify Before Running" tag="SHA-256 INTEGRITY" %}
 <div class="bp-grid bp-cols-2">
   <div class="bp-cell">
@@ -27,3 +28,4 @@
 </div>
 
 {% include v2/share-strip.html %}
+{% endunless %}

@@ -150,7 +150,8 @@ export OPENAI_API_KEY=clm_live_your_key" %}
   <a class="zv-card" href="{{ '/climin-ai/mothership-vibe/' | relative_url }}">
     <div class="zv-card-bar"></div>
     <div class="zv-card-body">
-      <span class="hud-label text-accent">v0.1.0 · MIT · In Dev</span>
+      {% assign msv_gw_rel = site.data.release_manifest.projects | where: "id", "msv" | first %}
+      <span class="hud-label text-accent">{{ msv_gw_rel.latest.tag_name | default: "v0.4.0" }} · MIT · DEB · RPM · Arch</span>
       <h3 class="zv-card-title">Mothership Vibe</h3>
       <p class="zv-card-desc">Native Linux desktop sibling with local folders and a multi-agent Coordinator + Workers Force.</p>
       <div class="zv-card-foot"><span class="hud-label text-accent">Open page ↗</span></div>

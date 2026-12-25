@@ -107,7 +107,8 @@
               <span class="nav-dd-badge">ALL</span>
               <span><div class="nav-dd-title">Zvirox Apps Suite</div><div class="nav-dd-meta">6 Linux Apps · Android TV · CET Spec</div></span>
             </a>
-            {% for p in site.data.download_products %}
+            {% assign suite_products = site.data.download_products | where_exp: "p", "p.category != 'climin-ai'" %}
+            {% for p in suite_products %}
             <a class="nav-dd-item" href="{{ p.project_url | relative_url }}" role="menuitem">
               {% if p.logo %}
                 <img class="nav-dd-logo" src="{{ p.logo | relative_url }}" alt="" width="24" height="24">
@@ -210,7 +211,8 @@
         <a class="mobile-drawer-link" href="{{ '/climin-ai/' | relative_url }}"><span>3. Climin AI Stack</span><span>3</span></a>
         <a class="mobile-drawer-link" href="{{ '/climin-ai/gateway/' | relative_url }}"><span class="text-muted">↳ Gateway API Spec</span><span>Soon</span></a>
         <a class="mobile-drawer-link" href="{{ '/climin-ai/mothership-code/' | relative_url }}"><span class="text-muted">↳ Mothership Code</span><span>v1.0.0</span></a>
-        <a class="mobile-drawer-link" href="{{ '/climin-ai/mothership-vibe/' | relative_url }}"><span class="text-muted">↳ Mothership Vibe</span><span>v0.1.0</span></a>
+        {% assign msv_nav_rel = site.data.release_manifest.projects | where: "id", "msv" | first %}
+        <a class="mobile-drawer-link" href="{{ '/climin-ai/mothership-vibe/' | relative_url }}"><span class="text-muted">↳ Mothership Vibe</span><span>{{ msv_nav_rel.latest.tag_name | default: "v0.4.0" }}</span></a>
         <a class="mobile-drawer-link" href="{{ '/downloads/' | relative_url }}"><span>Download Portal</span><span>↗</span></a>
         <a class="mobile-drawer-link" href="{{ '/linux/' | relative_url }}"><span>Linux Setup Guide</span><span>→</span></a>
         <a class="mobile-drawer-link" href="{{ '/guides/' | relative_url }}"><span>Guides &amp; Articles</span><span>→</span></a>

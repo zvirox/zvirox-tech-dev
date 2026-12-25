@@ -115,11 +115,16 @@ permalink: /about/
       {% endfor %}
 
       <!-- 07: Mothership Vibe (7th Desktop App) -->
+      {% assign msv_rel = site.data.release_manifest.projects | where: "id", "msv" | first %}
       <div class="zv-card">
         <div class="zv-card-bar"></div>
         <div class="zv-card-head">
           <span class="zv-card-idx">07</span>
-          <span class="pill pill-accent">In Dev</span>
+          {% if msv_rel.status == 'available' and msv_rel.latest %}
+            <span class="pill{% if msv_rel.latest.prerelease %} pill-accent-2{% else %} pill-accent{% endif %}">{% if msv_rel.latest.prerelease %}Beta{% else %}Stable{% endif %}</span>
+          {% else %}
+            <span class="pill pill-accent">In Dev</span>
+          {% endif %}
         </div>
         <div class="zv-card-body" style="padding:1.5rem 1.5rem 1.65rem;gap:0.95rem;">
           <div style="display:flex;align-items:center;gap:0.95rem;">

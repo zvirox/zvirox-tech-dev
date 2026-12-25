@@ -18,7 +18,8 @@ GitHub: https://github.com/zvirox
 - [Projects Hub](https://zvirox.in/projects/)
 - [Download Portal](https://zvirox.in/downloads/)
 - [Linux Setup Guide](https://zvirox.in/linux/)
-{% for prod in site.data.download_products -%}
+{% assign suite_products = site.data.download_products | where_exp: "p", "p.category != 'climin-ai'" -%}
+{% for prod in suite_products -%}
 {% assign rel = site.data.release_manifest.projects | where: "id", prod.id | first -%}
 - [{{ prod.name }}](https://zvirox.in{{ prod.project_url }}): {{ rel.latest.tag_name | default: "Active release" }} ({{ prod.category }} | {{ prod.license }}). {{ prod.description }}
   - Downloads: https://zvirox.in{{ prod.download_url }}
@@ -39,7 +40,9 @@ GitHub: https://github.com/zvirox
 - [Climin AI Gateway](https://zvirox.in/climin-ai/gateway/): Coming Soon (Product Spec v1.0). Dual-protocol OpenAI and Anthropic coding inference gateway with three curated profiles and planned tiers ($12 Lite / $29 Dev / $59 Pro / $99 Max).
 - [Mothership Code](https://zvirox.in/climin-ai/mothership-code/): v1.0.0 (MIT). Self-hosted single-admin browser-based AI coding agent for Linux VPS (Docker Compose + Caddy).
   - Repository: https://github.com/climin-ai/mother-ship-code
-- [Mothership Vibe](https://zvirox.in/climin-ai/mothership-vibe/): v0.1.0 (MIT, in development M0-M1 complete). Native Linux desktop AI coding agent (Tauri 2 + Go + Python + React 19) with multi-agent Force in isolated git worktrees.
+{% assign msv_llm_rel = site.data.release_manifest.projects | where: "id", "msv" | first -%}
+- [Mothership Vibe](https://zvirox.in/climin-ai/mothership-vibe/): {{ msv_llm_rel.latest.tag_name | default: "v0.4.0" }} (MIT | Native Linux .deb, .rpm, .pkg.tar.zst). Native Linux desktop AI coding agent (Tauri 2 + Go + Python + React 19) with multi-agent Force in isolated git worktrees.
+  - Downloads: https://zvirox.in/downloads/msv/
   - Repository: https://github.com/climin-ai/mothership-vibe
 
 ## Guides, Info & Legal

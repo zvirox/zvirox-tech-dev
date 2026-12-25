@@ -120,27 +120,46 @@ rail:
 
 <!-- 03 / MOTHERSHIP VIBE (1) -->
 <section id="mothership-vibe" data-filter-target="portal" data-category="vibe" data-rail>
-  {% include v2/section-head.html index="03" title="Mothership Vibe" tag="LINUX DESKTOP · RELEASING SHORTLY" %}
-  {% assign mv = site.data.climin_ai.products | where: "id", "mothership-vibe" | first %}
+  {% include v2/section-head.html index="03" title="Mothership Vibe" tag="DEB · RPM · PKG.TAR.ZST" %}
+  {% assign mv = site.data.download_products | where: "id", "msv" | first %}
+  {% assign mv_m = site.data.release_manifest.projects | where: "id", "msv" | first %}
   <div class="bp-grid bp-cols-2">
-    <div class="bp-cell">
-      <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;">
-        <img src="{{ mv.logo | relative_url }}" alt="Mothership Vibe logo" width="48" height="48" style="object-fit:contain;border:1px solid var(--line);padding:4px;">
-        <div>
-          <h2 class="zv-card-title" style="margin:0;">{{ mv.name }}</h2>
-          <span class="pill pill-accent-2">Releasing Shortly · {{ mv.version }} · {{ mv.license }}</span>
+    <a class="zv-card" href="{{ mv.download_url | relative_url }}">
+      <div class="zv-card-bar"></div>
+      <div class="zv-card-head">
+        <span class="zv-card-idx">08</span>
+        <span class="hud-label text-faint">{% if mv_m.latest.tag_name %}{{ mv_m.latest.tag_name }}{% else %}In Dev{% endif %}</span>
+      </div>
+      <div class="zv-card-body">
+        <div style="display:flex;align-items:center;gap:0.85rem;">
+          <img src="{{ mv.logo | relative_url }}" alt="Mothership Vibe logo" width="52" height="52" style="object-fit:contain;border:1px solid var(--line);padding:4px;background:var(--bg);">
+          <div>
+            <h2 class="zv-card-title">{{ mv.name }}</h2>
+            <span class="hud-label text-faint">{{ mv.license }} · Linux Desktop Agent Force</span>
+          </div>
+        </div>
+        <p class="zv-card-desc">{{ mv.description }}</p>
+        <div class="pill-row">
+          <span class="pill">DEB</span>
+          <span class="pill">RPM</span>
+          <span class="pill">Arch</span>
+          {% if mv_m.latest.prerelease %}<span class="pill pill-accent-2">Beta</span>{% elsif mv_m.latest %}<span class="pill pill-accent">Stable</span>{% endif %}
+        </div>
+        <div class="zv-card-foot">
+          <span class="hud-label text-accent">Open Download Page ↗</span>
+          <span class="hud-label text-faint">SHA-256</span>
         </div>
       </div>
-      <p class="zv-card-desc" style="margin-bottom:1rem;">{{ mv.summary }}</p>
+    </a>
+    <div class="bp-cell bp-cell-raised" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+      <span class="hud-label eyebrow-accent">Automated GitHub Releases</span>
+      <h3 class="zv-card-title" style="margin:0;">Native packages synced daily at 06:00 AM IST</h3>
+      <p class="zv-card-desc" style="margin:0;">Pulls official <code>.deb</code>, <code>.rpm</code>, and <code>.pkg.tar.zst</code> builds directly from <code>climin-ai/mothership-vibe</code> with verified SHA-256 hashes and distro install commands.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="{{ mv.url | relative_url }}">Overview &amp; Safety →</a>
-        <a class="btn" href="{{ mv.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+        <a class="btn btn-primary" href="{{ mv.download_url | relative_url }}">Download {% if mv_m.latest.tag_name %}{{ mv_m.latest.tag_name }}{% else %}Packages{% endif %} ↗</a>
+        <a class="btn" href="{{ mv.project_url | relative_url }}">Overview &amp; Safety →</a>
+        <a class="btn" href="https://github.com/{{ mv.repo }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
-    </div>
-    <div class="bp-cell bp-cell-sunken" style="display:flex;flex-direction:column;justify-content:center;gap:0.85rem;">
-      {% include v2/copy-box.html label="Build from source (packages releasing shortly)" code="git clone https://github.com/climin-ai/mothership-vibe.git
-cd mothership-vibe && pnpm install && pnpm build:web" %}
-      <span class="hud-label text-faint">Native Linux packages (.deb, .rpm, AppImage, PKGBUILD) planned after M1.</span>
     </div>
   </div>
 </section>

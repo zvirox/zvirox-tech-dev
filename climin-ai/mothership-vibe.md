@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mothership Vibe — Linux Desktop AI Coding Agent with Multi-Agent Force"
-description: "Mothership Vibe v0.1.0 (MIT, in development): native Linux Tauri 2 + Go + Python + React 19 AI coding agent with local-folder workspaces, kernel sandboxing, and a parallel Coordinator + Workers Force."
+description: "Mothership Vibe (MIT): native Linux Tauri 2 + Go + Python + React 19 AI coding agent with local-folder workspaces, kernel sandboxing, and a parallel Coordinator + Workers Force. Native .deb, .rpm, and .pkg.tar.zst packages."
 permalink: /climin-ai/mothership-vibe/
 rail:
   - { id: "top", label: "Top" }
@@ -12,22 +12,28 @@ rail:
 ---
 
 {% assign mv = site.data.climin_ai.products | where: "id", "mothership-vibe" | first %}
+{% assign mv_rel = site.data.release_manifest.projects | where: "id", "msv" | first %}
+{% assign mv_tag = mv_rel.latest.tag_name | default: mv.version %}
 
 <section id="top" class="page-hero">
   <div class="page-hero-split">
     <div>
       <div class="pill-row">
-        <span class="pill pill-accent">v0.1.0 · MIT</span>
-        <span class="pill pill-accent-2">In Development · M0–M1 ✓</span>
+        <span class="pill pill-accent">{{ mv_tag }} · MIT</span>
+        {% if mv_rel.latest.prerelease %}
+          <span class="pill pill-accent-2">Beta</span>
+        {% elsif mv_rel.latest %}
+          <span class="pill pill-accent">Stable</span>
+        {% endif %}
         <span class="pill">Linux Wayland &amp; X11</span>
       </div>
       <h1 class="font-display page-title">Mothership <span class="font-serif-em">Vibe.</span></h1>
       <p class="page-lead">{{ mv.summary }}</p>
       <p class="hud-label text-muted" style="margin-bottom:1.5rem;">
-        Desktop sibling of Mothership Code. Screenshots are still pending final UI polish — below is the live architecture, safety contract, and source build guide.
+        Desktop sibling of Mothership Code. Native <code>.deb</code>, <code>.rpm</code>, and <code>.pkg.tar.zst</code> packages sync daily from GitHub Releases with SHA-256 checksums.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#source">Build From Source ↓</a>
+        <a class="btn btn-primary" href="{{ '/downloads/msv/' | relative_url }}">Download {{ mv_tag }} ↗</a>
         <a class="btn" href="{{ mv.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
         <a class="btn" href="{{ '/climin-ai/mothership-code/' | relative_url }}">Compare w/ Code →</a>
       </div>
@@ -118,7 +124,7 @@ rail:
       <tr><td>Web UI</td><td>React 19 + Vite + Tailwind CSS 4 + shadcn/ui</td><td><span class="pill pill-accent">Complete</span></td></tr>
       <tr><td>Automation</td><td>Python 3.12+ FastAPI (<code>/next</code> PLAN.md workflows)</td><td><span class="pill">In Progress</span></td></tr>
       <tr><td>Cockpit &amp; Vibe Mode</td><td>Guided idea → plan → build → preview → ship</td><td><span class="pill pill-accent-2">Planned (Phase 7)</span></td></tr>
-      <tr><td>Linux Packages</td><td><code>.deb</code>, <code>.rpm</code>, AppImage, PKGBUILD</td><td><span class="pill pill-accent-2">Planned Post-M1</span></td></tr>
+      <tr><td>Linux Packages</td><td><code>.deb</code>, <code>.rpm</code>, <code>.pkg.tar.zst</code> (AppImage/Flatpak/AUR deprecated)</td><td><span class="pill pill-accent">Live ({{ mv_tag }})</span></td></tr>
     </tbody>
   </table>
 </div>

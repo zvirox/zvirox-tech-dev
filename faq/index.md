@@ -219,8 +219,8 @@ rail:
     <div class="faq-body">Mothership Code runs in a browser on your VPS. Mothership Vibe is its native Linux desktop sibling (Tauri 2 + Go + Python + React 19) that opens local folders and coordinates a parallel multi-agent Force across isolated git worktrees.</div>
   </details>
   <details class="faq-item">
-    <summary>When will packaged installers for Mothership Vibe be ready?</summary>
-    <div class="faq-body">M0 and M1 foundations are complete and source builds work today on Linux. Native <code>.deb</code>, <code>.rpm</code>, AppImage, and PKGBUILD packages are planned after M1.</div>
+    <summary>Where do I download packaged installers for Mothership Vibe?</summary>
+    <div class="faq-body">Official native <code>.deb</code>, <code>.rpm</code>, and <code>.pkg.tar.zst</code> packages are available on the <a class="text-accent" href="{{ '/downloads/msv/' | relative_url }}">Mothership Vibe download page</a>, synced daily from GitHub Releases at 06:00 AM IST with SHA-256 checksums. AppImage, Flatpak, and AUR builds are deprecated.</div>
   </details>
 </section>
 

@@ -27,8 +27,9 @@ rail:
     </div>
 
     <!-- 8-Tile Icon Dock (4x2) -->
+    {% assign suite_products = site.data.download_products | where_exp: "p", "p.category != 'climin-ai'" %}
     <div class="icon-dock" aria-label="Quick app jumps">
-      {% for product in site.data.download_products %}
+      {% for product in suite_products %}
       <a class="icon-dock-item" href="{{ product.project_url | relative_url }}">
         {% if product.logo %}
           <img src="{{ product.logo | relative_url }}" alt="{{ product.name }}" width="42" height="42">
@@ -48,7 +49,7 @@ rail:
 
 {% include v2/section-head.html id="lineup" index="01" title="Full Lineup" tag="PICK AN APP TO EXPLORE" %}
 <div id="lineup" class="bp-grid bp-cols-4" data-reveal-group>
-  {% for product in site.data.download_products %}
+  {% for product in suite_products %}
     {% assign manifest_p = site.data.release_manifest.projects | where: "id", product.id | first %}
     {% assign idx_num = forloop.index | prepend: '00' | slice: -2, 2 %}
     <a class="zv-card" href="{{ product.project_url | relative_url }}">

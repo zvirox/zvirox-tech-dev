@@ -34,7 +34,7 @@
       <div style="font-family:var(--font-mono);font-size:0.95rem;color:var(--accent-ink);">
         {% if mp.latest %}{{ mp.latest.tag_name }} ({{ mp.latest.published_at | date: "%Y-%m-%d" }}){% else %}No public release yet{% endif %}
       </div>
-      {% if product.category == 'linux' %}
+      {% if product.category == 'linux' or product.id == 'msv' %}
       <a class="btn btn-sm" href="{{ '/linux/' | relative_url }}" style="margin-top:0.5rem;width:fit-content;">Distro Install Commands →</a>
       {% endif %}
     </div>

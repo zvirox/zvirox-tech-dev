@@ -43,6 +43,7 @@ rail:
 </section>
 
 {% include v2/section-head.html id="products" index="01" title="Three Products" tag="SELECT A COMPONENT" %}
+{% assign msv_rel = site.data.release_manifest.projects | where: "id", "msv" | first %}
 <div id="products" class="bp-grid bp-cols-3" data-reveal-group>
   {% for cp in site.data.climin_ai.products %}
   <a class="zv-card" href="{{ cp.url | relative_url }}">
@@ -65,7 +66,7 @@ rail:
       {% else %}
         <div class="zv-media-blueprint">
           <span class="hud-label text-faint">Tauri 2 + Go + Python</span>
-          <span class="pill pill-accent">M0–M1 ✓ · M2+ WIP</span>
+          <span class="pill pill-accent">{{ msv_rel.latest.tag_name | default: cp.version }} · DEB · RPM · Arch</span>
         </div>
       {% endif %}
     </div>
@@ -86,7 +87,7 @@ rail:
       </div>
       <div class="zv-card-foot">
         <span class="hud-label text-accent">Open page ↗</span>
-        <span class="hud-label text-faint">{{ cp.version }}</span>
+        <span class="hud-label text-faint">{% if cp.id == 'mothership-vibe' %}{{ msv_rel.latest.tag_name | default: cp.version }}{% else %}{{ cp.version }}{% endif %}</span>
       </div>
     </div>
   </a>
@@ -147,7 +148,7 @@ rail:
         <td><strong><a href="{{ '/climin-ai/mothership-vibe/' | relative_url }}" class="text-accent">Mothership Vibe</a></strong></td>
         <td>Your Linux Desktop (Tauri 2)</td>
         <td>Local folders + multi-agent Coordinator/Workers Force in git worktrees</td>
-        <td><span class="pill">M0–M1 ✓ · WIP</span></td>
+        <td><span class="pill pill-accent">{{ msv_rel.latest.tag_name | default: "v0.4.0" }} Ready</span></td>
         <td>MIT</td>
       </tr>
     </tbody>

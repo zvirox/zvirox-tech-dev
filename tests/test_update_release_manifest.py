@@ -26,6 +26,7 @@ class TestUpdateReleaseManifest(unittest.TestCase):
         self.atp_product = next(p for p in self.products if p["id"] == "atp")
         self.nwp_product = next(p for p in self.products if p["id"] == "nwp")
         self.ytf_product = next(p for p in self.products if p["id"] == "ytf")
+        self.msv_product = next(p for p in self.products if p["id"] == "msv")
 
     def test_draft_exclusion(self):
         with open(self.fixtures_dir / "prerelease_and_draft.json", "r", encoding="utf-8") as f:
@@ -92,15 +93,62 @@ class TestUpdateReleaseManifest(unittest.TestCase):
         self.assertEqual(detect_release_channel("v1.0.0-rc.1", True), "rc")
         self.assertEqual(detect_release_channel("v0.0.3", False), "stable")
 
-    def test_seven_products_catalog_structure(self):
-        self.assertEqual(len(self.products), 7)
+    def test_products_catalog_structure(self):
+        self.assertEqual(len(self.products), 8)
         linux_apps = [p for p in self.products if p["category"] == "linux"]
         android_apps = [p for p in self.products if p["category"] == "android"]
+        climin_apps = [p for p in self.products if p["category"] == "climin-ai"]
         self.assertEqual(len(linux_apps), 6)
         self.assertEqual(len(android_apps), 1)
+        self.assertEqual(len(climin_apps), 1)
         for app in linux_apps:
             self.assertTrue(app["logo"])
         self.assertEqual(android_apps[0]["logo"], "/assets/images/logos/your-tv-friend.png")
+        self.assertEqual(climin_apps[0]["id"], "msv")
+        self.assertEqual(climin_apps[0]["repo"], "climin-ai/mothership-vibe")
+        self.assertEqual(climin_apps[0]["download_url"], "/downloads/msv/")
+
+    def test_mothership_vibe_asset_matching(self):
+        sample_release = [
+            {
+                "tag_name": "v0.4.0",
+                "name": "v0.4.0",
+                "draft": False,
+                "prerelease": False,
+                "published_at": "2026-12-24T15:21:48Z",
+                "html_url": "https://github.com/climin-ai/mothership-vibe/releases/tag/v0.4.0",
+                "body": "Native Linux packages",
+                "assets": [
+                    {
+                        "name": "mothership-vibe_0.4.0_amd64.deb",
+                        "size": 32665404,
+                        "browser_download_url": "https://github.com/climin-ai/mothership-vibe/releases/download/v0.4.0/mothership-vibe_0.4.0_amd64.deb",
+                        "digest": "sha256:5b8ea9729b3aec5d64273a4171d5da646a1a13c7c68f0103bc732e3ca33d4525"
+                    },
+                    {
+                        "name": "mothership-vibe-0.4.0-1.x86_64.rpm",
+                        "size": 33238762,
+                        "browser_download_url": "https://github.com/climin-ai/mothership-vibe/releases/download/v0.4.0/mothership-vibe-0.4.0-1.x86_64.rpm",
+                        "digest": "sha256:46d7a8efe0053560dbaf97bb12a70b446b517f09edc45708e925bbf5c8703243"
+                    },
+                    {
+                        "name": "mothership-vibe-0.4.0-1-x86_64.pkg.tar.zst",
+                        "size": 32420911,
+                        "browser_download_url": "https://github.com/climin-ai/mothership-vibe/releases/download/v0.4.0/mothership-vibe-0.4.0-1-x86_64.pkg.tar.zst",
+                        "digest": "sha256:c1fcdb82649ae6e7e0e52910fb7f4f94eb0942c0f3a00b7abd762a774efdeac9"
+                    }
+                ]
+            }
+        ]
+        normalized = normalize_project(self.msv_product, sample_release)
+        self.assertEqual(normalized["status"], "available")
+        self.assertEqual(normalized["latest"]["tag_name"], "v0.4.0")
+        self.assertFalse(normalized["latest"]["prerelease"])
+        self.assertEqual(normalized["latest"]["release_channel"], "stable")
+        asset_ids = [a["rule_id"] for a in normalized["latest"]["assets"]]
+        self.assertEqual(asset_ids, ["deb", "rpm", "arch"])
+        for a in normalized["latest"]["assets"]:
+            self.assertEqual(len(a["sha256"]), 64)
 
     def test_checksum_extraction(self):
         asset = {

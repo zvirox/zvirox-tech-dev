@@ -20,7 +20,8 @@ permalink: /sitemap/
     <h2 class="hud-label text-accent" style="margin:0 0 0.85rem;">1. Zvirox Apps Suite</h2>
     <ul class="footer-list">
       <li><a href="{{ '/projects/' | relative_url }}">All Projects Overview</a></li>
-      {% for p in site.data.download_products %}
+      {% assign suite_products = site.data.download_products | where_exp: "p", "p.category != 'climin-ai'" %}
+      {% for p in suite_products %}
       <li><a href="{{ p.project_url | relative_url }}">{{ p.name }}</a></li>
       {% endfor %}
       <li><a href="{{ '/projects/cet/' | relative_url }}">Capture Event Track (CET)</a></li>
@@ -35,7 +36,8 @@ permalink: /sitemap/
       <li><a href="{{ '/climin-ai/' | relative_url }}">Climin AI Hub</a></li>
       <li><a href="{{ '/climin-ai/gateway/' | relative_url }}">Climin AI Gateway (Soon)</a></li>
       <li><a href="{{ '/climin-ai/mothership-code/' | relative_url }}">Mothership Code (v1.0.0)</a></li>
-      <li><a href="{{ '/climin-ai/mothership-vibe/' | relative_url }}">Mothership Vibe (v0.1.0)</a></li>
+      {% assign msv_map_rel = site.data.release_manifest.projects | where: "id", "msv" | first %}
+      <li><a href="{{ '/climin-ai/mothership-vibe/' | relative_url }}">Mothership Vibe ({{ msv_map_rel.latest.tag_name | default: "v0.4.0" }})</a></li>
     </ul>
   </div>
 

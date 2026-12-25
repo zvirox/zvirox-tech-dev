@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T06:32:48Z",
+  "generated_at": "2026-12-25T04:27:58Z",
   "projects": [
     {
       "id": "sc",
@@ -618,6 +618,100 @@
           "name": "Climin UI v0.0.1 (Stable Release)",
           "published_at": "2026-10-25T17:28:37Z",
           "html_url": "https://github.com/zvirox/your-tv-friend/releases/tag/v0.0.1",
+          "prerelease": false,
+          "release_channel": "stable"
+        }
+      ]
+    },
+    {
+      "id": "msv",
+      "name": "Mothership Vibe",
+      "category": "climin-ai",
+      "logo": "/assets/images/logos/mothership-vibe.png",
+      "repo": "climin-ai/mothership-vibe",
+      "project_url": "/climin-ai/mothership-vibe/",
+      "download_url": "/downloads/msv/",
+      "releases_url": "https://github.com/climin-ai/mothership-vibe/releases",
+      "status": "available",
+      "latest": {
+        "tag_name": "v0.4.0",
+        "name": "v0.4.0",
+        "published_at": "2026-12-24T15:21:48Z",
+        "html_url": "https://github.com/climin-ai/mothership-vibe/releases/tag/v0.4.0",
+        "prerelease": false,
+        "release_channel": "stable",
+        "summary": "Installation Download the package matching your distribution from the assets below: Ubuntu / Debian / Pop!_OS / Linux Mint ```bash sudo apt install ./mothership-vibe_0.4.0_amd64.deb ``` Fedora / RHEL / openSUSE ```bash sudo dnf install ./mo...",
+        "assets": [
+          {
+            "rule_id": "deb",
+            "label": "DEB Package",
+            "platform": "Debian / Ubuntu / Mint / Pop!_OS",
+            "icon": "package",
+            "name": "mothership-vibe_0.4.0_amd64.deb",
+            "size": 32665404,
+            "browser_download_url": "https://github.com/climin-ai/mothership-vibe/releases/download/v0.4.0/mothership-vibe_0.4.0_amd64.deb",
+            "sha256": "5b8ea9729b3aec5d64273a4171d5da646a1a13c7c68f0103bc732e3ca33d4525"
+          },
+          {
+            "rule_id": "rpm",
+            "label": "RPM Package",
+            "platform": "Fedora / RHEL / openSUSE",
+            "icon": "package",
+            "name": "mothership-vibe-0.4.0-1.x86_64.rpm",
+            "size": 33238762,
+            "browser_download_url": "https://github.com/climin-ai/mothership-vibe/releases/download/v0.4.0/mothership-vibe-0.4.0-1.x86_64.rpm",
+            "sha256": "46d7a8efe0053560dbaf97bb12a70b446b517f09edc45708e925bbf5c8703243"
+          },
+          {
+            "rule_id": "arch",
+            "label": "Arch Package",
+            "platform": "Arch Linux / Manjaro / CachyOS",
+            "icon": "box",
+            "name": "mothership-vibe-0.4.0-1-x86_64.pkg.tar.zst",
+            "size": 32420911,
+            "browser_download_url": "https://github.com/climin-ai/mothership-vibe/releases/download/v0.4.0/mothership-vibe-0.4.0-1-x86_64.pkg.tar.zst",
+            "sha256": "c1fcdb82649ae6e7e0e52910fb7f4f94eb0942c0f3a00b7abd762a374efdeac9"
+          }
+        ]
+      },
+      "history": [
+        {
+          "tag_name": "v0.4.0",
+          "name": "v0.4.0",
+          "published_at": "2026-12-24T15:21:48Z",
+          "html_url": "https://github.com/climin-ai/mothership-vibe/releases/tag/v0.4.0",
+          "prerelease": false,
+          "release_channel": "stable"
+        },
+        {
+          "tag_name": "v0.3.4",
+          "name": "v0.3.4",
+          "published_at": "2026-12-23T12:32:07Z",
+          "html_url": "https://github.com/climin-ai/mothership-vibe/releases/tag/v0.3.4",
+          "prerelease": false,
+          "release_channel": "stable"
+        },
+        {
+          "tag_name": "v0.3.3",
+          "name": "v0.3.3",
+          "published_at": "2026-12-23T08:15:14Z",
+          "html_url": "https://github.com/climin-ai/mothership-vibe/releases/tag/v0.3.3",
+          "prerelease": false,
+          "release_channel": "stable"
+        },
+        {
+          "tag_name": "v0.3.2",
+          "name": "v0.3.2",
+          "published_at": "2026-12-23T04:44:57Z",
+          "html_url": "https://github.com/climin-ai/mothership-vibe/releases/tag/v0.3.2",
+          "prerelease": false,
+          "release_channel": "stable"
+        },
+        {
+          "tag_name": "v0.3.1",
+          "name": "v0.3.1",
+          "published_at": "2026-12-22T12:08:59Z",
+          "html_url": "https://github.com/climin-ai/mothership-vibe/releases/tag/v0.3.1",
           "prerelease": false,
           "release_channel": "stable"
         }
