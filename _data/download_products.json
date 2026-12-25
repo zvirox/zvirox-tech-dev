@@ -18,21 +18,21 @@
         "label": "DEB Package",
         "platform": "Debian / Ubuntu / Mint / Pop!_OS",
         "icon": "package",
-        "pattern": "^.*_amd64\\.deb$"
+        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
       },
       {
         "id": "rpm",
         "label": "RPM Package",
         "platform": "Fedora / RHEL / openSUSE",
         "icon": "package",
-        "pattern": "^.*\\.x86_64\\.rpm$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
       },
       {
         "id": "arch",
         "label": "Arch Package",
         "platform": "Arch Linux / Manjaro / CachyOS",
         "icon": "box",
-        "pattern": "^.*\\.pkg\\.tar\\.zst$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
       }
     ],
     "checksum_patterns": [
@@ -60,21 +60,21 @@
         "label": "DEB Package",
         "platform": "Debian / Ubuntu / Mint / Pop!_OS",
         "icon": "package",
-        "pattern": "^.*_amd64\\.deb$"
+        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
       },
       {
         "id": "rpm",
         "label": "RPM Package",
         "platform": "Fedora / RHEL / openSUSE",
         "icon": "package",
-        "pattern": "^.*\\.x86_64\\.rpm$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
       },
       {
         "id": "arch",
         "label": "Arch Package",
         "platform": "Arch Linux / Manjaro / CachyOS",
         "icon": "box",
-        "pattern": "^.*\\.pkg\\.tar\\.zst$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
       }
     ],
     "checksum_patterns": [
@@ -102,21 +102,21 @@
         "label": "DEB Package",
         "platform": "Debian / Ubuntu / Mint / Pop!_OS",
         "icon": "package",
-        "pattern": "^.*_amd64\\.deb$"
+        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
       },
       {
         "id": "rpm",
         "label": "RPM Package",
         "platform": "Fedora / RHEL / openSUSE",
         "icon": "package",
-        "pattern": "^.*\\.x86_64\\.rpm$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
       },
       {
         "id": "arch",
         "label": "Arch Package",
         "platform": "Arch Linux / Manjaro / CachyOS",
         "icon": "box",
-        "pattern": "^.*\\.pkg\\.tar\\.zst$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
       }
     ],
     "checksum_patterns": [
@@ -144,21 +144,21 @@
         "label": "DEB Package",
         "platform": "Debian / Ubuntu / Mint / Pop!_OS",
         "icon": "package",
-        "pattern": "^.*_amd64\\.deb$"
+        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
       },
       {
         "id": "rpm",
         "label": "RPM Package",
         "platform": "Fedora / RHEL / openSUSE",
         "icon": "package",
-        "pattern": "^.*\\.x86_64\\.rpm$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
       },
       {
         "id": "arch",
         "label": "Arch Package",
         "platform": "Arch Linux / Manjaro / CachyOS",
         "icon": "box",
-        "pattern": "^.*\\.pkg\\.tar\\.zst$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
       }
     ],
     "checksum_patterns": [
@@ -186,21 +186,21 @@
         "label": "DEB Package",
         "platform": "Debian / Ubuntu / Mint / Pop!_OS",
         "icon": "package",
-        "pattern": "^.*_amd64\\.deb$"
+        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
       },
       {
         "id": "rpm",
         "label": "RPM Package",
         "platform": "Fedora / RHEL / openSUSE",
         "icon": "package",
-        "pattern": "^.*\\.x86_64\\.rpm$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
       },
       {
         "id": "arch",
         "label": "Arch Package",
         "platform": "Arch Linux / Manjaro / CachyOS",
         "icon": "box",
-        "pattern": "^.*\\.pkg\\.tar\\.zst$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
       }
     ],
     "checksum_patterns": [
@@ -228,21 +228,21 @@
         "label": "DEB Package",
         "platform": "Debian / Ubuntu / Mint / Pop!_OS",
         "icon": "package",
-        "pattern": "^.*_amd64\\.deb$"
+        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
       },
       {
         "id": "rpm",
         "label": "RPM Package",
         "platform": "Fedora / RHEL / openSUSE",
         "icon": "package",
-        "pattern": "^.*\\.x86_64\\.rpm$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
       },
       {
         "id": "arch",
         "label": "Arch Package",
         "platform": "Arch Linux / Manjaro / CachyOS",
         "icon": "box",
-        "pattern": "^.*\\.pkg\\.tar\\.zst$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
       }
     ],
     "checksum_patterns": [
@@ -270,7 +270,7 @@
         "label": "Android APK Installer",
         "platform": "Android TV & Google TV 8.0+",
         "icon": "smartphone",
-        "pattern": "^(Your-UI-v.*\\.apk|app-release\\.apk)$"
+        "pattern": "^(Your-UI-v[A-Za-z0-9._+-]+\\.apk|app-release\\.apk)$"
       }
     ],
     "checksum_patterns": [
@@ -298,21 +298,21 @@
         "label": "DEB Package",
         "platform": "Debian / Ubuntu / Mint / Pop!_OS",
         "icon": "package",
-        "pattern": "^.*_amd64\\.deb$"
+        "pattern": "^[A-Za-z0-9._+-]+_amd64\\.deb$"
       },
       {
         "id": "rpm",
         "label": "RPM Package",
         "platform": "Fedora / RHEL / openSUSE",
         "icon": "package",
-        "pattern": "^.*\\.x86_64\\.rpm$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.x86_64\\.rpm$"
       },
       {
         "id": "arch",
         "label": "Arch Package",
         "platform": "Arch Linux / Manjaro / CachyOS",
         "icon": "box",
-        "pattern": "^.*\\.pkg\\.tar\\.zst$"
+        "pattern": "^[A-Za-z0-9._+-]+\\.pkg\\.tar\\.zst$"
       }
     ],
     "checksum_patterns": [

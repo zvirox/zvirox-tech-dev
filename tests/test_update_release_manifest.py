@@ -222,6 +222,73 @@ class TestUpdateReleaseManifest(unittest.TestCase):
         }
         self.assertIsNone(extract_checksum(asset_short, []))
 
+    def test_reject_non_github_asset_url_and_bad_html_url(self):
+        untrusted_release = [
+            {
+                "id": 1001,
+                "tag_name": "v1.2.3",
+                "name": "Untrusted Host Release",
+                "draft": False,
+                "prerelease": False,
+                "published_at": "2026-12-01T00:00:00Z",
+                "html_url": "https://evil.example/fake-release",
+                "body": "Test release",
+                "assets": [
+                    {
+                        "name": "mothership-vibe_1.2.3_amd64.deb",
+                        "size": 1000,
+                        "browser_download_url": "https://evil.example/mothership-vibe_1.2.3_amd64.deb"
+                    }
+                ]
+            }
+        ]
+        normalized = normalize_project(self.msv_product, untrusted_release)
+        self.assertEqual(len(normalized["latest"]["assets"]), 0)
+        self.assertEqual(normalized["latest"]["html_url"], "https://github.com/climin-ai/mothership-vibe/releases")
+        self.assertEqual(normalized["history"][0]["html_url"], "https://github.com/climin-ai/mothership-vibe/releases")
+
+    def test_reject_unsafe_asset_filenames(self):
+        bad_release = [
+            {
+                "id": 1002,
+                "tag_name": "v1.2.4",
+                "name": "Unsafe Filename Release",
+                "draft": False,
+                "prerelease": False,
+                "published_at": "2026-12-02T00:00:00Z",
+                "html_url": "https://github.com/climin-ai/mothership-vibe/releases/tag/v1.2.4",
+                "body": "Test release",
+                "assets": [
+                    {
+                        "name": "evil;id_amd64.deb",
+                        "size": 1000,
+                        "browser_download_url": "https://github.com/climin-ai/mothership-vibe/releases/download/v1.2.4/evil;id_amd64.deb"
+                    },
+                    {
+                        "name": "$(whoami).x86_64.rpm",
+                        "size": 1000,
+                        "browser_download_url": "https://github.com/climin-ai/mothership-vibe/releases/download/v1.2.4/$(whoami).x86_64.rpm"
+                    },
+                    {
+                        "name": "bad..name.pkg.tar.zst",
+                        "size": 1000,
+                        "browser_download_url": "https://github.com/climin-ai/mothership-vibe/releases/download/v1.2.4/bad..name.pkg.tar.zst"
+                    }
+                ]
+            }
+        ]
+        normalized = normalize_project(self.msv_product, bad_release)
+        self.assertEqual(len(normalized["latest"]["assets"]), 0)
+
+    def test_sanitize_release_notes_malformed_html(self):
+        raw = "<script src='x'>alert(1)</script ><style>body{display:none}</style><img src=x onerror=alert(1)>## Changes\n* Safe fix<unclosed"
+        cleaned = sanitize_release_notes(raw)
+        self.assertNotIn("alert", cleaned)
+        self.assertNotIn("display:none", cleaned)
+        self.assertNotIn("<", cleaned)
+        self.assertNotIn(">", cleaned)
+        self.assertIn("Safe fix", cleaned)
+
     def test_atomic_write_success(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             manifest_file = Path(tmpdir) / "release_manifest.json"

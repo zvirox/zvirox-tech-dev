@@ -56,8 +56,13 @@ defaults:
 
 exclude:
   - verge-analysis/
+  - zvirox.in-audit/
+  - zvirox.in-audit-2026-11-11/
+  - ztd/
+  - .impeccable/
   - tests/
   - scripts/
+  - .venv/
   - plan.md
   - PROJECTS_PORTFOLIO_REPORT.md
   - UI_FIXES_SUMMARY.md

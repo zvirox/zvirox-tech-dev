@@ -2,6 +2,13 @@ _site/
 .jekyll-cache/
 .sass-cache/
 .superpowers/
+.venv/
+.env
+.env.*
 __pycache__/
 *.pyc
 .DS_Store
+zvirox.in-audit/
+zvirox.in-audit-2026-11-11/
+ztd/
+.impeccable/

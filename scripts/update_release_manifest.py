@@ -9,6 +9,7 @@ Runs at build time in CI or locally. 100% Python standard library.
 
 import argparse
 import datetime
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -23,6 +24,33 @@ USER_AGENT = "Zvirox-Downloads-Manifest/1.0 (+https://zvirox.in)"
 ROOT_DIR = Path(__file__).parent.parent
 DEFAULT_PRODUCTS_FILE = ROOT_DIR / "_data" / "download_products.json"
 DEFAULT_MANIFEST_FILE = ROOT_DIR / "_data" / "release_manifest.json"
+SAFE_ASSET_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]*$")
+
+
+class _StripHTMLParser(HTMLParser):
+    """Extracts plain text while discarding HTML tags and script/style bodies."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._skip_depth = 0
+        self._parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        if tag.lower() in ("script", "style"):
+            self._skip_depth += 1
+        elif tag.lower() in ("br", "p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6"):
+            self._parts.append(" ")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() in ("script", "style") and self._skip_depth > 0:
+            self._skip_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth == 0:
+            self._parts.append(data)
+
+    def get_text(self) -> str:
+        return "".join(self._parts)
 
 
 def fetch_releases(repo: str, per_page: int = 10) -> list[dict]:
@@ -73,16 +101,18 @@ def fetch_releases(repo: str, per_page: int = 10) -> list[dict]:
 
 def sanitize_release_notes(body: str | None, max_length: int = 240) -> str:
     """
-    Strips raw HTML tags, dangerous scripts, markdown headings and URLs,
-    leaving a clean, safe, plain-text summary suitable for the UI.
+    Parses and strips HTML using stdlib HTMLParser (skipping script/style bodies),
+    removes markdown headings and URLs, and returns a safe plain-text summary.
     """
     if not body:
         return "Latest release with performance improvements and bug fixes."
 
-    # Remove script tags and contents
-    text = re.sub(r"<script.*?>.*?</script>", "", body, flags=re.DOTALL | re.IGNORECASE)
-    # Remove HTML tags
-    text = re.sub(r"<[^>]+>", " ", text)
+    parser = _StripHTMLParser()
+    parser.feed(body)
+    parser.close()
+    text = parser.get_text()
+    # Strip any stray angle brackets left from malformed HTML fragments
+    text = text.replace("<", "").replace(">", "")
     # Remove markdown links [text](url) -> text
     text = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", text)
     # Remove URLs
@@ -176,15 +206,20 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
     # Match assets
     matched_assets = []
     raw_assets = latest_release.get("assets", [])
+    allowed_download_prefix = f"https://github.com/{product['repo']}/releases/download/"
+    allowed_release_prefix = f"https://github.com/{product['repo']}/releases/"
 
     for rule in product.get("asset_rules", []):
         pattern = re.compile(rule["pattern"], re.IGNORECASE)
         for raw in raw_assets:
             name = raw.get("name", "")
+            # Security: reject filenames containing whitespace, path traversal, or shell/HTML metacharacters
+            if not SAFE_ASSET_NAME_RE.match(name) or ".." in name:
+                continue
             if pattern.search(name):
                 download_url = raw.get("browser_download_url", "")
-                # Security: Require strict https:// scheme on all asset URLs
-                if not download_url.startswith("https://"):
+                # Security: pin download URLs strictly to this repository's GitHub Releases download path
+                if not download_url.startswith(allowed_download_prefix):
                     continue
                 sha256 = extract_checksum(raw, raw_assets)
                 matched_assets.append({
@@ -203,7 +238,7 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
     history = []
     for rel in published[:5]:
         rel_url = rel.get("html_url", "")
-        if not rel_url.startswith("https://"):
+        if not rel_url.startswith(allowed_release_prefix):
             rel_url = releases_url
         rel_tag = rel.get("tag_name", "")
         rel_pre = bool(rel.get("prerelease", False))
@@ -217,7 +252,7 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
         })
 
     latest_html_url = latest_release.get("html_url", "")
-    if not latest_html_url.startswith("https://"):
+    if not latest_html_url.startswith(allowed_release_prefix):
         latest_html_url = releases_url
     latest_tag = latest_release.get("tag_name", "")
     latest_pre = bool(latest_release.get("prerelease", False))

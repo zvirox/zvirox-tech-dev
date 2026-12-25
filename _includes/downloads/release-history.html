@@ -13,14 +13,14 @@
             {% include downloads/release-badge.html channel=rel.release_channel prerelease=rel.prerelease tag_name=rel.tag_name size="sm" %}
             <span class="zv-history-date">{{ rel.published_at | slice: 0, 10 }}</span>
           </div>
-          <a href="{{ rel.html_url }}" target="_blank" rel="noopener noreferrer" class="zv-history-link">
+          <a href="{{ rel.html_url | escape }}" target="_blank" rel="noopener noreferrer" class="zv-history-link">
             Release Notes ↗
           </a>
         </li>
         {% endfor %}
       </ul>
       <div class="zv-history-footer">
-        <a href="{{ include.releases_url }}" target="_blank" rel="noopener noreferrer" class="zv-link-subtle">
+        <a href="{{ include.releases_url | escape }}" target="_blank" rel="noopener noreferrer" class="zv-link-subtle">
           View all releases on GitHub &rarr;
         </a>
       </div>

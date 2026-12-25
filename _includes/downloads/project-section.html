@@ -47,21 +47,21 @@
   {% for asset in mp.latest.assets %}
   <div class="bp-cell" style="display:flex;flex-direction:column;gap:0.85rem;min-width:0;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-      <span class="pill pill-accent">{{ asset.label }}</span>
+      <span class="pill pill-accent">{{ asset.label | escape }}</span>
       {% if asset.size %}<span class="hud-label text-faint tabular">{{ asset.size | divided_by: 1048576 }} MB</span>{% endif %}
     </div>
-    <div class="hud-label text-muted">{{ asset.platform }}</div>
-    <div style="font-family:var(--font-mono);font-size:0.78rem;overflow-wrap:anywhere;color:var(--ink-strong);">{{ asset.name }}</div>
+    <div class="hud-label text-muted">{{ asset.platform | escape }}</div>
+    <div style="font-family:var(--font-mono);font-size:0.78rem;overflow-wrap:anywhere;color:var(--ink-strong);">{{ asset.name | escape }}</div>
     {% if asset.sha256 %}
     <div style="border-top:1px solid var(--line);padding-top:0.65rem;display:grid;gap:0.35rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
         <span class="hud-label text-faint">SHA-256</span>
-        <button type="button" class="copy-btn" data-copy="{{ asset.sha256 }}" data-copy-msg="SHA-256 copied">Copy Hash</button>
+        <button type="button" class="copy-btn" data-copy="{{ asset.sha256 | escape }}" data-copy-msg="SHA-256 copied">Copy Hash</button>
       </div>
-      <div class="hash-code">{{ asset.sha256 }}</div>
+      <div class="hash-code">{{ asset.sha256 | escape }}</div>
     </div>
     {% endif %}
-    <a class="btn btn-primary" style="margin-top:auto;" href="{{ asset.browser_download_url }}" target="_blank" rel="noopener noreferrer">Download ↗</a>
+    <a class="btn btn-primary" style="margin-top:auto;" href="{{ asset.browser_download_url | escape }}" target="_blank" rel="noopener noreferrer">Download ↗</a>
   </div>
   {% endfor %}
 </div>
@@ -87,10 +87,10 @@
     <tbody>
       {% for h in mp.history %}
       <tr>
-        <td><code>{{ h.tag_name }}</code></td>
-        <td><span class="pill{% if h.prerelease %} pill-accent-2{% else %} pill-accent{% endif %}">{{ h.release_channel | default: "release" }}</span></td>
+        <td><code>{{ h.tag_name | escape }}</code></td>
+        <td><span class="pill{% if h.prerelease %} pill-accent-2{% else %} pill-accent{% endif %}">{{ h.release_channel | default: "release" | escape }}</span></td>
         <td class="tabular">{{ h.published_at | date: "%Y-%m-%d" }}</td>
-        <td><a class="text-accent" href="{{ h.html_url }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></td>
+        <td><a class="text-accent" href="{{ h.html_url | escape }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></td>
       </tr>
       {% endfor %}
     </tbody>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; object-src 'none'; base-uri 'self';">
 
   {% seo %}
   {% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
@@ -12,23 +12,8 @@
   <link rel="apple-touch-icon" href="{{ '/assets/images/zvirox-logo.png' | relative_url }}">
   <meta name="theme-color" content="#FFFFFF">
 
-  <!-- Synchronous OS-auto theme init (zero FOUC): manual override > OS prefers-color-scheme -->
-  <script>
-    (function () {
-      var theme;
-      try {
-        theme = localStorage.getItem("zvirox-theme");
-      } catch (e) {}
-      if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
-      }
-      document.documentElement.setAttribute("data-theme", theme);
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", theme === "dark" ? "#160709" : "#FFFFFF");
-    })();
-  </script>
+  <!-- Synchronous OS-auto theme init (zero FOUC; external script keeps script-src strict) -->
+  <script src="{{ '/assets/js/theme-init.js' | relative_url }}"></script>
 
   <!-- Organization & Knowledge Graph Schema -->
   <script type="application/ld+json">
