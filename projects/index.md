@@ -27,7 +27,7 @@ rail:
     </div>
 
     <!-- 8-Tile Icon Dock (4x2) -->
-    {% assign suite_products = site.data.download_products | where_exp: "p", "p.category != 'climin-ai'" %}
+    {% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" %}
     <div class="icon-dock" aria-label="Quick app jumps">
       {% for product in suite_products %}
       <a class="icon-dock-item" href="{{ product.project_url | relative_url }}">

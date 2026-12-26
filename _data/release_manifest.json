@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T06:25:16Z",
+  "generated_at": "2026-12-26T16:26:28Z",
   "projects": [
     {
       "id": "sc",
@@ -704,6 +704,68 @@
           "name": "v0.3.1",
           "published_at": "2026-12-22T12:08:59Z",
           "html_url": "https://github.com/climin-ai/mothership-vibe/releases/tag/v0.3.1",
+          "prerelease": false,
+          "release_channel": "stable"
+        }
+      ]
+    },
+    {
+      "id": "hhh",
+      "name": "hey-hi-hello",
+      "category": "skill",
+      "logo": "/assets/images/logos/hey-hi-hello.png",
+      "repo": "zvirox/hey-hi-hello",
+      "project_url": "/skills/hey-hi-hello/",
+      "download_url": "/downloads/#skills",
+      "releases_url": "https://github.com/zvirox/hey-hi-hello/releases",
+      "status": "available",
+      "latest": {
+        "tag_name": "v1.3.0",
+        "name": "hey-hi-hello 1.3.0",
+        "published_at": "2026-12-25T06:23:28Z",
+        "html_url": "https://github.com/zvirox/hey-hi-hello/releases/tag/v1.3.0",
+        "prerelease": false,
+        "release_channel": "stable",
+        "assets": []
+      },
+      "history": [
+        {
+          "tag_name": "v1.3.0",
+          "name": "hey-hi-hello 1.3.0",
+          "published_at": "2026-12-25T06:23:28Z",
+          "html_url": "https://github.com/zvirox/hey-hi-hello/releases/tag/v1.3.0",
+          "prerelease": false,
+          "release_channel": "stable"
+        },
+        {
+          "tag_name": "v1.2.0",
+          "name": "hey-hi-hello 1.2.0",
+          "published_at": "2026-12-19T08:45:52Z",
+          "html_url": "https://github.com/zvirox/hey-hi-hello/releases/tag/v1.2.0",
+          "prerelease": false,
+          "release_channel": "stable"
+        },
+        {
+          "tag_name": "v1.1.0",
+          "name": "v1.1.0 — V2-P2 lexical ranking (next)",
+          "published_at": "2026-12-12T10:18:07Z",
+          "html_url": "https://github.com/zvirox/hey-hi-hello/releases/tag/v1.1.0",
+          "prerelease": true,
+          "release_channel": "alpha"
+        },
+        {
+          "tag_name": "v1.0.9",
+          "name": "hey-hi-hello 1.0.9",
+          "published_at": "2026-12-10T15:34:37Z",
+          "html_url": "https://github.com/zvirox/hey-hi-hello/releases/tag/v1.0.9",
+          "prerelease": false,
+          "release_channel": "stable"
+        },
+        {
+          "tag_name": "v1.0.1",
+          "name": "hey-hi-hello 1.0.1",
+          "published_at": "2026-12-09T05:30:35Z",
+          "html_url": "https://github.com/zvirox/hey-hi-hello/releases/tag/v1.0.1",
           "prerelease": false,
           "release_channel": "stable"
         }

@@ -92,7 +92,7 @@
               <span class="nav-dd-badge">ALL</span>
               <span><div class="nav-dd-title">Zvirox Apps Suite</div><div class="nav-dd-meta">6 Linux Apps · Android TV · CET Spec</div></span>
             </a>
-            {% assign suite_products = site.data.download_products | where_exp: "p", "p.category != 'climin-ai'" %}
+            {% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" %}
             {% for p in suite_products %}
             <a class="nav-dd-item" href="{{ p.project_url | relative_url }}" role="menuitem">
               {% if p.logo %}
@@ -192,7 +192,8 @@
       <div class="mobile-drawer-group">
         <a class="mobile-drawer-link" href="{{ '/' | relative_url }}"><span>Home</span><span>→</span></a>
         <a class="mobile-drawer-link" href="{{ '/projects/' | relative_url }}"><span>1. Zvirox Apps Suite</span><span>8</span></a>
-        <a class="mobile-drawer-link" href="{{ '/skills/' | relative_url }}"><span>2. Skills (hey-hi-hello)</span><span>v1.2.0</span></a>
+        {% assign hhh_nav_rel = site.data.release_manifest.projects | where: "id", "hhh" | first %}
+        <a class="mobile-drawer-link" href="{{ '/skills/' | relative_url }}"><span>2. Skills (hey-hi-hello)</span><span>{{ hhh_nav_rel.latest.tag_name | default: "v1.3.0" }}</span></a>
         <a class="mobile-drawer-link" href="{{ '/climin-ai/' | relative_url }}"><span>3. Climin AI Stack</span><span>3</span></a>
         <a class="mobile-drawer-link" href="{{ '/climin-ai/gateway/' | relative_url }}"><span class="text-muted">↳ Gateway API Spec</span><span>Soon</span></a>
         <a class="mobile-drawer-link" href="{{ '/climin-ai/mothership-code/' | relative_url }}"><span class="text-muted">↳ Mothership Code</span><span>v1.0.0</span></a>

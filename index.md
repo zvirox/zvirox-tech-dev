@@ -39,7 +39,8 @@ rail:
           <a class="nav-dd-item" href="{{ '/downloads/ytf/' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">Your TV Friend</div><div class="nav-dd-meta">Android TV APK</div></span></a>
           {% assign msv_home_rel = site.data.release_manifest.projects | where: "id", "msv" | first %}
           <a class="nav-dd-item" href="{{ '/downloads/msv/' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">Mothership Vibe</div><div class="nav-dd-meta">{{ msv_home_rel.latest.tag_name | default: "v0.4.0" }} · DEB · RPM · Arch</div></span></a>
-          <a class="nav-dd-item" href="{{ '/downloads/#skills' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">hey-hi-hello CLI</div><div class="nav-dd-meta">npm v1.2.0</div></span></a>
+          {% assign hhh_home_rel = site.data.release_manifest.projects | where: "id", "hhh" | first %}
+          <a class="nav-dd-item" href="{{ '/downloads/#skills' | relative_url }}" role="menuitem"><span><div class="nav-dd-title">hey-hi-hello CLI</div><div class="nav-dd-meta">npm {{ hhh_home_rel.latest.tag_name | default: "v1.3.0" }}</div></span></a>
         </div>
       </div>
       <a class="btn" href="{{ '/projects/' | relative_url }}">Explore Apps Suite →</a>
@@ -86,7 +87,7 @@ rail:
         <p class="zv-card-desc">Local-first utilities for AI coding agents. Led by hey-hi-hello — automatic skill discovery, lexical ranking, agent hooks, and a reversible hash-verified vault that cuts prompt bloat.</p>
         <div class="pill-row">
           <span class="pill">MIT</span>
-          <span class="pill">npm v1.2.0</span>
+          <span class="pill">npm {{ hhh_home_rel.latest.tag_name | default: "v1.3.0" }}</span>
           <span class="pill">Zero Telemetry</span>
         </div>
         <div class="zv-card-foot">
@@ -123,7 +124,7 @@ rail:
 <section id="suite" data-rail>
   {% include v2/section-head.html index="02" title="Zvirox Apps Suite" tag="PICK AN APP TO EXPLORE" %}
   <div class="bp-grid bp-cols-4" data-reveal-group>
-    {% assign suite_products = site.data.download_products | where_exp: "p", "p.category != 'climin-ai'" %}
+    {% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" %}
     {% for product in suite_products %}
       {% assign manifest_p = site.data.release_manifest.projects | where: "id", product.id | first %}
       {% assign idx_num = forloop.index | prepend: '00' | slice: -2, 2 %}
@@ -264,9 +265,11 @@ rail:
   </div>
 </section>
 
-<!-- 04 / AGENT SKILLS SPOTLIGHT (hey-hi-hello v1.2.0) -->
+<!-- 04 / AGENT SKILLS SPOTLIGHT -->
 <section id="skills" data-rail>
-  {% include v2/section-head.html index="04" title="Agent Skills" tag="HEY-HI-HELLO · V1.2.0" %}
+  {% assign hhh_spot_tag = hhh_home_rel.latest.tag_name | default: "v1.3.0" | upcase %}
+  {% assign hhh_spot_label = "HEY-HI-HELLO · " | append: hhh_spot_tag %}
+  {% include v2/section-head.html index="04" title="Agent Skills" tag=hhh_spot_label %}
   {% assign hhh = site.data.skills | first %}
   <div class="bp-grid bp-cols-2">
     <div class="bp-cell-lg" style="display:flex;flex-direction:column;justify-content:center;gap:1.25rem;">
@@ -288,7 +291,7 @@ rail:
       <div class="code-box">
         <div class="code-box-head">
           <span class="hud-label text-faint">Local Routing Demo (~129 ms warm)</span>
-          <span class="pill pill-accent">v{{ hhh.version }}</span>
+          <span class="pill pill-accent">{{ hhh_home_rel.latest.tag_name | default: "v1.3.0" }}</span>
         </div>
         <pre><code>$ /hey-hi-hello design an accessible settings dashboard
 

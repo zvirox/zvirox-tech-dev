@@ -18,7 +18,7 @@ GitHub: https://github.com/zvirox
 - [Projects Hub](https://zvirox.in/projects/)
 - [Download Portal](https://zvirox.in/downloads/)
 - [Linux Setup Guide](https://zvirox.in/linux/)
-{% assign suite_products = site.data.download_products | where_exp: "p", "p.category != 'climin-ai'" -%}
+{% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" -%}
 {% for prod in suite_products -%}
 {% assign rel = site.data.release_manifest.projects | where: "id", prod.id | first -%}
 - [{{ prod.name }}](https://zvirox.in{{ prod.project_url }}): {{ rel.latest.tag_name | default: "Active release" }} ({{ prod.category }} | {{ prod.license }}). {{ prod.description }}
@@ -30,7 +30,8 @@ GitHub: https://github.com/zvirox
 ## 2. Agent Skills
 
 - [Agent Skills Hub](https://zvirox.in/skills/)
-- [hey-hi-hello](https://zvirox.in/skills/hey-hi-hello/): v1.2.0 (MIT | Node.js >= 20.12). Cross-agent skill discovery, local lexical ranking, reversible Skill Vault storage, and automatic hooks for Claude Code, Codex, OpenCode, Antigravity, and Cursor.
+{% assign hhh_llm_rel = site.data.release_manifest.projects | where: "id", "hhh" | first -%}
+- [hey-hi-hello](https://zvirox.in/skills/hey-hi-hello/): {{ hhh_llm_rel.latest.tag_name | default: "v1.3.0" }} (MIT | Node.js >= 20.12). Cross-agent skill discovery, local lexical ranking, reversible Skill Vault storage, and automatic hooks for Claude Code, Codex, OpenCode, Antigravity, and Cursor.
   - Repository: https://github.com/zvirox/hey-hi-hello
   - npm: https://www.npmjs.com/package/hey-hi-hello
 

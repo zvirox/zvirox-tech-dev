@@ -119,5 +119,20 @@
     "license": "MIT",
     "allow_prerelease": true,
     "platform_requirements": "Linux 64-bit (Ubuntu/Debian, Fedora/RHEL, Arch Linux; Wayland or X11)"
+  },
+  {
+    "id": "hhh",
+    "name": "hey-hi-hello",
+    "category": "skill",
+    "logo": "/assets/images/logos/hey-hi-hello.png",
+    "tagline": "Cross-agent AI skill router, automatic hooks, and reversible vault",
+    "description": "Cross-agent skill discovery, local lexical ranking, automatic hooks, and a reversible hash-verified vault for Claude Code, Codex, OpenCode, Antigravity, and Cursor.",
+    "repo": "zvirox/hey-hi-hello",
+    "project_url": "/skills/hey-hi-hello/",
+    "download_url": "/downloads/#skills",
+    "license": "MIT",
+    "allow_prerelease": false,
+    "platform_requirements": "Node.js >= 20.12 (Linux, macOS, Windows via npm)",
+    "asset_rules": []
   }
 ]

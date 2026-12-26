@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Agent Skills — Local-First AI Coding Agent Utilities"
-description: "Open-source skills and local CLI routers for AI coding agents, led by hey-hi-hello v1.2.0."
+description: "Open-source skills and local CLI routers for AI coding agents, led by hey-hi-hello v1.3.0."
 permalink: /skills/
 rail:
   - { id: "top", label: "Top" }
@@ -31,8 +31,9 @@ rail:
     </div>
     <div class="zv-card-media">
       <div class="zv-media-blueprint">
+        {% assign sk_rel = site.data.release_manifest.projects | where: "repo", sk.repo | first %}
         <span class="hud-label text-faint">Local Lexical Rank + Vault</span>
-        <span class="pill pill-accent">v{{ sk.version }}</span>
+        <span class="pill pill-accent">{{ sk_rel.latest.tag_name | default: sk.version | prepend: "" }}</span>
       </div>
     </div>
     <div class="zv-card-icon-slot">

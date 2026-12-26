@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "hey-hi-hello v1.2.0 — Cross-Agent AI Skill Router & Vault"
+title: "hey-hi-hello v1.3.0 — Cross-Agent AI Skill Router & Vault"
 description: "Cross-agent skill discovery, local lexical ranking (~129 ms warm), automatic hooks, and a reversible hash-verified Skill Vault for Claude Code, Codex, OpenCode, Antigravity, and Cursor."
 permalink: /skills/hey-hi-hello/
 redirect_from:
@@ -16,13 +16,16 @@ rail:
 ---
 
 {% assign hhh = site.data.skills | first %}
+{% assign hhh_rel = site.data.release_manifest.projects | where: "id", "hhh" | first %}
+{% assign hhh_tag = hhh_rel.latest.tag_name | default: "v1.3.0" %}
+{% assign hhh_ver = hhh_tag | remove_first: "v" %}
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "hey-hi-hello",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "{{ hhh_ver }}",
   "operatingSystem": "Linux, macOS, Windows (Node.js >= 20.12.0)",
   "applicationCategory": "DeveloperApplication",
   "description": "Cross-agent skill discovery, local lexical ranking, reversible Skill Vault storage, and automatic prompt routing for AI coding agents.",
@@ -40,7 +43,7 @@ rail:
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <img class="zv-card-icon" style="box-shadow:none;" src="{{ hhh.logo | relative_url }}" alt="hey-hi-hello logo" width="60" height="60">
         <div class="pill-row">
-          <span class="pill pill-accent">v{{ hhh.version }}</span>
+          <span class="pill pill-accent">{{ hhh_tag }}</span>
           <span class="pill">{{ hhh.license }}</span>
           <span class="pill">npm CLI</span>
         </div>

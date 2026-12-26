@@ -219,7 +219,8 @@ permalink: /about/
         <div class="zv-card-bar"></div>
         <div class="zv-card-head">
           <span class="zv-card-idx">11</span>
-          <span class="pill pill-accent">v{{ hhh.version }}</span>
+          {% assign hhh_ab_rel = site.data.release_manifest.projects | where: "id", "hhh" | first %}
+          <span class="pill pill-accent">{{ hhh_ab_rel.latest.tag_name | default: "v1.3.0" }}</span>
         </div>
         <div class="zv-card-body" style="padding:1.5rem 1.5rem 1.65rem;gap:0.95rem;">
           <div style="display:flex;align-items:center;gap:0.95rem;">

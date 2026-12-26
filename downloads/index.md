@@ -168,13 +168,15 @@ rail:
 <section id="skills" data-filter-target="portal" data-category="skills" data-rail>
   {% include v2/section-head.html index="04" title="Agent Skills" tag="NPM CLI" %}
   {% assign hhh = site.data.skills | first %}
+  {% assign hhh_m = site.data.release_manifest.projects | where: "id", "hhh" | first %}
+  {% assign hhh_tag = hhh_m.latest.tag_name | default: "v1.3.0" %}
   <div class="bp-grid bp-cols-2">
     <div class="bp-cell">
       <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;">
         <img src="{{ hhh.logo | relative_url }}" alt="hey-hi-hello logo" width="48" height="48" style="object-fit:contain;border:1px solid var(--line);padding:4px;">
         <div>
           <h2 class="zv-card-title" style="margin:0;">{{ hhh.name }}</h2>
-          <span class="hud-label text-accent">v{{ hhh.version }} · {{ hhh.license }} · Node.js &gt;= 20.12</span>
+          <span class="hud-label text-accent">{{ hhh_tag }} · {{ hhh.license }} · Node.js &gt;= 20.12</span>
         </div>
       </div>
       <p class="zv-card-desc" style="margin-bottom:1rem;">{{ hhh.summary }}</p>
@@ -182,6 +184,9 @@ rail:
         <a class="btn btn-primary" href="{{ hhh.url | relative_url }}">Full Guide →</a>
         <a class="btn" href="https://www.npmjs.com/package/hey-hi-hello" target="_blank" rel="noopener noreferrer">npm ↗</a>
         <a class="btn" href="{{ hhh.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        {% if hhh_m.latest.html_url %}
+          <a class="btn" href="{{ hhh_m.latest.html_url | escape }}" target="_blank" rel="noopener noreferrer">Release Notes ↗</a>
+        {% endif %}
       </div>
     </div>
     <div class="bp-cell bp-cell-sunken" style="display:flex;flex-direction:column;justify-content:center;gap:0.85rem;">

@@ -167,7 +167,7 @@ def normalize_project(product: dict, releases: list[dict]) -> dict:
     raw_assets = latest_release.get("assets", [])
     allowed_download_prefix = f"https://github.com/{product['repo']}/releases/download/"
     allowed_release_prefix = f"https://github.com/{product['repo']}/releases/"
-    asset_rules = product.get("asset_rules") or LINUX_NATIVE_ASSET_RULES
+    asset_rules = product["asset_rules"] if "asset_rules" in product else LINUX_NATIVE_ASSET_RULES
 
     for rule in asset_rules:
         pattern = re.compile(rule["pattern"], re.IGNORECASE)

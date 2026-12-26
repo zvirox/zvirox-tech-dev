@@ -45,7 +45,8 @@ rail:
 
 {% include v2/section-head.html id="issues" index="02" title="Repository Issue Trackers" tag="BUG REPORTS & PRs" %}
 <div id="issues" class="bp-grid bp-cols-4">
-  {% for p in site.data.download_products %}
+  {% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" %}
+  {% for p in suite_products %}
   <a class="zv-card" href="https://github.com/{{ p.repo }}/issues" target="_blank" rel="noopener noreferrer">
     <div class="zv-card-bar"></div>
     <div class="zv-card-body" style="padding:1.1rem 1.25rem;gap:0.45rem;">

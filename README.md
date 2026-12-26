@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://zvirox.in"><img src="https://img.shields.io/website?url=https%3A%2F%2Fzvirox.in&label=zvirox.in&style=flat-square&labelColor=111213" alt="Site Status"></a>
-  <a href="https://zvirox.in/downloads/"><img src="https://img.shields.io/badge/auto--synced-8%20products-00A3D9?style=flat-square&labelColor=111213" alt="Downloads Hub"></a>
+  <a href="https://zvirox.in/downloads/"><img src="https://img.shields.io/badge/auto--synced-9%20products-00A3D9?style=flat-square&labelColor=111213" alt="Downloads Hub"></a>
   <a href="https://github.com/zvirox"><img src="https://img.shields.io/badge/maintainer-@zvirox-0B3D91?style=flat-square&labelColor=111213" alt="Maintainer"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square&labelColor=111213" alt="License: MIT"></a>
 </p>
@@ -25,7 +25,7 @@
 
 ## Live Release Directory
 
-`.github/workflows/update-downloads.yml` runs daily at **06:00 AM IST** (`30 0 * * *` UTC) to update `_data/release_manifest.json` from GitHub Releases with verified SHA-256 checksums for all 8 downloadable apps:
+`.github/workflows/update-downloads.yml` runs daily at **06:00 AM IST** (`30 0 * * *` UTC) to update `_data/release_manifest.json` from GitHub Releases with verified SHA-256 checksums for all 9 synced products:
 
 | App | Pillar / Category | Current Release | Pages | License |
 | :--- | :--- | :--- | :--- | :--- |
@@ -37,10 +37,10 @@
 | **Net Watch Pro** (`nwp`) | Zvirox Suite / Linux | `v0.9.2-beta.8` (Beta) | [Project](https://zvirox.in/projects/nwp/) · [Downloads](https://zvirox.in/downloads/nwp/) | AGPL-3.0 |
 | **Your TV Friend** (`ytf`) | Zvirox Suite / Android TV | `v0.0.3` (Stable) | [Project](https://zvirox.in/projects/ytf/) · [Downloads](https://zvirox.in/downloads/ytf/) | MIT |
 | **Mothership Vibe** (`msv`) | Climin AI / Linux | `v0.4.0` (Stable) | [Overview](https://zvirox.in/climin-ai/mothership-vibe/) · [Downloads](https://zvirox.in/downloads/msv/) | MIT |
+| **hey-hi-hello** (`hhh`) | Agent Skills / npm CLI | `v1.3.0` (Stable) | [Guide](https://zvirox.in/skills/hey-hi-hello/) · [Downloads](https://zvirox.in/downloads/#skills) | MIT |
 
 Additional ecosystem pages:
 - **Capture Event Track (`cet`):** Open `.cet.jsonl` telemetry spec (`v0.1-draft`, Apache-2.0 / CC BY 4.0) — [zvirox.in/projects/cet/](https://zvirox.in/projects/cet/)
-- **hey-hi-hello:** Cross-agent skill discovery CLI & vault (`v1.2.0`, MIT, npm) — [zvirox.in/skills/hey-hi-hello/](https://zvirox.in/skills/hey-hi-hello/)
 - **Mothership Code:** Self-hosted VPS coding agent (`v1.0.0`, MIT) — [zvirox.in/climin-ai/mothership-code/](https://zvirox.in/climin-ai/mothership-code/)
 - **Climin AI Gateway:** Pre-launch commercial SaaS specification — [zvirox.in/climin-ai/gateway/](https://zvirox.in/climin-ai/gateway/)
 
@@ -70,7 +70,7 @@ zvirox-tech-dev/
 ├── .github/workflows/
 │   └── update-downloads.yml   # Daily 06:00 AM IST manifest sync (SHA-pinned)
 ├── _data/
-│   ├── download_products.json # Product catalog (8 synced apps)
+│   ├── download_products.json # Product catalog (9 synced products)
 │   ├── release_manifest.json  # Auto-generated tags, URLs & SHA-256 digests
 │   ├── climin_ai.json         # Climin AI stack, profiles & planned pricing
 │   ├── skills.json            # hey-hi-hello metadata

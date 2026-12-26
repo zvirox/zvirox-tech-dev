@@ -21,6 +21,7 @@ class TestUpdateReleaseManifest(unittest.TestCase):
         self.ssp_product = next(p for p in self.products if p["id"] == "ssp")
         self.ytf_product = next(p for p in self.products if p["id"] == "ytf")
         self.msv_product = next(p for p in self.products if p["id"] == "msv")
+        self.hhh_product = next(p for p in self.products if p["id"] == "hhh")
 
     def test_draft_exclusion(self):
         with open(self.fixtures_dir / "prerelease_and_draft.json", "r", encoding="utf-8") as f:
@@ -83,13 +84,15 @@ class TestUpdateReleaseManifest(unittest.TestCase):
         self.assertEqual(detect_release_channel("v0.0.3", False), "stable")
 
     def test_products_catalog_structure(self):
-        self.assertEqual(len(self.products), 8)
+        self.assertEqual(len(self.products), 9)
         linux_apps = [p for p in self.products if p["category"] == "linux"]
         android_apps = [p for p in self.products if p["category"] == "android"]
         climin_apps = [p for p in self.products if p["category"] == "climin-ai"]
+        skill_apps = [p for p in self.products if p["category"] == "skill"]
         self.assertEqual(len(linux_apps), 6)
         self.assertEqual(len(android_apps), 1)
         self.assertEqual(len(climin_apps), 1)
+        self.assertEqual(len(skill_apps), 1)
         for app in linux_apps:
             self.assertTrue(app["logo"])
             self.assertNotIn("checksum_patterns", app)
@@ -97,6 +100,27 @@ class TestUpdateReleaseManifest(unittest.TestCase):
         self.assertEqual(climin_apps[0]["id"], "msv")
         self.assertEqual(climin_apps[0]["repo"], "climin-ai/mothership-vibe")
         self.assertEqual(climin_apps[0]["download_url"], "/downloads/msv/")
+        self.assertEqual(skill_apps[0]["id"], "hhh")
+        self.assertEqual(skill_apps[0]["repo"], "zvirox/hey-hi-hello")
+        self.assertEqual(skill_apps[0]["asset_rules"], [])
+
+    def test_hey_hi_hello_skill_release_tracking(self):
+        sample_release = [
+            {
+                "tag_name": "v1.3.0",
+                "name": "hey-hi-hello 1.3.0",
+                "draft": False,
+                "prerelease": False,
+                "published_at": "2026-12-25T06:23:28Z",
+                "html_url": "https://github.com/zvirox/hey-hi-hello/releases/tag/v1.3.0",
+                "assets": [],
+            }
+        ]
+        normalized = normalize_project(self.hhh_product, sample_release)
+        self.assertEqual(normalized["status"], "available")
+        self.assertEqual(normalized["latest"]["tag_name"], "v1.3.0")
+        self.assertEqual(normalized["latest"]["release_channel"], "stable")
+        self.assertEqual(normalized["latest"]["assets"], [])
 
     def test_mothership_vibe_asset_matching(self):
         sample_release = [

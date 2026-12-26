@@ -226,7 +226,10 @@ rail:
 
 <!-- 04 / AGENT SKILLS -->
 <section id="skills" data-rail>
-  {% include v2/section-head.html index="04" title="Agent Skills" tag="HEY-HI-HELLO (V1.2.0)" %}
+  {% assign hhh_faq_rel = site.data.release_manifest.projects | where: "id", "hhh" | first %}
+  {% assign hhh_faq_tag = hhh_faq_rel.latest.tag_name | default: "v1.3.0" | upcase %}
+  {% assign hhh_faq_label = "HEY-HI-HELLO (" | append: hhh_faq_tag | append: ")" %}
+  {% include v2/section-head.html index="04" title="Agent Skills" tag=hhh_faq_label %}
   <div style="border-bottom:1px solid var(--line);padding:1rem 1.5rem;background:var(--bg-raised);display:flex;align-items:center;gap:0.75rem;">
     <img src="{{ hhh.logo | relative_url }}" alt="" width="28" height="28" style="object-fit:contain;">
     <a class="hud-label text-strong" href="{{ hhh.url | relative_url }}">hey-hi-hello →</a>

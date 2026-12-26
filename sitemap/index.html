@@ -20,7 +20,7 @@ permalink: /sitemap/
     <h2 class="hud-label text-accent" style="margin:0 0 0.85rem;">1. Zvirox Apps Suite</h2>
     <ul class="footer-list">
       <li><a href="{{ '/projects/' | relative_url }}">All Projects Overview</a></li>
-      {% assign suite_products = site.data.download_products | where_exp: "p", "p.category != 'climin-ai'" %}
+      {% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" %}
       {% for p in suite_products %}
       <li><a href="{{ p.project_url | relative_url }}">{{ p.name }}</a></li>
       {% endfor %}
@@ -32,7 +32,8 @@ permalink: /sitemap/
     <h2 class="hud-label text-accent" style="margin:0 0 0.85rem;">2. Skills &amp; 3. Climin AI</h2>
     <ul class="footer-list">
       <li><a href="{{ '/skills/' | relative_url }}">Agent Skills Hub</a></li>
-      <li><a href="{{ '/skills/hey-hi-hello/' | relative_url }}">hey-hi-hello (v1.2.0)</a></li>
+      {% assign hhh_map_rel = site.data.release_manifest.projects | where: "id", "hhh" | first %}
+      <li><a href="{{ '/skills/hey-hi-hello/' | relative_url }}">hey-hi-hello ({{ hhh_map_rel.latest.tag_name | default: "v1.3.0" }})</a></li>
       <li><a href="{{ '/climin-ai/' | relative_url }}">Climin AI Hub</a></li>
       <li><a href="{{ '/climin-ai/gateway/' | relative_url }}">Climin AI Gateway (Soon)</a></li>
       <li><a href="{{ '/climin-ai/mothership-code/' | relative_url }}">Mothership Code (v1.0.0)</a></li>
@@ -45,7 +46,8 @@ permalink: /sitemap/
     <h2 class="hud-label text-accent" style="margin:0 0 0.85rem;">Download Portal</h2>
     <ul class="footer-list">
       <li><a href="{{ '/downloads/' | relative_url }}">Unified Download Portal</a></li>
-      {% for p in site.data.download_products %}
+      {% assign dl_products = site.data.download_products | where_exp: "p", "p.category != 'skill'" %}
+      {% for p in dl_products %}
       <li><a href="{{ p.download_url | relative_url }}">Download {{ p.name }}</a></li>
       {% endfor %}
       <li><a href="{{ '/linux/' | relative_url }}">Linux Setup Guide</a></li>
