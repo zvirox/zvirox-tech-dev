@@ -45,7 +45,9 @@ rail:
 
 {% include v2/section-head.html id="issues" index="02" title="Repository Issue Trackers" tag="BUG REPORTS & PRs" %}
 <div id="issues" class="bp-grid bp-cols-4">
-  {% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" %}
+  {% assign linux_products = site.data.download_products | where: "category", "linux" %}
+  {% assign android_products = site.data.download_products | where: "category", "android" %}
+  {% assign suite_products = linux_products | concat: android_products %}
   {% for p in suite_products %}
   <a class="zv-card" href="https://github.com/{{ p.repo }}/issues" target="_blank" rel="noopener noreferrer">
     <div class="zv-card-bar"></div>

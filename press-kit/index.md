@@ -41,7 +41,9 @@ permalink: /press-kit/
 
 {% include v2/section-head.html index="02" title="App, Skill & Spec Icons" tag="10 PRODUCTS" %}
 <div class="bp-grid bp-cols-4">
-  {% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" %}
+  {% assign linux_products = site.data.download_products | where: "category", "linux" %}
+  {% assign android_products = site.data.download_products | where: "category", "android" %}
+  {% assign suite_products = linux_products | concat: android_products %}
   {% for p in suite_products %}
   <div class="bp-cell" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.65rem;">
     <img src="{{ p.logo | relative_url }}" alt="{{ p.name }}" width="64" height="64" style="object-fit:contain;">

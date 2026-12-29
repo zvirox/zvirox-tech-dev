@@ -20,7 +20,9 @@ permalink: /sitemap/
     <h2 class="hud-label text-accent" style="margin:0 0 0.85rem;">1. Zvirox Apps Suite</h2>
     <ul class="footer-list">
       <li><a href="{{ '/projects/' | relative_url }}">All Projects Overview</a></li>
-      {% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" %}
+      {% assign linux_products = site.data.download_products | where: "category", "linux" %}
+      {% assign android_products = site.data.download_products | where: "category", "android" %}
+      {% assign suite_products = linux_products | concat: android_products %}
       {% for p in suite_products %}
       <li><a href="{{ p.project_url | relative_url }}">{{ p.name }}</a></li>
       {% endfor %}

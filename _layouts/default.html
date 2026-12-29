@@ -92,7 +92,9 @@
               <span class="nav-dd-badge">ALL</span>
               <span><div class="nav-dd-title">Zvirox Apps Suite</div><div class="nav-dd-meta">6 Linux Apps · Android TV · CET Spec</div></span>
             </a>
-            {% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" %}
+            {% assign linux_products = site.data.download_products | where: "category", "linux" %}
+            {% assign android_products = site.data.download_products | where: "category", "android" %}
+            {% assign suite_products = linux_products | concat: android_products %}
             {% for p in suite_products %}
             <a class="nav-dd-item" href="{{ p.project_url | relative_url }}" role="menuitem">
               {% if p.logo %}

@@ -18,7 +18,9 @@ GitHub: https://github.com/zvirox
 - [Projects Hub](https://zvirox.in/projects/)
 - [Download Portal](https://zvirox.in/downloads/)
 - [Linux Setup Guide](https://zvirox.in/linux/)
-{% assign suite_products = site.data.download_products | where_exp: "p", "p.category == 'linux' or p.category == 'android'" -%}
+{% assign linux_products = site.data.download_products | where: "category", "linux" -%}
+{% assign android_products = site.data.download_products | where: "category", "android" -%}
+{% assign suite_products = linux_products | concat: android_products -%}
 {% for prod in suite_products -%}
 {% assign rel = site.data.release_manifest.projects | where: "id", prod.id | first -%}
 - [{{ prod.name }}](https://zvirox.in{{ prod.project_url }}): {{ rel.latest.tag_name | default: "Active release" }} ({{ prod.category }} | {{ prod.license }}). {{ prod.description }}
