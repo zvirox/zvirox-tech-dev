@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T07:10:23Z",
+  "generated_at": "2026-12-29T07:31:46Z",
   "projects": [
     {
       "id": "sc",
@@ -384,10 +384,10 @@
       "releases_url": "https://github.com/zvirox/agentic-tuneup-pro/releases",
       "status": "available",
       "latest": {
-        "tag_name": "v0.1.0-beta.5",
-        "name": "v0.1.0-beta.5",
-        "published_at": "2026-12-14T06:42:09Z",
-        "html_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/tag/v0.1.0-beta.5",
+        "tag_name": "v0.1.0-beta.6",
+        "name": "v0.1.0-beta.6",
+        "published_at": "2026-12-28T13:24:54Z",
+        "html_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/tag/v0.1.0-beta.6",
         "prerelease": true,
         "release_channel": "beta",
         "assets": [
@@ -396,34 +396,42 @@
             "label": "DEB Package",
             "platform": "Debian / Ubuntu / Mint / Pop!_OS",
             "icon": "package",
-            "name": "agentic-tuneup-pro_0.1.0-beta.5_amd64.deb",
-            "size": 8190280,
-            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.5/agentic-tuneup-pro_0.1.0-beta.5_amd64.deb",
-            "sha256": "a1a5a89e2b2be6756a8d7850159be8274f88a846df37e7b2001fa086890f7f52"
+            "name": "agentic-tuneup-pro_0.1.0-beta.6_amd64.deb",
+            "size": 8962048,
+            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.6/agentic-tuneup-pro_0.1.0-beta.6_amd64.deb",
+            "sha256": "47f98eec784e60be2fd4b479e96b9351a6da5d1f0895aeff342b654123e2b32e"
           },
           {
             "rule_id": "rpm",
             "label": "RPM Package",
             "platform": "Fedora / RHEL / openSUSE",
             "icon": "package",
-            "name": "agentic-tuneup-pro-0.1.0-beta.5-1.x86_64.rpm",
-            "size": 8384815,
-            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.5/agentic-tuneup-pro-0.1.0-beta.5-1.x86_64.rpm",
-            "sha256": "c73856ae7a153d275e7490bef82d46a36ce08d509f918e09484d0eff39ab5fdd"
+            "name": "agentic-tuneup-pro-0.1.0-beta.6-1.x86_64.rpm",
+            "size": 9148112,
+            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.6/agentic-tuneup-pro-0.1.0-beta.6-1.x86_64.rpm",
+            "sha256": "14f295069d9858cd547ce0d2e80064d843c0140cec06e7040e3ee2e37a5d7db7"
           },
           {
             "rule_id": "arch",
             "label": "Arch Package",
             "platform": "Arch Linux / Manjaro / CachyOS",
             "icon": "box",
-            "name": "agentic-tuneup-pro-0.1.0-beta.5-1-x86_64.pkg.tar.zst",
-            "size": 8004151,
-            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.5/agentic-tuneup-pro-0.1.0-beta.5-1-x86_64.pkg.tar.zst",
-            "sha256": "9d47f203692ebbadc9c3165f500deaa31d10ab898162419c255c4c492fecc268"
+            "name": "agentic-tuneup-pro-0.1.0-beta.6-1-x86_64.pkg.tar.zst",
+            "size": 8781827,
+            "browser_download_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/download/v0.1.0-beta.6/agentic-tuneup-pro-0.1.0-beta.6-1-x86_64.pkg.tar.zst",
+            "sha256": "97c6974b79737c3f1316e7fdf6b46bd4fb011f241387bdee63bd94c67dee988f"
           }
         ]
       },
       "history": [
+        {
+          "tag_name": "v0.1.0-beta.6",
+          "name": "v0.1.0-beta.6",
+          "published_at": "2026-12-28T13:24:54Z",
+          "html_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/tag/v0.1.0-beta.6",
+          "prerelease": true,
+          "release_channel": "beta"
+        },
         {
           "tag_name": "v0.1.0-beta.5",
           "name": "v0.1.0-beta.5",
@@ -453,14 +461,6 @@
           "name": "v0.1.0-beta.2",
           "published_at": "2026-11-25T15:38:59Z",
           "html_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/tag/v0.1.0-beta.2",
-          "prerelease": true,
-          "release_channel": "beta"
-        },
-        {
-          "tag_name": "v0.1.0-beta.1",
-          "name": "v0.1.0-beta.1",
-          "published_at": "2026-11-24T13:51:01Z",
-          "html_url": "https://github.com/zvirox/agentic-tuneup-pro/releases/tag/v0.1.0-beta.1",
           "prerelease": true,
           "release_channel": "beta"
         }
